@@ -167,6 +167,7 @@ class _RecentlyAddedSection extends StatelessWidget {
                 item: entry.item,
                 locationPath: entry.locationPath,
                 tags: entry.tags,
+                photoFile: entry.photoFile,
               ),
               onTap: () => onOpenItem(entry.item),
             ),

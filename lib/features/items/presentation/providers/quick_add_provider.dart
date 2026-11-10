@@ -45,6 +45,9 @@ class QuickAddProvider extends ChangeNotifier {
       _locationPath.isEmpty ? null : _locationPath.last;
   List<String> get tagNames => _tagNames;
   bool get hasPhoto => _pickedPhotoPath != null;
+
+  /// The picked image, shown as a preview until the item is saved.
+  String? get pickedPhotoPath => _pickedPhotoPath;
   bool get hasReminder => _reminderAt != null;
   DateTime? get reminderAt => _reminderAt;
   bool get isSaving => _isSaving;

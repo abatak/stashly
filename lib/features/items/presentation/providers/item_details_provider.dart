@@ -6,24 +6,21 @@ import '../../../locations/domain/repositories/location_repository.dart';
 import '../../../reminders/domain/services/reminder_service.dart';
 import '../../domain/entities/item.dart';
 import '../../domain/repositories/item_repository.dart';
-import '../../domain/services/photo_picker.dart';
 
 enum ItemDetailsStatus { loading, ready, error }
 
-/// One item together with the full path of the location it is stored in
-/// and its photo.
+/// One item together with the full path of the location it is stored in.
+/// Its photos are handled by `ItemGalleryProvider`.
 class ItemDetailsProvider extends ChangeNotifier {
   ItemDetailsProvider(
     this._itemRepository,
     this._locationRepository,
-    this._photoPicker,
     this._reminderService, {
     required this.itemId,
   });
 
   final ItemRepository _itemRepository;
   final LocationRepository _locationRepository;
-  final PhotoPicker _photoPicker;
   final ReminderService _reminderService;
   final String itemId;
 
@@ -31,9 +28,7 @@ class ItemDetailsProvider extends ChangeNotifier {
   String? _errorMessage;
   Item? _item;
   List<Location> _locationPath = const [];
-  String? _photoFile;
   bool _isBusy = false;
-  bool _isPhotoBusy = false;
   bool _isDisposed = false;
 
   ItemDetailsStatus get status => _status;
@@ -43,15 +38,7 @@ class ItemDetailsProvider extends ChangeNotifier {
   /// From the root location down to the item's location.
   List<Location> get locationPath => _locationPath;
 
-  /// The photo file to display, or null when there is none to show.
-  String? get photoFile => _photoFile;
-
-  /// The item refers to a photo whose file could not be found.
-  bool get isPhotoMissing => _item?.photoPath != null && _photoFile == null;
   bool get isBusy => _isBusy;
-
-  /// A photo is being picked, saved or removed.
-  bool get isPhotoBusy => _isPhotoBusy;
 
   /// Shows the loading state only when nothing has been loaded yet.
   Future<void> load() async {
@@ -69,7 +56,6 @@ class ItemDetailsProvider extends ChangeNotifier {
       _locationPath = await _locationRepository.getLocationPath(
         item.locationId,
       );
-      _photoFile = await _findPhotoFile(item);
       _item = item;
       _status = ItemDetailsStatus.ready;
     } on Failure catch (failure) {
@@ -92,50 +78,6 @@ class ItemDetailsProvider extends ChangeNotifier {
     await _itemRepository.trashItem(itemId);
     await _reminderService.cancelNotificationsForItem(itemId);
   });
-
-  /// Adds a photo, or replaces the current one, from [source].
-  /// Returns null on success or when the user cancels, otherwise a message.
-  Future<String?> pickPhoto(PhotoSource source) => _runPhotoChange(() async {
-    final pickedFile = await _photoPicker.pickPhoto(source);
-    if (pickedFile == null) return;
-
-    final item = await _itemRepository.setItemPhoto(
-      itemId,
-      sourcePath: pickedFile,
-    );
-    _photoFile = await _findPhotoFile(item);
-    _item = item;
-  });
-
-  /// Returns null on success, otherwise a message to show to the user.
-  Future<String?> removePhoto() => _runPhotoChange(() async {
-    _item = await _itemRepository.removeItemPhoto(itemId);
-    _photoFile = null;
-  });
-
-  /// A photo that cannot be located is shown as missing rather than
-  /// failing the whole screen, so the user can still replace or remove it.
-  Future<String?> _findPhotoFile(Item item) async {
-    final photoPath = item.photoPath;
-    if (photoPath == null) return null;
-    try {
-      return await _itemRepository.findPhotoFile(photoPath);
-    } on StorageFailure {
-      return null;
-    }
-  }
-
-  Future<String?> _runPhotoChange(Future<void> Function() action) async {
-    if (_isBusy) return 'Please wait until the current change is saved.';
-
-    _isPhotoBusy = true;
-    try {
-      return await _run(action);
-    } finally {
-      _isPhotoBusy = false;
-      _notify();
-    }
-  }
 
   Future<String?> _run(Future<void> Function() action) async {
     if (_isBusy) return 'Please wait until the current change is saved.';

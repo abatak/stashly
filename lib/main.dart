@@ -8,6 +8,8 @@ import 'features/items/data/datasources/device_photo_picker.dart';
 import 'features/items/data/datasources/item_local_data_source.dart';
 import 'features/items/data/datasources/item_photo_local_data_source.dart';
 import 'features/items/data/datasources/item_event_local_data_source.dart';
+import 'features/items/data/datasources/item_gallery_local_data_source.dart';
+import 'features/items/data/repositories/item_photo_repository_impl.dart';
 import 'features/items/data/repositories/item_repository_impl.dart';
 import 'features/items/data/repositories/item_status_repository_impl.dart';
 import 'features/items/data/services/platform_item_share.dart';
@@ -35,10 +37,14 @@ void main() {
     LocationLocalDataSource(appDatabase),
   );
   final itemDataSource = ItemLocalDataSource(appDatabase);
+  final photoFiles = ItemPhotoLocalDataSource();
+  final gallery = ItemGalleryLocalDataSource(appDatabase);
   final itemRepository = ItemRepositoryImpl(
     itemDataSource,
-    photoDataSource: ItemPhotoLocalDataSource(),
+    photoDataSource: photoFiles,
+    galleryDataSource: gallery,
   );
+  final itemPhotoRepository = ItemPhotoRepositoryImpl(gallery, photoFiles);
   final itemStatusRepository = ItemStatusRepositoryImpl(
     itemDataSource,
     ItemEventLocalDataSource(appDatabase),
@@ -60,6 +66,7 @@ void main() {
       locationRepository: locationRepository,
       itemRepository: itemRepository,
       itemStatusRepository: itemStatusRepository,
+      itemPhotoRepository: itemPhotoRepository,
       photoPicker: DevicePhotoPicker(),
       reminderService: ReminderService(
         reminderRepository,

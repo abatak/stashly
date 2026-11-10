@@ -1268,4 +1268,24 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get couldNotLoadHistory => 'Stashly 无法加载历史记录。';
+
+  @override
+  String photoPosition(int index, int total) {
+    return '第 $index 张，共 $total 张';
+  }
+
+  @override
+  String get coverPhoto => '封面';
+
+  @override
+  String get setAsCover => '设为封面';
+
+  @override
+  String get coverChanged => '封面照片已更改。';
+
+  @override
+  String get closePhotoViewer => '关闭照片';
+
+  @override
+  String get maxPhotosReached => '此物品已有 8 张照片。';
 }

@@ -893,5 +893,21 @@
   },
   "enterBorrower": "Enter who has the item.",
   "couldNotUpdateItem": "Stashly couldn’t update the item.",
-  "couldNotLoadHistory": "Stashly couldn’t load the history."
+  "couldNotLoadHistory": "Stashly couldn’t load the history.",
+  "photoPosition": "Photo {index} of {total}",
+  "@photoPosition": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "coverPhoto": "Cover",
+  "setAsCover": "Make cover",
+  "coverChanged": "Cover photo changed.",
+  "closePhotoViewer": "Close photo",
+  "maxPhotosReached": "This item already has 8 photos."
 }

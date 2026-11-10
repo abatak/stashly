@@ -346,5 +346,11 @@
   "itemSemanticsStatus": "状态：{status}",
   "enterBorrower": "请输入借用人。",
   "couldNotUpdateItem": "Stashly 无法更新该物品。",
-  "couldNotLoadHistory": "Stashly 无法加载历史记录。"
+  "couldNotLoadHistory": "Stashly 无法加载历史记录。",
+  "photoPosition": "第 {index} 张，共 {total} 张",
+  "coverPhoto": "封面",
+  "setAsCover": "设为封面",
+  "coverChanged": "封面照片已更改。",
+  "closePhotoViewer": "关闭照片",
+  "maxPhotosReached": "此物品已有 8 张照片。"
 }

@@ -1273,4 +1273,24 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get couldNotLoadHistory => 'Stashlyは履歴を読み込めませんでした。';
+
+  @override
+  String photoPosition(int index, int total) {
+    return '写真 $index/$total';
+  }
+
+  @override
+  String get coverPhoto => 'カバー';
+
+  @override
+  String get setAsCover => 'カバーにする';
+
+  @override
+  String get coverChanged => 'カバー写真を変更しました。';
+
+  @override
+  String get closePhotoViewer => '写真を閉じる';
+
+  @override
+  String get maxPhotosReached => 'このアイテムにはすでに8枚の写真があります。';
 }

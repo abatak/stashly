@@ -57,26 +57,30 @@ Future<void> _moveItem(BuildContext context) async {
   );
 }
 
-Future<void> _choosePhoto(BuildContext context) async {
-  final provider = context.read<ItemDetailsProvider>();
+Future<void> _addPhoto(BuildContext context) async {
+  final gallery = context.read<ItemGalleryProvider>();
+  final details = context.read<ItemDetailsProvider>();
   final messenger = ScaffoldMessenger.of(context);
-
   final l10n = context.l10n;
-  final source = await showPhotoSourceSheet(
-    context,
-    title: provider.item?.photoPath == null ? l10n.addPhoto : l10n.changePhoto,
-  );
+
+  final source = await showPhotoSourceSheet(context, title: l10n.addPhoto);
   if (source == null) return;
 
-  final error = await provider.pickPhoto(source);
-  if (error != null) messenger.showMessage(localizeMessage(l10n, error));
+  final error = await gallery.add(source);
+  if (error != null) {
+    messenger.showMessage(localizeMessage(l10n, error));
+    return;
+  }
+  // The cover may have changed, which the share text and lists use.
+  await details.load();
 }
 
-Future<void> _removePhoto(BuildContext context) async {
-  final provider = context.read<ItemDetailsProvider>();
+Future<void> _removePhoto(BuildContext context, String photoId) async {
+  final gallery = context.read<ItemGalleryProvider>();
+  final details = context.read<ItemDetailsProvider>();
   final messenger = ScaffoldMessenger.of(context);
-
   final l10n = context.l10n;
+
   final confirmed = await showConfirmDeleteDialog(
     context,
     title: l10n.removePhotoTitle,
@@ -85,10 +89,24 @@ Future<void> _removePhoto(BuildContext context) async {
   );
   if (!confirmed) return;
 
-  final error = await provider.removePhoto();
+  final error = await gallery.remove(photoId);
   messenger.showMessage(
     error != null ? localizeMessage(l10n, error) : l10n.photoRemoved,
   );
+  if (error == null) await details.load();
+}
+
+Future<void> _makeCover(BuildContext context, String photoId) async {
+  final gallery = context.read<ItemGalleryProvider>();
+  final details = context.read<ItemDetailsProvider>();
+  final messenger = ScaffoldMessenger.of(context);
+  final l10n = context.l10n;
+
+  final error = await gallery.makeCover(photoId);
+  messenger.showMessage(
+    error != null ? localizeMessage(l10n, error) : l10n.coverChanged,
+  );
+  if (error == null) await details.load();
 }
 
 Future<void> _deleteItem(BuildContext context) async {

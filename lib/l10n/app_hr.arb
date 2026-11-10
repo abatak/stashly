@@ -346,5 +346,11 @@
   "itemSemanticsStatus": "Status: {status}",
   "enterBorrower": "Upiši kome je stavka posuđena.",
   "couldNotUpdateItem": "Stashly nije mogao ažurirati stavku.",
-  "couldNotLoadHistory": "Stashly nije mogao učitati povijest."
+  "couldNotLoadHistory": "Stashly nije mogao učitati povijest.",
+  "photoPosition": "Fotografija {index} od {total}",
+  "coverPhoto": "Naslovna",
+  "setAsCover": "Postavi kao naslovnu",
+  "coverChanged": "Naslovna fotografija promijenjena.",
+  "closePhotoViewer": "Zatvori fotografiju",
+  "maxPhotosReached": "Ova stavka već ima 8 fotografija."
 }

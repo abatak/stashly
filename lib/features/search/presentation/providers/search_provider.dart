@@ -4,7 +4,9 @@ import 'package:flutter/foundation.dart';
 
 import '../../../../core/error/failures.dart';
 import '../../../items/domain/entities/item.dart';
+import '../../../items/domain/repositories/item_photo_repository.dart';
 import '../../../items/domain/repositories/item_repository.dart';
+import '../../../items/presentation/cover_photo_files.dart';
 import '../../../locations/domain/entities/location.dart';
 import '../../../locations/domain/repositories/location_repository.dart';
 import '../../../tags/domain/entities/tag.dart';
@@ -16,9 +18,13 @@ class ItemSearchResult {
     required this.item,
     required this.locationPath,
     this.tags = const [],
+    this.photoFile,
   });
 
   final Item item;
+
+  /// The cover photo file for the thumbnail, if there is one.
+  final String? photoFile;
 
   /// From the root down to the item's location; empty when the location
   /// could not be found.
@@ -36,6 +42,7 @@ class SearchProvider extends ChangeNotifier {
     this._locationRepository,
     this._tagRepository, {
     this.debounce = defaultDebounce,
+    this._photos,
   });
 
   /// Waiting this long after the last keystroke avoids one query per letter.
@@ -44,6 +51,7 @@ class SearchProvider extends ChangeNotifier {
   final ItemRepository _itemRepository;
   final LocationRepository _locationRepository;
   final TagRepository _tagRepository;
+  final ItemPhotoRepository? _photos;
   final Duration debounce;
 
   SearchStatus _status = SearchStatus.idle;
@@ -167,6 +175,7 @@ class SearchProvider extends ChangeNotifier {
       final locationIds = {for (final item in items) item.locationId};
       final paths = await _locationRepository.getLocationPaths(locationIds);
       final tags = await _tagRepository.getTagsForItems(ids);
+      final photoFiles = await loadCoverPhotoFiles(_photos, items);
       if (searchId != _latestSearchId) return;
 
       _results = [
@@ -175,6 +184,7 @@ class SearchProvider extends ChangeNotifier {
             item: item,
             locationPath: paths[item.locationId] ?? const [],
             tags: tags[item.id] ?? const [],
+            photoFile: photoFiles[item.id],
           ),
       ];
       _status = SearchStatus.ready;

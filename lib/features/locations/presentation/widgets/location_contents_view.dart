@@ -109,6 +109,9 @@ class LocationContentsView extends StatelessWidget {
                   ),
                 ),
                 tags: context.read<ItemListProvider>().tagsFor(item.id),
+                photoFile: context.read<ItemListProvider>().photoFileFor(
+                  item.id,
+                ),
                 onTap: () => onOpenItem(item),
               );
             },

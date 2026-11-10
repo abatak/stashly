@@ -48,7 +48,9 @@ void main() {
 
   final photo = find.byKey(ItemPhotoSection.photoKey);
 
-  testWidgets('add, keep, change and remove a photo', (tester) async {
+  testWidgets('add photos, browse them, pick a cover and remove one', (
+    tester,
+  ) async {
     await tester.pumpWidget(app());
     await tester.pumpAndSettle();
     await openAdapter(tester);
@@ -58,39 +60,46 @@ void main() {
     expect(find.text('Location'), findsOneWidget);
     expect(photo, findsNothing);
 
-    // Add one from the gallery.
+    // Add one from the gallery, then a second from the camera.
     picker.enqueue('/picked/first.jpg');
     await tapAndSettle(tester, find.text('Add photo'));
     await tapAndSettle(tester, find.text('Choose from gallery'));
-
     expect(photo, findsOneWidget);
-    expect(find.text('Change photo'), findsOneWidget);
     expect(find.text('Remove photo'), findsOneWidget);
-    expect(photos.files, hasLength(1));
+
+    picker.enqueue('/picked/second.jpg');
+    await tapAndSettle(
+      tester,
+      find.widgetWithText(OutlinedButton, 'Add photo'),
+    );
+    await tapAndSettle(tester, find.text('Take photo'));
+    expect(photos.files, hasLength(2));
+    expect(find.text('1/2'), findsOneWidget);
+    expect(find.text('Cover'), findsOneWidget);
+    final firstCover = (await items.getAllItems()).single.photoPath;
 
     // Still there after closing and reopening the item.
     await goBack(tester);
     await tapAndSettle(tester, find.text('HDMI Adapter'));
-    expect(photo, findsOneWidget);
+    expect(find.text('1/2'), findsOneWidget);
 
-    // Change it; the old file is replaced.
-    final firstPhoto = photos.files.single;
-    picker.enqueue('/picked/second.jpg');
-    await tapAndSettle(tester, find.text('Change photo'));
-    await tapAndSettle(tester, find.text('Take photo'));
+    // Swipe to the second photo and make it the cover.
+    await tester.fling(find.byType(PageView), const Offset(-400, 0), 1000);
+    await tester.pumpAndSettle();
+    expect(find.text('2/2'), findsOneWidget);
+    await tapAndSettle(tester, find.text('Make cover'));
+    expect(find.text('Cover photo changed.'), findsOneWidget);
+    expect(find.text('1/2'), findsOneWidget);
+    expect((await items.getAllItems()).single.photoPath, isNot(firstCover));
 
-    expect(photo, findsOneWidget);
-    expect(photos.files.single, isNot(firstPhoto));
-
-    // Remove it after confirming.
+    // Remove the cover after confirming; the other photo takes its place.
     await tapAndSettle(tester, find.text('Remove photo'));
     expect(find.text('Remove photo?'), findsOneWidget);
     await tapAndSettle(tester, find.widgetWithText(FilledButton, 'Remove'));
-
     expect(find.text('Photo removed.'), findsOneWidget);
-    expect(photo, findsNothing);
-    expect(find.text('Add photo'), findsOneWidget);
-    expect(photos.files, isEmpty);
+    expect(find.text('1/2'), findsNothing);
+    expect(photos.files.single, firstCover);
+    expect((await items.getAllItems()).single.photoPath, firstCover);
   });
 
   testWidgets('cancelling or a denied camera leaves the item unchanged', (
@@ -144,6 +153,6 @@ void main() {
     await tapAndSettle(tester, find.text('HDMI Adapter'));
 
     expect(photo, findsOneWidget);
-    expect(find.text('Change photo'), findsOneWidget);
+    expect(find.text('Remove photo'), findsOneWidget);
   });
 }

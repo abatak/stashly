@@ -11,6 +11,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/glass_input.dart';
 import '../../../../core/widgets/status_message.dart';
 import '../../../items/domain/entities/item.dart';
+import '../../../items/domain/repositories/item_photo_repository.dart';
 import '../../../items/domain/repositories/item_repository.dart';
 import '../../../locations/domain/repositories/location_repository.dart';
 import '../../../tags/domain/repositories/tag_repository.dart';
@@ -53,6 +54,7 @@ class _SearchPageState extends State<SearchPage> {
                   context.read<ItemRepository>(),
                   context.read<LocationRepository>(),
                   context.read<TagRepository>(),
+                  photos: context.read<ItemPhotoRepository>(),
                 )
                 ..loadTags()
                 ..selectStatus(widget.initialStatus),

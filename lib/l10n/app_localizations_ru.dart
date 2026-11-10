@@ -1346,4 +1346,24 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get couldNotLoadHistory => 'Stashly не удалось загрузить историю.';
+
+  @override
+  String photoPosition(int index, int total) {
+    return 'Фото $index из $total';
+  }
+
+  @override
+  String get coverPhoto => 'Обложка';
+
+  @override
+  String get setAsCover => 'Сделать обложкой';
+
+  @override
+  String get coverChanged => 'Обложка изменена.';
+
+  @override
+  String get closePhotoViewer => 'Закрыть фото';
+
+  @override
+  String get maxPhotosReached => 'У этого предмета уже 8 фото.';
 }

@@ -346,5 +346,11 @@
   "itemSemanticsStatus": "Statut : {status}",
   "enterBorrower": "Indiquez qui a l’élément.",
   "couldNotUpdateItem": "Stashly n’a pas pu mettre à jour l’élément.",
-  "couldNotLoadHistory": "Stashly n’a pas pu charger l’historique."
+  "couldNotLoadHistory": "Stashly n’a pas pu charger l’historique.",
+  "photoPosition": "Photo {index} sur {total}",
+  "coverPhoto": "Couverture",
+  "setAsCover": "Mettre en couverture",
+  "coverChanged": "Photo de couverture modifiée.",
+  "closePhotoViewer": "Fermer la photo",
+  "maxPhotosReached": "Cet élément a déjà 8 photos."
 }

@@ -346,5 +346,11 @@
   "itemSemanticsStatus": "状態: {status}",
   "enterBorrower": "誰に貸したか入力してください。",
   "couldNotUpdateItem": "Stashlyはアイテムを更新できませんでした。",
-  "couldNotLoadHistory": "Stashlyは履歴を読み込めませんでした。"
+  "couldNotLoadHistory": "Stashlyは履歴を読み込めませんでした。",
+  "photoPosition": "写真 {index}/{total}",
+  "coverPhoto": "カバー",
+  "setAsCover": "カバーにする",
+  "coverChanged": "カバー写真を変更しました。",
+  "closePhotoViewer": "写真を閉じる",
+  "maxPhotosReached": "このアイテムにはすでに8枚の写真があります。"
 }

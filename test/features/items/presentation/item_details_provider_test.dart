@@ -14,7 +14,6 @@ import 'package:stashly/features/reminders/domain/services/reminder_service.dart
 
 import '../../../helpers/failing_repositories.dart';
 import '../../../helpers/fake_notifications.dart';
-import '../../../helpers/fake_photos.dart';
 import '../../../helpers/test_database.dart';
 
 void main() {
@@ -64,7 +63,6 @@ void main() {
   ItemDetailsProvider createProvider([String? itemId]) => ItemDetailsProvider(
     items,
     locations,
-    FakePhotoPicker(),
     reminderService(items),
     itemId: itemId ?? adapter.id,
   );
@@ -72,7 +70,6 @@ void main() {
   ItemDetailsProvider createFailingProvider() => ItemDetailsProvider(
     FailingItemRepository(),
     locations,
-    FakePhotoPicker(),
     reminderService(FailingItemRepository()),
     itemId: adapter.id,
   );

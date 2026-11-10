@@ -9,6 +9,8 @@ import '../../../../core/database/record_metadata.dart';
 import '../../../../core/error/failures.dart';
 import '../../domain/entities/item.dart';
 import '../../domain/repositories/item_repository.dart';
+import '../../domain/entities/item_photo.dart';
+import '../datasources/item_gallery_local_data_source.dart';
 import '../datasources/item_local_data_source.dart';
 import '../datasources/item_photo_local_data_source.dart';
 
@@ -18,10 +20,15 @@ class ItemRepositoryImpl implements ItemRepository {
     ItemPhotoLocalDataSource? photoDataSource,
     this._clock = systemClock,
     this._generateId = generateRecordId,
-  }) : _photos = photoDataSource ?? ItemPhotoLocalDataSource();
+    ItemGalleryLocalDataSource? galleryDataSource,
+  }) : _photos = photoDataSource ?? ItemPhotoLocalDataSource(),
+       _gallery =
+           galleryDataSource ??
+           ItemGalleryLocalDataSource(_dataSource.appDatabase);
 
   final ItemLocalDataSource _dataSource;
   final ItemPhotoLocalDataSource _photos;
+  final ItemGalleryLocalDataSource _gallery;
   final Clock _clock;
   final IdGenerator _generateId;
 
@@ -259,40 +266,57 @@ class ItemRepositoryImpl implements ItemRepository {
 
   @override
   Future<Item> setItemPhoto(String id, {required String sourcePath}) async {
-    final existing = await _findExisting(id);
+    await _findExisting(id);
 
     // The new file is stored first so the item never points to a photo that
-    // was not saved; the previous file is removed only once the new
+    // was not saved; the replaced file is removed only once the new
     // reference is in the database.
     final photoPath = await _guardPhotoFiles(
       () => _photos.save(id, sourcePath),
       failureMessage: _savePhotoFailed,
     );
-    final updated = _withPhoto(existing, photoPath);
+    final String replaced;
     try {
-      await _savePhotoPath(updated);
+      replaced = await guardDatabaseCall(
+        () async {
+          final replaced = await _gallery.replaceCover(
+            ItemPhoto(
+              id: _generateId(),
+              itemId: id,
+              path: photoPath,
+              position: 0,
+              createdAt: _clock(),
+            ),
+          );
+          if (replaced == null) throw _notFound;
+          return replaced;
+        },
+        logName: _logName,
+        failureMessage: _savePhotoFailed,
+      );
     } on Failure {
       await _cleanUpPhotoFiles(() => _photos.delete(photoPath));
       rethrow;
     }
-
-    final previousPhoto = existing.photoPath;
-    if (previousPhoto != null) {
-      await _cleanUpPhotoFiles(() => _photos.delete(previousPhoto));
+    if (replaced.isNotEmpty) {
+      await _cleanUpPhotoFiles(() => _photos.delete(replaced));
     }
-    return updated;
+    return _findExisting(id);
   }
 
   @override
   Future<Item> removeItemPhoto(String id) async {
     final existing = await _findExisting(id);
-    final photoPath = existing.photoPath;
-    if (photoPath == null) return existing;
+    if (existing.photoPath == null) return existing;
 
-    final updated = _withPhoto(existing, null);
-    await _savePhotoPath(updated);
-    await _cleanUpPhotoFiles(() => _photos.delete(photoPath));
-    return updated;
+    final removed = await guardDatabaseCall(
+      () => _gallery.remove(id, now: _clock()),
+      logName: _logName,
+      failureMessage: _savePhotoFailed,
+    );
+    if (removed == null) throw _notFound;
+    await _cleanUpPhotoFiles(() => _photos.delete(removed));
+    return _findExisting(id);
   }
 
   @override
@@ -305,29 +329,6 @@ class ItemRepositoryImpl implements ItemRepository {
     final existing = await getItemById(id);
     if (existing == null) throw _notFound;
     return existing;
-  }
-
-  Item _withPhoto(Item item, String? photoPath) => Item(
-    id: item.id,
-    name: item.name,
-    notes: item.notes,
-    locationId: item.locationId,
-    photoPath: photoPath,
-    createdAt: item.createdAt,
-    updatedAt: _clock(),
-  );
-
-  Future<void> _savePhotoPath(Item item) async {
-    final updatedRows = await guardDatabaseCall(
-      () => _dataSource.updatePhotoPath(
-        item.id,
-        photoPath: item.photoPath,
-        updatedAt: item.updatedAt,
-      ),
-      logName: _logName,
-      failureMessage: _savePhotoFailed,
-    );
-    if (updatedRows == 0) throw _notFound;
   }
 
   /// Converts file errors into a [StorageFailure] or, for unusable images,

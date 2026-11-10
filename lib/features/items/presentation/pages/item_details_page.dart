@@ -27,11 +27,13 @@ import '../../../tags/presentation/widgets/item_tags_section.dart';
 import '../../../trash/presentation/restore_from_trash.dart';
 import '../../domain/entities/item.dart';
 import '../../domain/item_share_text.dart';
+import '../../domain/repositories/item_photo_repository.dart';
 import '../../domain/repositories/item_repository.dart';
 import '../../domain/repositories/item_status_repository.dart';
 import '../../domain/services/item_share.dart';
 import '../../domain/services/photo_picker.dart';
 import '../providers/item_details_provider.dart';
+import '../providers/item_gallery_provider.dart';
 import '../providers/item_status_provider.dart';
 import '../widgets/item_history_section.dart';
 import '../widgets/item_photo_section.dart';
@@ -55,8 +57,14 @@ class ItemDetailsPage extends StatelessWidget {
           create: (context) => ItemDetailsProvider(
             context.read<ItemRepository>(),
             context.read<LocationRepository>(),
-            context.read<PhotoPicker>(),
             context.read<ReminderService>(),
+            itemId: itemId,
+          )..load(),
+        ),
+        ChangeNotifierProvider(
+          create: (context) => ItemGalleryProvider(
+            context.read<ItemPhotoRepository>(),
+            context.read<PhotoPicker>(),
             itemId: itemId,
           )..load(),
         ),
@@ -185,13 +193,15 @@ class _ItemDetailsBody extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           ItemPhotoSection(
+            itemId: item.id,
             itemName: item.name,
             locationDescription: spokenPath(
               locationPath.map((location) => location.name),
             ),
             enabled: canAct,
-            onChoosePhoto: () => _choosePhoto(context),
-            onRemovePhoto: () => _removePhoto(context),
+            onAddPhoto: () => _addPhoto(context),
+            onRemovePhoto: (photoId) => _removePhoto(context, photoId),
+            onMakeCover: (photoId) => _makeCover(context, photoId),
           ),
           GlassCard(
             padding: const EdgeInsets.all(AppSpacing.md),

@@ -13,6 +13,7 @@ import '../../../../core/widgets/feedback_messages.dart';
 import '../../../../core/widgets/status_message.dart';
 import '../../../home/presentation/providers/home_overview_provider.dart';
 import '../../../items/domain/entities/item.dart';
+import '../../../items/domain/repositories/item_photo_repository.dart';
 import '../../../items/domain/repositories/item_repository.dart';
 import '../../../items/domain/repositories/item_status_repository.dart';
 import '../../../items/presentation/providers/item_list_provider.dart';
@@ -51,6 +52,7 @@ class LocationListPage extends StatelessWidget {
               context.read<ItemRepository>(),
               context.read<TagRepository>(),
               locationId: id,
+              photos: context.read<ItemPhotoRepository>(),
             )..load(),
           ),
         if (id == null)
@@ -61,6 +63,7 @@ class LocationListPage extends StatelessWidget {
               context.read<ReminderRepository>(),
               context.read<TagRepository>(),
               status: context.read<ItemStatusRepository>(),
+              photos: context.read<ItemPhotoRepository>(),
             )..load(),
           ),
       ],

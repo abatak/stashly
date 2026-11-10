@@ -346,5 +346,11 @@
   "itemSemanticsStatus": "Статус: {status}",
   "enterBorrower": "Укажите, у кого предмет.",
   "couldNotUpdateItem": "Stashly не удалось обновить предмет.",
-  "couldNotLoadHistory": "Stashly не удалось загрузить историю."
+  "couldNotLoadHistory": "Stashly не удалось загрузить историю.",
+  "photoPosition": "Фото {index} из {total}",
+  "coverPhoto": "Обложка",
+  "setAsCover": "Сделать обложкой",
+  "coverChanged": "Обложка изменена.",
+  "closePhotoViewer": "Закрыть фото",
+  "maxPhotosReached": "У этого предмета уже 8 фото."
 }

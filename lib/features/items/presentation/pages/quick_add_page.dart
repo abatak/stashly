@@ -21,6 +21,7 @@ import '../../../voice/presentation/widgets/voice_text_field.dart';
 import '../../domain/repositories/item_repository.dart';
 import '../../domain/services/photo_picker.dart';
 import '../providers/quick_add_provider.dart';
+import '../widgets/item_thumbnail.dart';
 import '../widgets/photo_source_sheet.dart';
 
 /// Streamlined item creation: name, location, optional tags, photo and reminder.
@@ -140,6 +141,9 @@ class _QuickAddFormState extends State<_QuickAddForm> {
     final locationPath = context.select((QuickAddProvider p) => p.locationPath);
     final tagNames = context.select((QuickAddProvider p) => p.tagNames);
     final hasPhoto = context.select((QuickAddProvider p) => p.hasPhoto);
+    final pickedPhoto = context.select(
+      (QuickAddProvider p) => p.pickedPhotoPath,
+    );
     final reminderAt = context.select((QuickAddProvider p) => p.reminderAt);
     final errorText = _errorText;
     final colors = AppColors.of(context);
@@ -183,6 +187,12 @@ class _QuickAddFormState extends State<_QuickAddForm> {
         const SizedBox(height: AppSpacing.lg),
         Row(
           children: [
+            if (pickedPhoto != null) ...[
+              // Preview of the picked photo; the item does not exist yet,
+              // so there is no hero tag to share.
+              ItemThumbnail(itemId: 'quick-add-preview', file: pickedPhoto),
+              const SizedBox(width: AppSpacing.sm),
+            ],
             Expanded(
               child: OutlinedButton.icon(
                 onPressed: isSaving ? null : _choosePhoto,

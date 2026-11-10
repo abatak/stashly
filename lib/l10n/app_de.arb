@@ -346,5 +346,11 @@
   "itemSemanticsStatus": "Status: {status}",
   "enterBorrower": "Gib ein, wer den Gegenstand hat.",
   "couldNotUpdateItem": "Stashly konnte den Gegenstand nicht aktualisieren.",
-  "couldNotLoadHistory": "Stashly konnte den Verlauf nicht laden."
+  "couldNotLoadHistory": "Stashly konnte den Verlauf nicht laden.",
+  "photoPosition": "Foto {index} von {total}",
+  "coverPhoto": "Titelbild",
+  "setAsCover": "Als Titelbild",
+  "coverChanged": "Titelbild geändert.",
+  "closePhotoViewer": "Foto schließen",
+  "maxPhotosReached": "Dieser Gegenstand hat bereits 8 Fotos."
 }

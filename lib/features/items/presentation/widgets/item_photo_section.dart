@@ -3,67 +3,112 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../core/accessibility/app_accessibility.dart';
 import '../../../../core/l10n/app_l10n.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../providers/item_details_provider.dart';
+import '../providers/item_gallery_provider.dart';
+import 'item_thumbnail.dart';
+import 'photo_viewer.dart';
 
-/// The item's photo with actions to add, change or remove it.
-class ItemPhotoSection extends StatelessWidget {
+/// The item's photos: swipe between them, tap to view full screen, and add,
+/// remove or choose the cover.
+class ItemPhotoSection extends StatefulWidget {
   const ItemPhotoSection({
+    required this.itemId,
     required this.itemName,
     required this.enabled,
-    required this.onChoosePhoto,
+    required this.onAddPhoto,
     required this.onRemovePhoto,
+    required this.onMakeCover,
     this.locationDescription,
     super.key,
   });
 
-  final String itemName;
-  final String? locationDescription;
-  final bool enabled;
-  final VoidCallback onChoosePhoto;
-  final VoidCallback onRemovePhoto;
-
+  /// Marks the photo on screen, for tests.
   static const Key photoKey = ValueKey('item-photo');
+
+  final String itemId;
+  final String itemName;
+  final bool enabled;
+  final VoidCallback onAddPhoto;
+  final ValueChanged<String> onRemovePhoto;
+  final ValueChanged<String> onMakeCover;
+  final String? locationDescription;
+
+  @override
+  State<ItemPhotoSection> createState() => _ItemPhotoSectionState();
+}
+
+class _ItemPhotoSectionState extends State<ItemPhotoSection> {
   static const double _aspectRatio = 4 / 3;
+  final PageController _pages = PageController();
+  int _index = 0;
+
+  @override
+  void dispose() {
+    _pages.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final hasPhoto = context.select(
-      (ItemDetailsProvider p) => p.item?.photoPath != null,
-    );
-    final photoFile = context.select((ItemDetailsProvider p) => p.photoFile);
-    final isPhotoBusy = context.select(
-      (ItemDetailsProvider p) => p.isPhotoBusy,
-    );
+    final colors = AppColors.of(context);
+    final photos = context.select((ItemGalleryProvider p) => p.photos);
+    final isBusy = context.select((ItemGalleryProvider p) => p.isBusy);
+    final canAddMore = context.select((ItemGalleryProvider p) => p.canAddMore);
+    final enabled = widget.enabled && !isBusy;
+    final index = photos.isEmpty ? 0 : _index.clamp(0, photos.length - 1);
 
     final Widget content;
-    if (photoFile != null) {
-      content = _PhotoImage(
-        path: photoFile,
-        itemName: itemName,
-        locationDescription: locationDescription,
-      );
-    } else if (hasPhoto) {
-      content = _PhotoPlaceholder(
-        icon: Icons.image_not_supported_outlined,
-        label: l10n.photoNotFound,
-      );
-    } else {
-      content = InkWell(
-        onTap: enabled ? onChoosePhoto : null,
-        child: Semantics(
-          button: true,
-          enabled: enabled,
-          label: l10n.addPhotoOf(itemName),
-          excludeSemantics: true,
+    if (photos.isEmpty) {
+      content = Semantics(
+        button: true,
+        enabled: enabled,
+        label: l10n.addPhotoOf(widget.itemName),
+        excludeSemantics: true,
+        child: InkWell(
+          onTap: enabled ? widget.onAddPhoto : null,
           child: _PhotoPlaceholder(
             icon: Icons.add_a_photo_outlined,
             label: l10n.addPhoto,
           ),
         ),
+      );
+    } else {
+      content = PageView.builder(
+        controller: _pages,
+        itemCount: photos.length,
+        onPageChanged: (page) => setState(() => _index = page),
+        itemBuilder: (context, page) {
+          final entry = photos[page];
+          final file = entry.file;
+          if (file == null) {
+            return _PhotoPlaceholder(
+              icon: Icons.image_not_supported_outlined,
+              label: l10n.photoNotFound,
+            );
+          }
+          final image = GestureDetector(
+            onTap: () => showPhotoViewer(
+              context,
+              files: [for (final p in photos) ?p.file],
+              initialFile: file,
+              itemName: widget.itemName,
+            ),
+            child: _PhotoImage(
+              key: page == index ? ItemPhotoSection.photoKey : null,
+              path: file,
+              itemName: widget.itemName,
+              locationDescription: widget.locationDescription,
+            ),
+          );
+          // The cover flies in from the list thumbnail.
+          return page == 0
+              ? Hero(tag: itemPhotoHeroTag(widget.itemId), child: image)
+              : image;
+        },
       );
     }
 
@@ -81,20 +126,43 @@ class ItemPhotoSection extends StatelessWidget {
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
                 child: Material(
-                  color: AppColors.of(context).glassFill,
+                  color: colors.glassFill,
                   child: Stack(
                     fit: StackFit.expand,
                     children: [
                       content,
-                      if (isPhotoBusy)
-                        ColoredBox(
-                          color: AppColors.of(context).scrim,
-                          child: Center(
-                            child: Semantics(
-                              label: l10n.updatingPhoto,
-                              child: const CircularProgressIndicator(),
+                      if (photos.length > 1) ...[
+                        PositionedDirectional(
+                          top: AppSpacing.sm,
+                          end: AppSpacing.sm,
+                          child: _Pill(
+                            label: '${index + 1}/${photos.length}',
+                            semanticLabel: l10n.photoPosition(
+                              index + 1,
+                              photos.length,
                             ),
                           ),
+                        ),
+                        if (index == 0)
+                          PositionedDirectional(
+                            top: AppSpacing.sm,
+                            start: AppSpacing.sm,
+                            child: _Pill(
+                              label: l10n.coverPhoto,
+                              icon: Icons.star_rounded,
+                            ),
+                          ),
+                        Positioned(
+                          bottom: AppSpacing.sm,
+                          left: 0,
+                          right: 0,
+                          child: _Dots(count: photos.length, index: index),
+                        ),
+                      ],
+                      if (isBusy)
+                        ColoredBox(
+                          color: colors.scrim,
+                          child: AccessibleProgress(label: l10n.updatingPhoto),
                         ),
                     ],
                   ),
@@ -102,28 +170,38 @@ class ItemPhotoSection extends StatelessWidget {
               ),
             ),
           ),
-          if (hasPhoto)
+          if (photos.isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(top: AppSpacing.sm),
-              child: Row(
+              child: Wrap(
+                spacing: AppSpacing.sm,
+                runSpacing: AppSpacing.xs,
                 children: [
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      onPressed: enabled ? onChoosePhoto : null,
-                      icon: const Icon(Icons.photo_camera_outlined),
-                      label: Text(l10n.changePhoto),
-                    ),
+                  OutlinedButton.icon(
+                    onPressed: enabled && canAddMore ? widget.onAddPhoto : null,
+                    icon: const Icon(Icons.add_a_photo_outlined),
+                    label: Text(l10n.addPhoto),
                   ),
-                  const SizedBox(width: AppSpacing.sm),
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: AppColors.of(context).error,
-                      ),
-                      onPressed: enabled ? onRemovePhoto : null,
-                      icon: const Icon(Icons.hide_image_outlined),
-                      label: Text(l10n.removePhoto),
+                  if (index > 0)
+                    OutlinedButton.icon(
+                      onPressed: enabled
+                          ? () {
+                              widget.onMakeCover(photos[index].photo.id);
+                              _pages.jumpToPage(0);
+                            }
+                          : null,
+                      icon: const Icon(Icons.star_outline_rounded),
+                      label: Text(l10n.setAsCover),
                     ),
+                  OutlinedButton.icon(
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: colors.error,
+                    ),
+                    onPressed: enabled
+                        ? () => widget.onRemovePhoto(photos[index].photo.id)
+                        : null,
+                    icon: const Icon(Icons.hide_image_outlined),
+                    label: Text(l10n.removePhoto),
                   ),
                 ],
               ),
@@ -139,6 +217,7 @@ class _PhotoImage extends StatelessWidget {
     required this.path,
     required this.itemName,
     this.locationDescription,
+    super.key,
   });
 
   final String path;
@@ -152,18 +231,12 @@ class _PhotoImage extends StatelessWidget {
     return LayoutBuilder(
       // Decodes at the displayed size instead of the stored resolution.
       builder: (context, constraints) {
-        // Decode using the longer displayed side so the JPEG is not stretched
-        // and is never held at camera resolution.
         final widthPx = (constraints.maxWidth * pixelRatio).round();
-        final heightPx = (constraints.maxHeight * pixelRatio).round();
-        final useWidth = constraints.maxWidth >= constraints.maxHeight;
         final location = locationDescription;
         return Image.file(
           File(path),
-          key: ItemPhotoSection.photoKey,
           fit: BoxFit.contain,
-          cacheWidth: useWidth && widthPx > 0 ? widthPx : null,
-          cacheHeight: !useWidth && heightPx > 0 ? heightPx : null,
+          cacheWidth: widthPx > 0 ? widthPx : null,
           gaplessPlayback: true,
           semanticLabel: location == null || location.isEmpty
               ? l10n.photoOf(itemName)
@@ -174,6 +247,81 @@ class _PhotoImage extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+class _Pill extends StatelessWidget {
+  const _Pill({required this.label, this.icon, this.semanticLabel});
+
+  final String label;
+  final IconData? icon;
+  final String? semanticLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
+    return Semantics(
+      label: semanticLabel,
+      excludeSemantics: semanticLabel != null,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: colors.scrim,
+          borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.sm,
+            vertical: AppSpacing.xs / 2,
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (icon != null) ...[
+                Icon(icon, size: 14, color: colors.onPrimary),
+                const SizedBox(width: AppSpacing.xs / 2),
+              ],
+              Text(
+                label,
+                style: Theme.of(context).textTheme.labelSmall
+                    ?.copyWith(color: colors.onPrimary),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Dots extends StatelessWidget {
+  const _Dots({required this.count, required this.index});
+
+  final int count;
+  final int index;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
+    return ExcludeSemantics(
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          for (var i = 0; i < count; i++)
+            AnimatedContainer(
+              duration: motionAware(context, AppSpacing.fade),
+              margin: const EdgeInsets.symmetric(horizontal: 3),
+              width: i == index ? 16 : 6,
+              height: 6,
+              decoration: BoxDecoration(
+                color: i == index
+                    ? colors.onPrimary
+                    : colors.onPrimary.withValues(alpha: 0.5),
+                borderRadius: BorderRadius.circular(3),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

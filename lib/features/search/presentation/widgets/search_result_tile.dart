@@ -8,6 +8,7 @@ import '../../../../core/widgets/glass_card.dart';
 import '../../../locations/domain/location_path_format.dart';
 import '../../../tags/presentation/widgets/tag_chips.dart';
 import '../../../items/presentation/widgets/item_status_badge.dart';
+import '../../../items/presentation/widgets/item_thumbnail.dart';
 import '../providers/search_provider.dart';
 
 class SearchResultTile extends StatelessWidget {
@@ -48,7 +49,7 @@ class SearchResultTile extends StatelessWidget {
       excludeChildSemantics: true,
       child: Row(
         children: [
-          const GlassLeadingIcon(Icons.inventory_2_outlined),
+          ItemThumbnail(itemId: result.item.id, file: result.photoFile),
           const SizedBox(width: AppSpacing.md),
           Expanded(
             child: Column(

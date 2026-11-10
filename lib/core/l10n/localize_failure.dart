@@ -19,6 +19,7 @@ final Map<String, String Function(AppLocalizations)> _localized = {
   'This item no longer exists.': (l) => l.itemNoLongerExists,
   'Stashly could not restore the item.': (l) => l.couldNotRestoreItem,
   'Enter who has the item.': (l) => l.enterBorrower,
+  'This item already has 8 photos.': (l) => l.maxPhotosReached,
   'Stashly could not update the item.': (l) => l.couldNotUpdateItem,
   'Stashly could not load the history.': (l) => l.couldNotLoadHistory,
   'Stashly could not load the trash.': (l) => l.couldNotLoadTrashMessage,

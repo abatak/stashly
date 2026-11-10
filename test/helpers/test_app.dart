@@ -6,6 +6,8 @@ import 'package:stashly/core/error/failures.dart';
 import 'package:stashly/features/items/data/datasources/item_local_data_source.dart';
 import 'package:stashly/features/items/data/datasources/item_photo_local_data_source.dart';
 import 'package:stashly/features/items/data/datasources/item_event_local_data_source.dart';
+import 'package:stashly/features/items/data/datasources/item_gallery_local_data_source.dart';
+import 'package:stashly/features/items/data/repositories/item_photo_repository_impl.dart';
 import 'package:stashly/features/items/data/repositories/item_repository_impl.dart';
 import 'package:stashly/features/items/data/repositories/item_status_repository_impl.dart';
 import 'package:stashly/features/items/domain/services/item_share.dart';
@@ -142,9 +144,12 @@ Widget buildTestApp(
     LocationLocalDataSource(appDatabase),
   );
   final itemDataSource = ItemLocalDataSource(appDatabase);
+  final photoFiles = photoDataSource ?? InMemoryItemPhotoDataSource();
+  final gallery = ItemGalleryLocalDataSource(appDatabase);
   final items = ItemRepositoryImpl(
     itemDataSource,
-    photoDataSource: photoDataSource ?? InMemoryItemPhotoDataSource(),
+    photoDataSource: photoFiles,
+    galleryDataSource: gallery,
   );
   final itemStatus = ItemStatusRepositoryImpl(
     itemDataSource,
@@ -161,6 +166,7 @@ Widget buildTestApp(
     locationRepository: locations,
     itemRepository: items,
     itemStatusRepository: itemStatus,
+    itemPhotoRepository: ItemPhotoRepositoryImpl(gallery, photoFiles),
     photoPicker: photoPicker ?? FakePhotoPicker(),
     reminderService: ReminderService(
       reminders,

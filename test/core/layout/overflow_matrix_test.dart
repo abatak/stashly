@@ -5,6 +5,8 @@ import 'package:stashly/app/router/app_routes.dart';
 import 'package:stashly/core/database/app_database.dart';
 import 'package:stashly/features/items/data/datasources/item_local_data_source.dart';
 import 'package:stashly/features/items/data/datasources/item_event_local_data_source.dart';
+import 'package:stashly/features/items/data/datasources/item_gallery_local_data_source.dart';
+import 'package:stashly/features/items/data/repositories/item_photo_repository_impl.dart';
 import 'package:stashly/features/items/data/repositories/item_repository_impl.dart';
 import 'package:stashly/features/items/data/repositories/item_status_repository_impl.dart';
 import 'package:stashly/features/locations/data/datasources/location_local_data_source.dart';
@@ -15,6 +17,7 @@ import 'package:stashly/features/tags/data/datasources/tag_local_data_source.dar
 import 'package:stashly/features/tags/data/repositories/tag_repository_impl.dart';
 
 import '../../helpers/fake_labels.dart';
+import '../../helpers/fake_photos.dart';
 import '../../helpers/test_app.dart';
 import '../../helpers/test_database.dart';
 
@@ -94,6 +97,13 @@ void main() {
       to: 'Maximilian from the apartment upstairs',
       until: DateTime.utc(2026, 2, 1),
     );
+    final seededPhotos = ItemPhotoRepositoryImpl(
+      ItemGalleryLocalDataSource(appDatabase),
+      InMemoryItemPhotoDataSource(),
+    );
+    for (final name in ['front.jpg', 'side.jpg']) {
+      await seededPhotos.addItemPhoto(item.id, sourcePath: '/picked/$name');
+    }
     ladderId = (await items.createItem(
       name: 'Folding ladder',
       locationId: shelf.id,

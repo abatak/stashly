@@ -1343,4 +1343,24 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get couldNotLoadHistory => 'Stashly konnte den Verlauf nicht laden.';
+
+  @override
+  String photoPosition(int index, int total) {
+    return 'Foto $index von $total';
+  }
+
+  @override
+  String get coverPhoto => 'Titelbild';
+
+  @override
+  String get setAsCover => 'Als Titelbild';
+
+  @override
+  String get coverChanged => 'Titelbild geändert.';
+
+  @override
+  String get closePhotoViewer => 'Foto schließen';
+
+  @override
+  String get maxPhotosReached => 'Dieser Gegenstand hat bereits 8 Fotos.';
 }

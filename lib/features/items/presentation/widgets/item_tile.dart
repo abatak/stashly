@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../domain/entities/item.dart';
 import 'item_status_badge.dart';
+import 'item_thumbnail.dart';
 import '../../../../core/accessibility/app_accessibility.dart';
 import '../../../../core/l10n/app_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -15,6 +16,7 @@ class ItemTile extends StatelessWidget {
     required this.onTap,
     this.tags = const [],
     this.locationPath,
+    this.photoFile,
     super.key,
   });
 
@@ -22,6 +24,9 @@ class ItemTile extends StatelessWidget {
   final VoidCallback onTap;
   final List<Tag> tags;
   final String? locationPath;
+
+  /// The cover photo file, shown instead of the item icon.
+  final String? photoFile;
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +50,7 @@ class ItemTile extends StatelessWidget {
       excludeChildSemantics: true,
       child: Row(
         children: [
-          const GlassLeadingIcon(Icons.inventory_2_outlined),
+          ItemThumbnail(itemId: item.id, file: photoFile),
           const SizedBox(width: AppSpacing.md),
           Expanded(
             child: Column(

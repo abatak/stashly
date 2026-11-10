@@ -1342,4 +1342,24 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get couldNotLoadHistory => 'Stashly nije mogao učitati povijest.';
+
+  @override
+  String photoPosition(int index, int total) {
+    return 'Fotografija $index od $total';
+  }
+
+  @override
+  String get coverPhoto => 'Naslovna';
+
+  @override
+  String get setAsCover => 'Postavi kao naslovnu';
+
+  @override
+  String get coverChanged => 'Naslovna fotografija promijenjena.';
+
+  @override
+  String get closePhotoViewer => 'Zatvori fotografiju';
+
+  @override
+  String get maxPhotosReached => 'Ova stavka već ima 8 fotografija.';
 }

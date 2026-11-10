@@ -383,22 +383,6 @@ class ItemLocalDataSource {
     return {for (final row in rows) row['id']! as String};
   }
 
-  /// Sets or clears (null) the photo reference. Returns the number of
-  /// updated rows.
-  Future<int> updatePhotoPath(
-    String id, {
-    required String? photoPath,
-    required DateTime updatedAt,
-  }) async {
-    final db = await _appDatabase.database;
-    return db.update(
-      _table,
-      {'photo_path': photoPath, 'updated_at': updatedAt.millisecondsSinceEpoch},
-      where: 'id = ? AND $_active',
-      whereArgs: [id],
-    );
-  }
-
   /// Deletes the row for good (with its reminders, tags, photos and
   /// history). Returns the number of deleted rows.
   Future<int> delete(String id) async {

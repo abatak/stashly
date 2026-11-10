@@ -2,7 +2,9 @@ import 'package:flutter/foundation.dart';
 
 import '../../../../core/error/failures.dart';
 import '../../../items/domain/entities/item.dart';
+import '../../../items/domain/repositories/item_photo_repository.dart';
 import '../../../items/domain/repositories/item_repository.dart';
+import '../../../items/presentation/cover_photo_files.dart';
 import '../../../items/domain/repositories/item_status_repository.dart';
 import '../../../locations/domain/entities/location.dart';
 import '../../../locations/domain/repositories/location_repository.dart';
@@ -15,11 +17,15 @@ class RecentItem {
     required this.item,
     required this.locationPath,
     required this.tags,
+    this.photoFile,
   });
 
   final Item item;
   final List<Location> locationPath;
   final List<Tag> tags;
+
+  /// The cover photo file for the thumbnail, if there is one.
+  final String? photoFile;
 }
 
 enum HomeOverviewStatus { loading, ready, error }
@@ -32,6 +38,7 @@ class HomeOverviewProvider extends ChangeNotifier {
     this._reminders,
     this._tags, {
     ItemStatusRepository? status,
+    this._photos,
   }) : _itemStatus = status;
 
   static const int recentLimit = 5;
@@ -41,6 +48,7 @@ class HomeOverviewProvider extends ChangeNotifier {
   final ReminderRepository _reminders;
   final TagRepository _tags;
   final ItemStatusRepository? _itemStatus;
+  final ItemPhotoRepository? _photos;
 
   HomeOverviewStatus _status = HomeOverviewStatus.loading;
   String? _errorMessage;
@@ -80,6 +88,7 @@ class HomeOverviewProvider extends ChangeNotifier {
       final tags = await _tags.getTagsForItems({
         for (final item in recent) item.id,
       });
+      final photoFiles = await loadCoverPhotoFiles(_photos, recent);
       _itemCount = itemCount;
       _locationCount = locationCount;
       _reminderCount = reminderCount;
@@ -90,6 +99,7 @@ class HomeOverviewProvider extends ChangeNotifier {
             item: item,
             locationPath: paths[item.locationId] ?? const [],
             tags: tags[item.id] ?? const [],
+            photoFile: photoFiles[item.id],
           ),
       ];
       _status = HomeOverviewStatus.ready;

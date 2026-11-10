@@ -2189,6 +2189,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stashly couldn’t load the history.'**
   String get couldNotLoadHistory;
+
+  /// No description provided for @photoPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo {index} of {total}'**
+  String photoPosition(int index, int total);
+
+  /// No description provided for @coverPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover'**
+  String get coverPhoto;
+
+  /// No description provided for @setAsCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Make cover'**
+  String get setAsCover;
+
+  /// No description provided for @coverChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover photo changed.'**
+  String get coverChanged;
+
+  /// No description provided for @closePhotoViewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Close photo'**
+  String get closePhotoViewer;
+
+  /// No description provided for @maxPhotosReached.
+  ///
+  /// In en, this message translates to:
+  /// **'This item already has 8 photos.'**
+  String get maxPhotosReached;
 }
 
 class _AppLocalizationsDelegate
