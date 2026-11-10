@@ -93,10 +93,19 @@ void main() {
     expect(find.text('Delete “USB-C HDMI Adapter”?'), findsOneWidget);
     await tapAndSettle(tester, find.widgetWithText(FilledButton, 'Delete'));
 
-    expect(find.text('Deleted “USB-C HDMI Adapter”.'), findsOneWidget);
+    expect(
+      find.text('Moved “USB-C HDMI Adapter” to the trash.'),
+      findsOneWidget,
+    );
     expect(find.text('Nothing inside “Bedroom” yet'), findsOneWidget);
     expect(await items.getItemsByLocation(bedroom.id), isEmpty);
     expect(await items.getAllItems(), isEmpty);
+
+    // Undo brings it straight back into the list.
+    await tapAndSettle(tester, find.text('Undo'));
+    expect(find.text('Restored “USB-C HDMI Adapter”.'), findsOneWidget);
+    expect(find.text('USB-C HDMI Adapter'), findsOneWidget);
+    expect(await items.getItemsByLocation(bedroom.id), hasLength(1));
   });
 
   testWidgets('keeps the form open and explains an invalid name', (

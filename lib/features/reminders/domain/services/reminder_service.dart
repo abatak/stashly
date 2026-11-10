@@ -140,9 +140,23 @@ class ReminderService {
     }
   }
 
-  /// Call after deleting an item; its reminder rows go with it.
+  /// Call after deleting an item or moving it to the trash. Reminder rows
+  /// of a trashed item are kept so [rescheduleForItem] can bring them back.
   Future<void> cancelNotificationsForItem(String itemId) =>
       _bestEffort(() => _notifications.cancelRemindersForItem(itemId));
+
+  /// Schedules the item's future reminders again, for example after it was
+  /// restored from the trash. Best effort: the restore itself already
+  /// succeeded, so a notification problem is only logged.
+  Future<void> rescheduleForItem(String itemId) => _bestEffort(() async {
+    final reminders = await _reminders.getRemindersForItem(itemId);
+    final upcoming = reminders.where((r) => _isFuture(r.scheduledAt));
+    if (upcoming.isEmpty) return;
+    final subject = await _subject(itemId);
+    for (final reminder in upcoming) {
+      await _notifications.scheduleReminder(_notification(reminder, subject));
+    }
+  });
 
   void _requireFuture(DateTime scheduledAt) {
     if (!_isFuture(scheduledAt)) {

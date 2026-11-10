@@ -1,8 +1,16 @@
+import 'package:sqflite/sqflite.dart';
+
 import '../../../../core/database/app_database.dart';
 import '../../domain/entities/item.dart';
+import '../../domain/entities/item_event.dart';
+import 'item_event_local_data_source.dart';
 
 /// SQLite access for the `items` table. Throws sqflite exceptions;
 /// the repository translates them into failures.
+///
+/// Lists, counts and search only see active items; trashed items are read
+/// through [findById] and [findTrashed]. Changes that belong in the item
+/// history write their event in the same transaction.
 class ItemLocalDataSource {
   ItemLocalDataSource(this._appDatabase);
 
@@ -10,10 +18,26 @@ class ItemLocalDataSource {
 
   static const String _table = 'items';
   static const String _orderBy = 'name, created_at';
+  static const String _active = 'deleted_at IS NULL';
+
+  /// The database these items live in, for related data sources.
+  AppDatabase get appDatabase => _appDatabase;
 
   Future<void> insert(Item item) async {
     final db = await _appDatabase.database;
-    await db.insert(_table, _toRow(item));
+    await db.transaction((txn) async {
+      await txn.insert(_table, _toRow(item));
+      await ItemEventLocalDataSource.insert(
+        txn,
+        itemId: item.id,
+        kind: ItemEventKind.created,
+        at: item.createdAt,
+        toPath: await ItemEventLocalDataSource.locationPathText(
+          txn,
+          item.locationId,
+        ),
+      );
+    });
   }
 
   Future<Item?> findById(String id) async {
@@ -31,7 +55,7 @@ class ItemLocalDataSource {
     final db = await _appDatabase.database;
     final rows = await db.query(
       _table,
-      where: 'location_id = ?',
+      where: 'location_id = ? AND $_active',
       whereArgs: [locationId],
       orderBy: _orderBy,
     );
@@ -40,13 +64,15 @@ class ItemLocalDataSource {
 
   Future<List<Item>> findAll() async {
     final db = await _appDatabase.database;
-    final rows = await db.query(_table, orderBy: _orderBy);
+    final rows = await db.query(_table, where: _active, orderBy: _orderBy);
     return rows.map(_fromRow).toList();
   }
 
   Future<int> count() async {
     final db = await _appDatabase.database;
-    final rows = await db.rawQuery('SELECT COUNT(*) AS c FROM $_table');
+    final rows = await db.rawQuery(
+      'SELECT COUNT(*) AS c FROM $_table WHERE $_active',
+    );
     return rows.single['c']! as int;
   }
 
@@ -55,6 +81,7 @@ class ItemLocalDataSource {
     final db = await _appDatabase.database;
     final rows = await db.query(
       _table,
+      where: _active,
       orderBy: 'created_at DESC, id DESC',
       limit: limit,
     );
@@ -67,7 +94,7 @@ class ItemLocalDataSource {
       '''
       SELECT items.* FROM items
       INNER JOIN item_tags ON item_tags.item_id = items.id
-      WHERE item_tags.tag_id = ?
+      WHERE item_tags.tag_id = ? AND items.deleted_at IS NULL
       ORDER BY $_orderBy
       ''',
       [tagId],
@@ -108,6 +135,7 @@ class ItemLocalDataSource {
         )
       )
       $tagFilter
+      AND $_active
       ORDER BY
         CASE
           WHEN name = ? THEN 0
@@ -133,38 +161,146 @@ class ItemLocalDataSource {
       .replaceAll('%', r'\%')
       .replaceAll('_', r'\_');
 
-  /// Returns the number of updated rows.
+  /// Saves the editable fields of an active item. A location change is
+  /// recorded in the history. Returns the number of updated rows.
   Future<int> update(Item item) async {
     final db = await _appDatabase.database;
-    return db.update(
-      _table,
-      {
-        'name': item.name,
-        'notes': item.notes,
-        'location_id': item.locationId,
-        'updated_at': item.updatedAt.millisecondsSinceEpoch,
-      },
-      where: 'id = ?',
-      whereArgs: [item.id],
-    );
+    return db.transaction((txn) async {
+      final move = await _prepareMove(txn, item.id, item.locationId);
+      final rows = await txn.update(
+        _table,
+        {
+          'name': item.name,
+          'notes': item.notes,
+          'location_id': item.locationId,
+          'updated_at': item.updatedAt.millisecondsSinceEpoch,
+        },
+        where: 'id = ? AND $_active',
+        whereArgs: [item.id],
+      );
+      if (rows > 0) await move?.call(item.updatedAt);
+      return rows;
+    });
   }
 
-  /// Returns the number of updated rows.
+  /// Moves an active item and records the move. Returns the number of
+  /// updated rows.
   Future<int> updateLocation(
     String id, {
     required String locationId,
     required DateTime updatedAt,
   }) async {
     final db = await _appDatabase.database;
-    return db.update(
+    return db.transaction((txn) async {
+      final move = await _prepareMove(txn, id, locationId);
+      final rows = await txn.update(
+        _table,
+        {
+          'location_id': locationId,
+          'updated_at': updatedAt.millisecondsSinceEpoch,
+        },
+        where: 'id = ? AND $_active',
+        whereArgs: [id],
+      );
+      if (rows > 0) await move?.call(updatedAt);
+      return rows;
+    });
+  }
+
+  /// Reads both paths before the update, so the event shows where the item
+  /// came from. Returns null when the location does not change.
+  Future<Future<void> Function(DateTime at)?> _prepareMove(
+    Transaction txn,
+    String id,
+    String newLocationId,
+  ) async {
+    final rows = await txn.query(
       _table,
-      {
-        'location_id': locationId,
-        'updated_at': updatedAt.millisecondsSinceEpoch,
-      },
+      columns: ['location_id'],
       where: 'id = ?',
       whereArgs: [id],
     );
+    if (rows.isEmpty) return null;
+    final oldLocationId = rows.single['location_id']! as String;
+    if (oldLocationId == newLocationId) return null;
+    final fromPath = await ItemEventLocalDataSource.locationPathText(
+      txn,
+      oldLocationId,
+    );
+    final toPath = await ItemEventLocalDataSource.locationPathText(
+      txn,
+      newLocationId,
+    );
+    return (at) => ItemEventLocalDataSource.insert(
+      txn,
+      itemId: id,
+      kind: ItemEventKind.moved,
+      at: at,
+      fromPath: fromPath,
+      toPath: toPath,
+    );
+  }
+
+  /// Moves an active item to the trash ([deletedAt] set) or restores a
+  /// trashed one ([deletedAt] null), recording it in the history. Returns
+  /// the number of updated rows.
+  Future<int> setTrashed(
+    String id, {
+    required DateTime? deletedAt,
+    required DateTime now,
+  }) async {
+    final db = await _appDatabase.database;
+    return db.transaction((txn) async {
+      final rows = await txn.update(
+        _table,
+        {'deleted_at': deletedAt?.millisecondsSinceEpoch},
+        where: deletedAt == null
+            ? 'id = ? AND deleted_at IS NOT NULL'
+            : 'id = ? AND $_active',
+        whereArgs: [id],
+      );
+      if (rows > 0) {
+        await ItemEventLocalDataSource.insert(
+          txn,
+          itemId: id,
+          kind: deletedAt == null
+              ? ItemEventKind.restored
+              : ItemEventKind.trashed,
+          at: now,
+        );
+      }
+      return rows;
+    });
+  }
+
+  /// Trashed items, most recently trashed first.
+  Future<List<Item>> findTrashed() async {
+    final db = await _appDatabase.database;
+    final rows = await db.query(
+      _table,
+      where: 'deleted_at IS NOT NULL',
+      orderBy: 'deleted_at DESC, name',
+    );
+    return rows.map(_fromRow).toList();
+  }
+
+  /// Ids of items trashed before [cutoff].
+  Future<List<String>> findTrashedIdsBefore(DateTime cutoff) async {
+    final db = await _appDatabase.database;
+    final rows = await db.query(
+      _table,
+      columns: ['id'],
+      where: 'deleted_at IS NOT NULL AND deleted_at < ?',
+      whereArgs: [cutoff.millisecondsSinceEpoch],
+    );
+    return [for (final row in rows) row['id']! as String];
+  }
+
+  /// Ids of every item in the database, trashed or not.
+  Future<Set<String>> findAllIds() async {
+    final db = await _appDatabase.database;
+    final rows = await db.query(_table, columns: ['id']);
+    return {for (final row in rows) row['id']! as String};
   }
 
   /// Sets or clears (null) the photo reference. Returns the number of
@@ -178,12 +314,13 @@ class ItemLocalDataSource {
     return db.update(
       _table,
       {'photo_path': photoPath, 'updated_at': updatedAt.millisecondsSinceEpoch},
-      where: 'id = ?',
+      where: 'id = ? AND $_active',
       whereArgs: [id],
     );
   }
 
-  /// Returns the number of deleted rows.
+  /// Deletes the row for good (with its reminders, tags, photos and
+  /// history). Returns the number of deleted rows.
   Future<int> delete(String id) async {
     final db = await _appDatabase.database;
     return db.delete(_table, where: 'id = ?', whereArgs: [id]);
@@ -197,6 +334,10 @@ class ItemLocalDataSource {
     'photo_path': item.photoPath,
     'created_at': item.createdAt.millisecondsSinceEpoch,
     'updated_at': item.updatedAt.millisecondsSinceEpoch,
+    'status': item.status.storageValue,
+    'lent_to': item.lentTo,
+    'lent_until': item.lentUntil?.millisecondsSinceEpoch,
+    'deleted_at': item.deletedAt?.millisecondsSinceEpoch,
   };
 
   static Item _fromRow(Map<String, Object?> row) => Item(
@@ -207,7 +348,14 @@ class ItemLocalDataSource {
     photoPath: row['photo_path'] as String?,
     createdAt: _readTimestamp(row['created_at']),
     updatedAt: _readTimestamp(row['updated_at']),
+    status: ItemStatus.parse(row['status'] as String?),
+    lentTo: row['lent_to'] as String?,
+    lentUntil: _readOptionalTimestamp(row['lent_until']),
+    deletedAt: _readOptionalTimestamp(row['deleted_at']),
   );
+
+  static DateTime? _readOptionalTimestamp(Object? value) =>
+      value == null ? null : _readTimestamp(value);
 
   static DateTime _readTimestamp(Object? value) =>
       DateTime.fromMillisecondsSinceEpoch(value! as int, isUtc: true);

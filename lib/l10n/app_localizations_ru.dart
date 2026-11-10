@@ -351,7 +351,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get deleteItemMessage =>
-      'Вещь будет удалена из Stashly. Отменить нельзя.';
+      'Предмет попадёт в корзину. Его можно восстановить в течение 30 дней.';
 
   @override
   String get couldNotShareItem => 'Stashly не смог поделиться этой вещью.';
@@ -1053,4 +1053,126 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get scanAgain => 'Сканировать снова';
+
+  @override
+  String movedToTrashNamed(String name) {
+    return '«$name» перемещён в корзину.';
+  }
+
+  @override
+  String restoredNamed(String name) {
+    return '«$name» восстановлен.';
+  }
+
+  @override
+  String get undo => 'Отменить';
+
+  @override
+  String get trash => 'Корзина';
+
+  @override
+  String get trashSubtitle => 'Удалённые предметы хранятся 30 дней';
+
+  @override
+  String get trashEmptyTitle => 'Корзина пуста';
+
+  @override
+  String get trashEmptyMessage =>
+      'Удалённые предметы хранятся здесь 30 дней, затем удаляются навсегда.';
+
+  @override
+  String get trashInfo =>
+      'Предметы удаляются навсегда через 30 дней после удаления.';
+
+  @override
+  String trashDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Осталось $count дня',
+      many: 'Осталось $count дней',
+      few: 'Осталось $count дня',
+      one: 'Остался $count день',
+      zero: 'Удаляется сегодня',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get restore => 'Восстановить';
+
+  @override
+  String restoreNamed(String name) {
+    return 'Восстановить «$name»';
+  }
+
+  @override
+  String get deleteForever => 'Удалить навсегда';
+
+  @override
+  String deleteForeverNamed(String name) {
+    return 'Удалить «$name» навсегда';
+  }
+
+  @override
+  String deleteForeverTitle(String name) {
+    return 'Удалить «$name» навсегда?';
+  }
+
+  @override
+  String get deleteForeverMessage =>
+      'Фото, метки, напоминания и история тоже будут удалены. Это нельзя отменить.';
+
+  @override
+  String deletedForeverNamed(String name) {
+    return '«$name» удалён навсегда.';
+  }
+
+  @override
+  String get emptyTrash => 'Очистить корзину';
+
+  @override
+  String get emptyTrashTitle => 'Очистить корзину?';
+
+  @override
+  String emptyTrashMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count предмета будут удалены',
+      many: '$count предметов будут удалены',
+      few: '$count предмета будут удалены',
+      one: '$count предмет будет удалён',
+    );
+    return '$_temp0 навсегда. Это нельзя отменить.';
+  }
+
+  @override
+  String get trashEmptied => 'Корзина очищена.';
+
+  @override
+  String get couldNotLoadTrash => 'Не удалось загрузить корзину';
+
+  @override
+  String get dataSection => 'Данные';
+
+  @override
+  String deleteLocationTrashedNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count предмета отсюда в корзине тоже будут удалены',
+      many: '$count предметов отсюда в корзине тоже будут удалены',
+      few: '$count предмета отсюда в корзине тоже будут удалены',
+      one: '$count предмет отсюда в корзине тоже будет удалён',
+    );
+    return '$_temp0 навсегда.';
+  }
+
+  @override
+  String get couldNotRestoreItem => 'Stashly не удалось восстановить предмет.';
+
+  @override
+  String get couldNotLoadTrashMessage =>
+      'Stashly не удалось загрузить корзину.';
 }

@@ -341,7 +341,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get shareItem => '分享物品';
 
   @override
-  String get deleteItemMessage => '该物品将从 Stashly 中删除。此操作无法撤销。';
+  String get deleteItemMessage => '它将移到回收站，30 天内可以恢复。';
 
   @override
   String get couldNotShareItem => 'Stashly 无法分享该物品。';
@@ -991,4 +991,113 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get scanAgain => '重新扫描';
+
+  @override
+  String movedToTrashNamed(String name) {
+    return '已将“$name”移到回收站。';
+  }
+
+  @override
+  String restoredNamed(String name) {
+    return '已恢复“$name”。';
+  }
+
+  @override
+  String get undo => '撤销';
+
+  @override
+  String get trash => '回收站';
+
+  @override
+  String get trashSubtitle => '已删除的物品，保留 30 天';
+
+  @override
+  String get trashEmptyTitle => '回收站是空的';
+
+  @override
+  String get trashEmptyMessage => '已删除的物品会在这里保留 30 天，之后将被永久删除。';
+
+  @override
+  String get trashInfo => '此处的物品会在删除 30 天后被永久删除。';
+
+  @override
+  String trashDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '还剩 $count 天',
+      zero: '今天删除',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get restore => '恢复';
+
+  @override
+  String restoreNamed(String name) {
+    return '恢复“$name”';
+  }
+
+  @override
+  String get deleteForever => '永久删除';
+
+  @override
+  String deleteForeverNamed(String name) {
+    return '永久删除“$name”';
+  }
+
+  @override
+  String deleteForeverTitle(String name) {
+    return '要永久删除“$name”吗？';
+  }
+
+  @override
+  String get deleteForeverMessage => '其照片、标签、提醒和历史记录也会被删除，且无法撤销。';
+
+  @override
+  String deletedForeverNamed(String name) {
+    return '已永久删除“$name”。';
+  }
+
+  @override
+  String get emptyTrash => '清空回收站';
+
+  @override
+  String get emptyTrashTitle => '要清空回收站吗？';
+
+  @override
+  String emptyTrashMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '将永久删除 $count 件物品',
+    );
+    return '$_temp0，且无法撤销。';
+  }
+
+  @override
+  String get trashEmptied => '回收站已清空。';
+
+  @override
+  String get couldNotLoadTrash => '无法加载回收站';
+
+  @override
+  String get dataSection => '数据';
+
+  @override
+  String deleteLocationTrashedNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '回收站中来自此处的 $count 件物品也会被永久删除',
+    );
+    return '$_temp0。';
+  }
+
+  @override
+  String get couldNotRestoreItem => 'Stashly 无法恢复该物品。';
+
+  @override
+  String get couldNotLoadTrashMessage => 'Stashly 无法加载回收站。';
 }

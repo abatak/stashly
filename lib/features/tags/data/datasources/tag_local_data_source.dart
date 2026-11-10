@@ -46,7 +46,15 @@ class TagLocalDataSource {
 
   Future<List<Tag>> findAll() async {
     final db = await _appDatabase.database;
-    final rows = await db.query(_tags, orderBy: 'name, created_at');
+    // Tags used only by trashed items are hidden until the item returns.
+    final rows = await db.rawQuery('''
+      SELECT * FROM $_tags WHERE id IN (
+        SELECT item_tags.tag_id FROM item_tags
+        INNER JOIN items ON items.id = item_tags.item_id
+        WHERE items.deleted_at IS NULL
+      )
+      ORDER BY name, created_at
+    ''');
     return rows.map(_fromRow).toList();
   }
 

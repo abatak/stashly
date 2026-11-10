@@ -185,19 +185,22 @@ void main() {
     );
   });
 
-  test('deleting an item deletes its reminders and no others', () async {
-    final adapterReminder = await reminders.createReminder(
-      itemId: adapter.id,
-      scheduledAt: DateTime.utc(2026, 1, 2),
-    );
-    final chargerReminder = await reminders.createReminder(
-      itemId: charger.id,
-      scheduledAt: DateTime.utc(2026, 1, 2),
-    );
+  test(
+    'deleting an item for good deletes its reminders and no others',
+    () async {
+      final adapterReminder = await reminders.createReminder(
+        itemId: adapter.id,
+        scheduledAt: DateTime.utc(2026, 1, 2),
+      );
+      final chargerReminder = await reminders.createReminder(
+        itemId: charger.id,
+        scheduledAt: DateTime.utc(2026, 1, 2),
+      );
 
-    await items.deleteItem(adapter.id);
+      await items.deleteItemPermanently(adapter.id);
 
-    expect(await reminders.getReminderById(adapterReminder.id), isNull);
-    expect(await reminders.getReminderById(chargerReminder.id), isNotNull);
-  });
+      expect(await reminders.getReminderById(adapterReminder.id), isNull);
+      expect(await reminders.getReminderById(chargerReminder.id), isNotNull);
+    },
+  );
 }

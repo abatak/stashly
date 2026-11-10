@@ -78,6 +78,11 @@ void main() {
       notes: 'Batteries charged in spring. Bits are in the small red case.',
     );
     await tags.setItemTags(item.id, ['tools', 'electric', 'borrowed']);
+    final broken = await items.createItem(
+      name: 'Old umbrella with a broken handle from the summer holiday',
+      locationId: shelf.id,
+    );
+    await items.trashItem(broken.id);
     shelfId = shelf.id;
     itemId = item.id;
   });
@@ -191,6 +196,7 @@ void main() {
             'new item': AppRoutes.newItemPath(locationId: shelfId),
             'quick add': AppRoutes.quickAddPath(locationId: shelfId),
             'settings': AppRoutes.settings,
+            'trash': AppRoutes.trash,
             'language': AppRoutes.language,
             'missing item': AppRoutes.itemPath('missing'),
             'missing location': AppRoutes.locationPath('missing'),

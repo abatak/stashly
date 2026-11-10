@@ -6,6 +6,7 @@ import '../../../../app/router/app_routes.dart';
 import '../../../../core/accessibility/app_accessibility.dart';
 import '../../../../core/l10n/app_l10n.dart';
 import '../../../../core/l10n/localize_failure.dart';
+import '../../../../core/state/reload_on_data_changes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/glass_input.dart';
 import '../../../../core/widgets/status_message.dart';
@@ -67,15 +68,19 @@ class _SearchPageState extends State<SearchPage> {
           },
         ),
       ],
-      child: Scaffold(
-        appBar: AppBar(title: Text(context.l10n.search)),
-        body: Column(
-          children: [
-            // The field lives in the body, not in a fixed-height app bar,
-            // so it can grow with large text.
-            _SearchField(controller: _query, focusNode: _focusNode),
-            const Expanded(child: _SearchBody()),
-          ],
+      // Undo after deleting from a result, or a restored backup.
+      child: ReloadOnDataChanges(
+        onChanged: (context) => context.read<SearchProvider>().refresh(),
+        child: Scaffold(
+          appBar: AppBar(title: Text(context.l10n.search)),
+          body: Column(
+            children: [
+              // The field lives in the body, not in a fixed-height app bar,
+              // so it can grow with large text.
+              _SearchField(controller: _query, focusNode: _focusNode),
+              const Expanded(child: _SearchBody()),
+            ],
+          ),
         ),
       ),
     );

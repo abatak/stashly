@@ -19,15 +19,20 @@ typedef DatabaseMigration = Future<void> Function(DatabaseExecutor db);
 /// * 3 - optional `items.photo_path`.
 /// * 4 - `reminders` for items.
 /// * 5 - `tags` and `item_tags`. Existing items simply have no tags.
+/// * 6 - trash (`items.deleted_at`), item status and lending, the
+///   `item_events` history and `item_photos` for several photos per item.
+///   Existing photos become each item's first photo; every item starts
+///   "in place".
 abstract final class DatabaseMigrations {
   static const int baselineVersion = 1;
-  static const int currentVersion = 5;
+  static const int currentVersion = 6;
 
   static final Map<int, DatabaseMigration> _steps = {
     2: _createLocationsAndItems,
     3: _addItemPhotoPath,
     4: _createReminders,
     5: _createTags,
+    6: _addTrashStatusHistoryAndPhotos,
   };
 
   /// Applies every step after [from] up to and including [to], in order.
@@ -139,6 +144,54 @@ abstract final class DatabaseMigrations {
             SELECT 1 FROM item_tags WHERE tag_id = OLD.tag_id
           );
       END
+    ''');
+  }
+
+  static Future<void> _addTrashStatusHistoryAndPhotos(
+    DatabaseExecutor db,
+  ) async {
+    // Trashed items keep their row (and so their location) until purged.
+    await db.execute('ALTER TABLE items ADD COLUMN deleted_at INTEGER');
+    await db.execute('''
+      ALTER TABLE items ADD COLUMN status TEXT NOT NULL DEFAULT 'in_place'
+        CHECK (status IN ('in_place', 'lent', 'missing'))
+    ''');
+    await db.execute('ALTER TABLE items ADD COLUMN lent_to TEXT');
+    await db.execute('ALTER TABLE items ADD COLUMN lent_until INTEGER');
+    await db.execute('CREATE INDEX idx_items_deleted_at ON items (deleted_at)');
+
+    // History stores location paths as text, so it stays readable after a
+    // location is renamed or deleted; hence no foreign key to locations.
+    await db.execute('''
+      CREATE TABLE item_events (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        item_id TEXT NOT NULL REFERENCES items (id) ON DELETE CASCADE,
+        kind TEXT NOT NULL,
+        detail TEXT,
+        at INTEGER NOT NULL
+      )
+    ''');
+    await db.execute(
+      'CREATE INDEX idx_item_events_item ON item_events (item_id, at)',
+    );
+
+    await db.execute('''
+      CREATE TABLE item_photos (
+        id TEXT PRIMARY KEY NOT NULL,
+        item_id TEXT NOT NULL REFERENCES items (id) ON DELETE CASCADE,
+        path TEXT NOT NULL,
+        position INTEGER NOT NULL,
+        created_at INTEGER NOT NULL
+      )
+    ''');
+    await db.execute(
+      'CREATE INDEX idx_item_photos_item ON item_photos (item_id, position)',
+    );
+    // Each existing photo becomes that item's first (cover) photo.
+    await db.execute('''
+      INSERT INTO item_photos (id, item_id, path, position, created_at)
+      SELECT lower(hex(randomblob(16))), id, photo_path, 0, updated_at
+      FROM items WHERE photo_path IS NOT NULL
     ''');
   }
 }

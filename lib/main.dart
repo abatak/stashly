@@ -46,7 +46,10 @@ void main() {
 
   runApp(
     StashlyApp(
-      startupRepository: AppStartupRepositoryImpl(appDatabase),
+      startupRepository: AppStartupRepositoryImpl(
+        appDatabase,
+        housekeeping: itemRepository.purgeExpiredTrash,
+      ),
       locationRepository: locationRepository,
       itemRepository: itemRepository,
       photoPicker: DevicePhotoPicker(),

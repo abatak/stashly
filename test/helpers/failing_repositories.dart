@@ -100,7 +100,22 @@ class FailingItemRepository implements ItemRepository {
   Future<Item> moveItem(String id, {required String locationId}) => _fail();
 
   @override
-  Future<void> deleteItem(String id) => _fail();
+  Future<void> trashItem(String id) => _fail();
+
+  @override
+  Future<Item> restoreItem(String id) => _fail();
+
+  @override
+  Future<List<Item>> getTrashedItems() => _fail();
+
+  @override
+  Future<void> deleteItemPermanently(String id) => _fail();
+
+  @override
+  Future<int> emptyTrash() => _fail();
+
+  @override
+  Future<void> purgeExpiredTrash() => _fail();
 }
 
 /// Every call fails with [testFailure], to exercise error states.

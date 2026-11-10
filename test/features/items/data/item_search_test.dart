@@ -210,12 +210,12 @@ void main() {
       expect(await searchNames('dongle'), ['Video Dongle']);
     });
 
-    test('no longer finds a deleted item', () async {
+    test('no longer finds an item in the trash', () async {
       final item = await repository.createItem(
         name: 'HDMI Adapter',
         locationId: drawer.id,
       );
-      await repository.deleteItem(item.id);
+      await repository.trashItem(item.id);
 
       expect(await searchNames('hdmi'), isEmpty);
     });

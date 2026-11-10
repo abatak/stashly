@@ -771,7 +771,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteItemMessage.
   ///
   /// In en, this message translates to:
-  /// **'This item will be removed from Stashly. This cannot be undone.'**
+  /// **'It moves to the trash. You can restore it for 30 days.'**
   String get deleteItemMessage;
 
   /// No description provided for @couldNotShareItem.
@@ -1787,6 +1787,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Scan again'**
   String get scanAgain;
+
+  /// No description provided for @movedToTrashNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved “{name}” to the trash.'**
+  String movedToTrashNamed(String name);
+
+  /// No description provided for @restoredNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Restored “{name}”.'**
+  String restoredNamed(String name);
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// No description provided for @trash.
+  ///
+  /// In en, this message translates to:
+  /// **'Trash'**
+  String get trash;
+
+  /// No description provided for @trashSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted items, kept for 30 days'**
+  String get trashSubtitle;
+
+  /// No description provided for @trashEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The trash is empty'**
+  String get trashEmptyTitle;
+
+  /// No description provided for @trashEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted items stay here for 30 days, then they are removed for good.'**
+  String get trashEmptyMessage;
+
+  /// No description provided for @trashInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Items here are deleted for good 30 days after you delete them.'**
+  String get trashInfo;
+
+  /// No description provided for @trashDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Removed today} one{1 day left} other{{count} days left}}'**
+  String trashDaysLeft(int count);
+
+  /// No description provided for @restore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get restore;
+
+  /// No description provided for @restoreNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore “{name}”'**
+  String restoreNamed(String name);
+
+  /// No description provided for @deleteForever.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete forever'**
+  String get deleteForever;
+
+  /// No description provided for @deleteForeverNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete “{name}” forever'**
+  String deleteForeverNamed(String name);
+
+  /// No description provided for @deleteForeverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete “{name}” forever?'**
+  String deleteForeverTitle(String name);
+
+  /// No description provided for @deleteForeverMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Its photos, tags, reminders and history are deleted too. This cannot be undone.'**
+  String get deleteForeverMessage;
+
+  /// No description provided for @deletedForeverNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted “{name}” for good.'**
+  String deletedForeverNamed(String name);
+
+  /// No description provided for @emptyTrash.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty trash'**
+  String get emptyTrash;
+
+  /// No description provided for @emptyTrashTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty the trash?'**
+  String get emptyTrashTitle;
+
+  /// No description provided for @emptyTrashMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 item is} other{{count} items are}} deleted for good. This cannot be undone.'**
+  String emptyTrashMessage(int count);
+
+  /// No description provided for @trashEmptied.
+  ///
+  /// In en, this message translates to:
+  /// **'Trash emptied.'**
+  String get trashEmptied;
+
+  /// No description provided for @couldNotLoadTrash.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load the trash'**
+  String get couldNotLoadTrash;
+
+  /// No description provided for @dataSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Data'**
+  String get dataSection;
+
+  /// No description provided for @deleteLocationTrashedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 item from it in the trash is} other{{count} items from it in the trash are}} deleted for good too.'**
+  String deleteLocationTrashedNote(int count);
+
+  /// No description provided for @couldNotRestoreItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Stashly couldn’t restore the item.'**
+  String get couldNotRestoreItem;
+
+  /// No description provided for @couldNotLoadTrashMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Stashly couldn’t load the trash.'**
+  String get couldNotLoadTrashMessage;
 }
 
 class _AppLocalizationsDelegate

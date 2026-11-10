@@ -69,6 +69,26 @@ class SettingsPage extends StatelessWidget {
               onTap: () => context.push(AppRoutes.language),
             ),
           ),
+          const SizedBox(height: AppSpacing.lg),
+          Semantics(
+            header: true,
+            child: Text(
+              l10n.dataSection,
+              style: textTheme.labelLarge?.copyWith(
+                color: colors.onSurfaceVariant,
+              ),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          GlassCard(
+            child: ListTile(
+              leading: const Icon(Icons.delete_outline),
+              title: Text(l10n.trash),
+              subtitle: Text(l10n.trashSubtitle),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push(AppRoutes.trash),
+            ),
+          ),
           if (kDebugMode) ...[
             const SizedBox(height: AppSpacing.lg),
             GlassCard(

@@ -343,7 +343,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get shareItem => 'アイテムを共有';
 
   @override
-  String get deleteItemMessage => 'このアイテムは Stashly から削除され、元に戻せません。';
+  String get deleteItemMessage => 'ゴミ箱に移動します。30日以内なら元に戻せます。';
 
   @override
   String get couldNotShareItem => 'Stashly はこのアイテムを共有できませんでした。';
@@ -996,4 +996,113 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get scanAgain => 'もう一度スキャン';
+
+  @override
+  String movedToTrashNamed(String name) {
+    return '「$name」をゴミ箱に移動しました。';
+  }
+
+  @override
+  String restoredNamed(String name) {
+    return '「$name」を元に戻しました。';
+  }
+
+  @override
+  String get undo => '元に戻す';
+
+  @override
+  String get trash => 'ゴミ箱';
+
+  @override
+  String get trashSubtitle => '削除したアイテム（30日間保管）';
+
+  @override
+  String get trashEmptyTitle => 'ゴミ箱は空です';
+
+  @override
+  String get trashEmptyMessage => '削除したアイテムは30日間ここに残り、その後完全に削除されます。';
+
+  @override
+  String get trashInfo => 'ここにあるアイテムは削除から30日後に完全に削除されます。';
+
+  @override
+  String trashDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '残り$count日',
+      zero: '今日削除されます',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get restore => '元に戻す';
+
+  @override
+  String restoreNamed(String name) {
+    return '「$name」を元に戻す';
+  }
+
+  @override
+  String get deleteForever => '完全に削除';
+
+  @override
+  String deleteForeverNamed(String name) {
+    return '「$name」を完全に削除';
+  }
+
+  @override
+  String deleteForeverTitle(String name) {
+    return '「$name」を完全に削除しますか？';
+  }
+
+  @override
+  String get deleteForeverMessage => '写真、タグ、リマインダー、履歴も削除されます。この操作は元に戻せません。';
+
+  @override
+  String deletedForeverNamed(String name) {
+    return '「$name」を完全に削除しました。';
+  }
+
+  @override
+  String get emptyTrash => 'ゴミ箱を空にする';
+
+  @override
+  String get emptyTrashTitle => 'ゴミ箱を空にしますか？';
+
+  @override
+  String emptyTrashMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count件のアイテムが完全に削除されます',
+    );
+    return '$_temp0。この操作は元に戻せません。';
+  }
+
+  @override
+  String get trashEmptied => 'ゴミ箱を空にしました。';
+
+  @override
+  String get couldNotLoadTrash => 'ゴミ箱を読み込めませんでした';
+
+  @override
+  String get dataSection => 'データ';
+
+  @override
+  String deleteLocationTrashedNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ゴミ箱にあるこの場所のアイテム$count件も完全に削除されます',
+    );
+    return '$_temp0。';
+  }
+
+  @override
+  String get couldNotRestoreItem => 'Stashlyはアイテムを元に戻せませんでした。';
+
+  @override
+  String get couldNotLoadTrashMessage => 'Stashlyはゴミ箱を読み込めませんでした。';
 }

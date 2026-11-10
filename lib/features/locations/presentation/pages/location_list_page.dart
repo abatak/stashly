@@ -6,6 +6,7 @@ import '../../../../app/router/app_routes.dart';
 import '../../../../core/accessibility/app_accessibility.dart';
 import '../../../../core/l10n/app_l10n.dart';
 import '../../../../core/l10n/localize_failure.dart';
+import '../../../../core/state/reload_on_data_changes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/feedback_messages.dart';
@@ -61,7 +62,10 @@ class LocationListPage extends StatelessWidget {
             )..load(),
           ),
       ],
-      child: _LocationListView(isRoot: id == null),
+      child: ReloadOnDataChanges(
+        onChanged: _refreshAfterReturn,
+        child: _LocationListView(isRoot: id == null),
+      ),
     );
   }
 }
@@ -291,8 +295,13 @@ Future<void> _deleteLocation(BuildContext context, Location location) async {
       messenger.showMessage(localizeMessage(l10n, message));
     case DeletionBlocked(:final contents):
       await showLocationNotEmptyDialog(context, location, contents);
-    case DeletionAllowed():
-      if (!await showDeleteLocationDialog(context, location)) return;
+    case DeletionAllowed(:final trashedItemCount):
+      final confirmed = await showDeleteLocationDialog(
+        context,
+        location,
+        trashedItemCount: trashedItemCount,
+      );
+      if (!confirmed) return;
       final error = await provider.deleteLocation(location);
       messenger.showMessage(
         error != null

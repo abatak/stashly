@@ -354,7 +354,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteItemMessage =>
-      'This item will be removed from Stashly. This cannot be undone.';
+      'It moves to the trash. You can restore it for 30 days.';
 
   @override
   String get couldNotShareItem => 'Stashly could not share this item.';
@@ -1038,4 +1038,119 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scanAgain => 'Scan again';
+
+  @override
+  String movedToTrashNamed(String name) {
+    return 'Moved “$name” to the trash.';
+  }
+
+  @override
+  String restoredNamed(String name) {
+    return 'Restored “$name”.';
+  }
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get trash => 'Trash';
+
+  @override
+  String get trashSubtitle => 'Deleted items, kept for 30 days';
+
+  @override
+  String get trashEmptyTitle => 'The trash is empty';
+
+  @override
+  String get trashEmptyMessage =>
+      'Deleted items stay here for 30 days, then they are removed for good.';
+
+  @override
+  String get trashInfo =>
+      'Items here are deleted for good 30 days after you delete them.';
+
+  @override
+  String trashDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days left',
+      one: '1 day left',
+      zero: 'Removed today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get restore => 'Restore';
+
+  @override
+  String restoreNamed(String name) {
+    return 'Restore “$name”';
+  }
+
+  @override
+  String get deleteForever => 'Delete forever';
+
+  @override
+  String deleteForeverNamed(String name) {
+    return 'Delete “$name” forever';
+  }
+
+  @override
+  String deleteForeverTitle(String name) {
+    return 'Delete “$name” forever?';
+  }
+
+  @override
+  String get deleteForeverMessage =>
+      'Its photos, tags, reminders and history are deleted too. This cannot be undone.';
+
+  @override
+  String deletedForeverNamed(String name) {
+    return 'Deleted “$name” for good.';
+  }
+
+  @override
+  String get emptyTrash => 'Empty trash';
+
+  @override
+  String get emptyTrashTitle => 'Empty the trash?';
+
+  @override
+  String emptyTrashMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items are',
+      one: '1 item is',
+    );
+    return '$_temp0 deleted for good. This cannot be undone.';
+  }
+
+  @override
+  String get trashEmptied => 'Trash emptied.';
+
+  @override
+  String get couldNotLoadTrash => 'Couldn’t load the trash';
+
+  @override
+  String get dataSection => 'Data';
+
+  @override
+  String deleteLocationTrashedNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items from it in the trash are',
+      one: '1 item from it in the trash is',
+    );
+    return '$_temp0 deleted for good too.';
+  }
+
+  @override
+  String get couldNotRestoreItem => 'Stashly couldn’t restore the item.';
+
+  @override
+  String get couldNotLoadTrashMessage => 'Stashly couldn’t load the trash.';
 }

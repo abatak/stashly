@@ -355,7 +355,7 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get deleteItemMessage =>
-      'Ova će stavka biti uklonjena iz Stashlyja. Ovo se ne može poništiti.';
+      'Premjestit će se u koš. Možeš je vratiti u roku od 30 dana.';
 
   @override
   String get couldNotShareItem => 'Stashly nije mogao podijeliti ovu stavku.';
@@ -1054,4 +1054,122 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get scanAgain => 'Skeniraj ponovno';
+
+  @override
+  String movedToTrashNamed(String name) {
+    return 'Stavka “$name” premještena je u koš.';
+  }
+
+  @override
+  String restoredNamed(String name) {
+    return 'Stavka “$name” je vraćena.';
+  }
+
+  @override
+  String get undo => 'Poništi';
+
+  @override
+  String get trash => 'Koš';
+
+  @override
+  String get trashSubtitle => 'Obrisane stavke, čuvaju se 30 dana';
+
+  @override
+  String get trashEmptyTitle => 'Koš je prazan';
+
+  @override
+  String get trashEmptyMessage =>
+      'Obrisane stavke ostaju ovdje 30 dana, a zatim se trajno uklanjaju.';
+
+  @override
+  String get trashInfo =>
+      'Stavke se ovdje trajno brišu 30 dana nakon brisanja.';
+
+  @override
+  String trashDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Još $count dana',
+      few: 'Još $count dana',
+      one: 'Još $count dan',
+      zero: 'Uklanja se danas',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get restore => 'Vrati';
+
+  @override
+  String restoreNamed(String name) {
+    return 'Vrati “$name”';
+  }
+
+  @override
+  String get deleteForever => 'Izbriši trajno';
+
+  @override
+  String deleteForeverNamed(String name) {
+    return 'Trajno izbriši “$name”';
+  }
+
+  @override
+  String deleteForeverTitle(String name) {
+    return 'Trajno izbrisati “$name”?';
+  }
+
+  @override
+  String get deleteForeverMessage =>
+      'Brišu se i njezine fotografije, oznake, podsjetnici i povijest. Ovo se ne može poništiti.';
+
+  @override
+  String deletedForeverNamed(String name) {
+    return 'Stavka “$name” trajno je izbrisana.';
+  }
+
+  @override
+  String get emptyTrash => 'Isprazni koš';
+
+  @override
+  String get emptyTrashTitle => 'Isprazniti koš?';
+
+  @override
+  String emptyTrashMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stavki trajno se briše',
+      few: '$count stavke trajno se brišu',
+      one: '$count stavka trajno se briše',
+    );
+    return '$_temp0. Ovo se ne može poništiti.';
+  }
+
+  @override
+  String get trashEmptied => 'Koš je ispražnjen.';
+
+  @override
+  String get couldNotLoadTrash => 'Koš se nije mogao učitati';
+
+  @override
+  String get dataSection => 'Podaci';
+
+  @override
+  String deleteLocationTrashedNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Trajno se briše i $count njezinih stavki iz koša',
+      few: 'Trajno se brišu i $count njezine stavke iz koša',
+      one: 'Trajno se briše i $count njezina stavka iz koša',
+    );
+    return '$_temp0.';
+  }
+
+  @override
+  String get couldNotRestoreItem => 'Stashly nije mogao vratiti stavku.';
+
+  @override
+  String get couldNotLoadTrashMessage => 'Stashly nije mogao učitati koš.';
 }

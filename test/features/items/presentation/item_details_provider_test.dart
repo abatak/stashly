@@ -135,17 +135,18 @@ void main() {
     expect(provider.item!.notes, isNull);
   });
 
-  test('deletes the item', () async {
+  test('deleting moves the item to the trash', () async {
     final provider = createProvider();
     await provider.load();
 
     expect(await provider.delete(), isNull);
 
-    expect(await items.getItemById(adapter.id), isNull);
+    expect((await items.getItemById(adapter.id))!.isTrashed, isTrue);
+    expect(await items.getItemsByLocation(adapter.locationId), isEmpty);
     expect(provider.isBusy, isFalse);
   });
 
-  test('deleting the item removes its reminders and notifications', () async {
+  test('deleting silences reminders but keeps them for a restore', () async {
     final reminder = await reminderService(items).createReminder(
       itemId: adapter.id,
       scheduledAt: DateTime.utc(2026, 1, 2, 18),
@@ -156,13 +157,18 @@ void main() {
 
     expect(await provider.delete(), isNull);
 
-    expect(await reminders.getReminderById(reminder.id), isNull);
+    expect(await reminders.getReminderById(reminder.id), isNotNull);
     expect(notifications.scheduled, isEmpty);
     expect(notifications.cancelledItems, [adapter.id]);
+
+    // Restoring brings the notification back.
+    await items.restoreItem(adapter.id);
+    await reminderService(items).rescheduleForItem(adapter.id);
+    expect(notifications.scheduled.keys, [reminder.id]);
   });
 
   test(
-    'still deletes the item when notifications cannot be cancelled',
+    'still trashes the item when notifications cannot be cancelled',
     () async {
       await reminderService(items).createReminder(
         itemId: adapter.id,
@@ -174,8 +180,7 @@ void main() {
 
       expect(await provider.delete(), isNull);
 
-      expect(await items.getItemById(adapter.id), isNull);
-      expect(await reminders.getRemindersForItem(adapter.id), isEmpty);
+      expect((await items.getItemById(adapter.id))!.isTrashed, isTrue);
     },
   );
 

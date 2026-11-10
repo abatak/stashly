@@ -36,7 +36,7 @@ void main() {
       final db = await appDatabase.database;
 
       expect(await db.getVersion(), DatabaseMigrations.currentVersion);
-      expect(AppDatabase.schemaVersion, 5);
+      expect(AppDatabase.schemaVersion, 6);
     });
 
     test('creates the locations and items tables with their indexes', () async {
@@ -58,6 +58,11 @@ void main() {
           'idx_tags_name',
           'idx_item_tags_tag_id',
           'trg_delete_unused_tags',
+          'idx_items_deleted_at',
+          'item_events',
+          'idx_item_events_item',
+          'item_photos',
+          'idx_item_photos_item',
         ]),
       );
     });
@@ -149,7 +154,12 @@ void main() {
         'created_at': 1,
         'updated_at': 2,
         'photo_path': null,
+        'deleted_at': null,
+        'status': 'in_place',
+        'lent_to': null,
+        'lent_until': null,
       });
+      expect(await db.query('item_photos'), isEmpty);
     });
 
     test('upgrading version 3 keeps items and adds no reminders', () async {
@@ -237,6 +247,66 @@ void main() {
       expect(await db.query('tags'), isEmpty);
       expect(await db.query('item_tags'), isEmpty);
     });
+
+    test(
+      'upgrading version 5 keeps photos, tags and starts items in place',
+      () async {
+        final path = p.join(tempDir.path, 'v5.db');
+        final v5 = await databaseFactoryFfi.openDatabase(
+          path,
+          options: OpenDatabaseOptions(
+            version: 5,
+            onCreate: (db, _) => DatabaseMigrations.run(db, from: 1, to: 5),
+          ),
+        );
+        await v5.insert('locations', {
+          'id': 'home',
+          'name': 'Home',
+          'created_at': 0,
+          'updated_at': 0,
+        });
+        for (final (id, photo) in [
+          ('cable', 'items/cable/photo.jpg'),
+          ('keys', null),
+        ]) {
+          await v5.insert('items', {
+            'id': id,
+            'name': id,
+            'location_id': 'home',
+            'photo_path': photo,
+            'created_at': 1,
+            'updated_at': 2,
+          });
+        }
+        await v5.insert('tags', {'id': 't', 'name': 'cables', 'created_at': 1});
+        await v5.insert('item_tags', {'item_id': 'cable', 'tag_id': 't'});
+        await v5.close();
+
+        final upgraded = AppDatabase(
+          path: path,
+          databaseFactory: databaseFactoryFfi,
+        );
+        addTearDown(upgraded.close);
+        final db = await upgraded.database;
+
+        expect(await db.getVersion(), 6);
+        final items = await db.query('items', orderBy: 'id');
+        expect(items.map((row) => row['status']), ['in_place', 'in_place']);
+        expect(items.map((row) => row['deleted_at']), [null, null]);
+        // The existing photo becomes the cover in the new photos table.
+        final photos = await db.query('item_photos');
+        expect(photos, hasLength(1));
+        expect(photos.single['item_id'], 'cable');
+        expect(photos.single['path'], 'items/cable/photo.jpg');
+        expect(photos.single['position'], 0);
+        expect((await db.query('item_tags')).single['tag_id'], 't');
+        // Only the three allowed statuses can be stored.
+        await expectLater(
+          db.update('items', {'status': 'stolen'}, where: "id = 'keys'"),
+          throwsA(isA<DatabaseException>()),
+        );
+      },
+    );
 
     test('keeps existing data when reopening at the same version', () async {
       final path = p.join(tempDir.path, 'reopen.db');

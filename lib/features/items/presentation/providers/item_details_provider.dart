@@ -86,10 +86,10 @@ class ItemDetailsProvider extends ChangeNotifier {
     _locationPath = path;
   });
 
-  /// Deletes the item with its reminders and cancels their notifications.
-  /// Returns null on success, otherwise a message to show to the user.
+  /// Moves the item to the trash and silences its reminders until it is
+  /// restored. Returns null on success, otherwise a message to show.
   Future<String?> delete() => _run(() async {
-    await _itemRepository.deleteItem(itemId);
+    await _itemRepository.trashItem(itemId);
     await _reminderService.cancelNotificationsForItem(itemId);
   });
 

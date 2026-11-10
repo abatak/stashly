@@ -4,6 +4,9 @@ import '../entities/item.dart';
 ///
 /// Methods throw a failure (validation, not found or database) when the
 /// operation cannot be completed.
+/// How long a trashed item can still be restored.
+const Duration trashRetention = Duration(days: 30);
+
 abstract interface class ItemRepository {
   Future<Item> createItem({
     required String name,
@@ -39,8 +42,25 @@ abstract interface class ItemRepository {
   /// Changes only where the item is stored.
   Future<Item> moveItem(String id, {required String locationId});
 
-  /// Deletes the item together with its photo.
-  Future<void> deleteItem(String id);
+  /// Moves the item to the trash. It disappears from lists, counts and
+  /// search, but can be restored for [trashRetention].
+  Future<void> trashItem(String id);
+
+  /// Brings a trashed item back to where it was.
+  Future<Item> restoreItem(String id);
+
+  /// Trashed items, most recently trashed first.
+  Future<List<Item>> getTrashedItems();
+
+  /// Deletes a trashed item for good, together with its photos.
+  Future<void> deleteItemPermanently(String id);
+
+  /// Deletes every trashed item for good. Returns how many were deleted.
+  Future<int> emptyTrash();
+
+  /// Deletes items that have been in the trash longer than
+  /// [trashRetention], and photo files no item uses any more.
+  Future<void> purgeExpiredTrash();
 
   /// Keeps a copy of the image at [sourcePath] as the item's photo and
   /// replaces any previous photo. If this fails, the previous photo is kept.

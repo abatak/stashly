@@ -13,7 +13,10 @@ sealed class DeletionCheck {
 }
 
 class DeletionAllowed extends DeletionCheck {
-  const DeletionAllowed();
+  const DeletionAllowed({this.trashedItemCount = 0});
+
+  /// Trashed items that will be deleted for good with the location.
+  final int trashedItemCount;
 }
 
 class DeletionBlocked extends DeletionCheck {
@@ -93,7 +96,7 @@ class LocationListProvider extends ChangeNotifier {
     try {
       final contents = await _repository.getLocationContents(location.id);
       return contents.isEmpty
-          ? const DeletionAllowed()
+          ? DeletionAllowed(trashedItemCount: contents.trashedItemCount)
           : DeletionBlocked(contents);
     } on Failure catch (failure) {
       return DeletionCheckFailed(failure.message);

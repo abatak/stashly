@@ -108,14 +108,18 @@ class LocationLocalDataSource {
       '''
       SELECT
         (SELECT COUNT(*) FROM locations WHERE parent_id = ?) AS child_count,
-        (SELECT COUNT(*) FROM items WHERE location_id = ?) AS item_count
+        (SELECT COUNT(*) FROM items
+          WHERE location_id = ? AND deleted_at IS NULL) AS item_count,
+        (SELECT COUNT(*) FROM items
+          WHERE location_id = ? AND deleted_at IS NOT NULL) AS trashed_count
       ''',
-      [id, id],
+      [id, id, id],
     );
     final row = rows.single;
     return LocationContents(
       childLocationCount: row['child_count']! as int,
       itemCount: row['item_count']! as int,
+      trashedItemCount: row['trashed_count']! as int,
     );
   }
 
@@ -134,10 +138,20 @@ class LocationLocalDataSource {
     );
   }
 
-  /// Returns the number of deleted rows.
+  /// Deletes the location together with any trashed items still stored in
+  /// it (they could not be restored without it). Active items and
+  /// sub-locations still block the delete. Returns the number of deleted
+  /// locations.
   Future<int> delete(String id) async {
     final db = await _appDatabase.database;
-    return db.delete(_table, where: 'id = ?', whereArgs: [id]);
+    return db.transaction((txn) async {
+      await txn.delete(
+        'items',
+        where: 'location_id = ? AND deleted_at IS NOT NULL',
+        whereArgs: [id],
+      );
+      return txn.delete(_table, where: 'id = ?', whereArgs: [id]);
+    });
   }
 
   /// Whether [locationId] is [candidateParentId] itself or one of its

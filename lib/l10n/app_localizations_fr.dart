@@ -358,7 +358,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get deleteItemMessage =>
-      'Cet objet sera retiré de Stashly. Cette action est irréversible.';
+      'Il sera placé dans la corbeille. Vous pourrez le restaurer pendant 30 jours.';
 
   @override
   String get couldNotShareItem => 'Stashly n’a pas pu partager cet objet.';
@@ -1052,4 +1052,120 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get scanAgain => 'Scanner à nouveau';
+
+  @override
+  String movedToTrashNamed(String name) {
+    return '« $name » placé dans la corbeille.';
+  }
+
+  @override
+  String restoredNamed(String name) {
+    return '« $name » restauré.';
+  }
+
+  @override
+  String get undo => 'Annuler';
+
+  @override
+  String get trash => 'Corbeille';
+
+  @override
+  String get trashSubtitle => 'Éléments supprimés, conservés 30 jours';
+
+  @override
+  String get trashEmptyTitle => 'La corbeille est vide';
+
+  @override
+  String get trashEmptyMessage =>
+      'Les éléments supprimés restent ici 30 jours, puis sont définitivement effacés.';
+
+  @override
+  String get trashInfo =>
+      'Les éléments sont définitivement supprimés 30 jours après leur suppression.';
+
+  @override
+  String trashDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Encore $count jours',
+      one: 'Encore 1 jour',
+      zero: 'Supprimé aujourd’hui',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get restore => 'Restaurer';
+
+  @override
+  String restoreNamed(String name) {
+    return 'Restaurer « $name »';
+  }
+
+  @override
+  String get deleteForever => 'Supprimer définitivement';
+
+  @override
+  String deleteForeverNamed(String name) {
+    return 'Supprimer « $name » définitivement';
+  }
+
+  @override
+  String deleteForeverTitle(String name) {
+    return 'Supprimer « $name » définitivement ?';
+  }
+
+  @override
+  String get deleteForeverMessage =>
+      'Ses photos, étiquettes, rappels et son historique sont aussi supprimés. Action irréversible.';
+
+  @override
+  String deletedForeverNamed(String name) {
+    return '« $name » définitivement supprimé.';
+  }
+
+  @override
+  String get emptyTrash => 'Vider la corbeille';
+
+  @override
+  String get emptyTrashTitle => 'Vider la corbeille ?';
+
+  @override
+  String emptyTrashMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count éléments seront supprimés',
+      one: '1 élément sera supprimé',
+    );
+    return '$_temp0 définitivement. Action irréversible.';
+  }
+
+  @override
+  String get trashEmptied => 'Corbeille vidée.';
+
+  @override
+  String get couldNotLoadTrash => 'Impossible de charger la corbeille';
+
+  @override
+  String get dataSection => 'Données';
+
+  @override
+  String deleteLocationTrashedNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count éléments de cet emplacement dans la corbeille seront',
+      one: '1 élément de cet emplacement dans la corbeille sera',
+    );
+    return '$_temp0 aussi supprimés définitivement.';
+  }
+
+  @override
+  String get couldNotRestoreItem => 'Stashly n’a pas pu restaurer l’élément.';
+
+  @override
+  String get couldNotLoadTrashMessage =>
+      'Stashly n’a pas pu charger la corbeille.';
 }

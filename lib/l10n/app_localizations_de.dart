@@ -359,7 +359,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get deleteItemMessage =>
-      'Dieser Gegenstand wird aus Stashly entfernt. Das kann nicht rückgängig gemacht werden.';
+      'Er wird in den Papierkorb verschoben. Du kannst ihn 30 Tage lang wiederherstellen.';
 
   @override
   String get couldNotShareItem =>
@@ -1056,4 +1056,121 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get scanAgain => 'Erneut scannen';
+
+  @override
+  String movedToTrashNamed(String name) {
+    return '„$name“ in den Papierkorb verschoben.';
+  }
+
+  @override
+  String restoredNamed(String name) {
+    return '„$name“ wiederhergestellt.';
+  }
+
+  @override
+  String get undo => 'Rückgängig';
+
+  @override
+  String get trash => 'Papierkorb';
+
+  @override
+  String get trashSubtitle => 'Gelöschte Gegenstände, 30 Tage aufbewahrt';
+
+  @override
+  String get trashEmptyTitle => 'Der Papierkorb ist leer';
+
+  @override
+  String get trashEmptyMessage =>
+      'Gelöschte Gegenstände bleiben 30 Tage hier und werden dann endgültig entfernt.';
+
+  @override
+  String get trashInfo =>
+      'Gegenstände hier werden 30 Tage nach dem Löschen endgültig entfernt.';
+
+  @override
+  String trashDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Noch $count Tage',
+      one: 'Noch 1 Tag',
+      zero: 'Wird heute entfernt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get restore => 'Wiederherstellen';
+
+  @override
+  String restoreNamed(String name) {
+    return '„$name“ wiederherstellen';
+  }
+
+  @override
+  String get deleteForever => 'Endgültig löschen';
+
+  @override
+  String deleteForeverNamed(String name) {
+    return '„$name“ endgültig löschen';
+  }
+
+  @override
+  String deleteForeverTitle(String name) {
+    return '„$name“ endgültig löschen?';
+  }
+
+  @override
+  String get deleteForeverMessage =>
+      'Fotos, Tags, Erinnerungen und Verlauf werden ebenfalls gelöscht. Das kann nicht rückgängig gemacht werden.';
+
+  @override
+  String deletedForeverNamed(String name) {
+    return '„$name“ endgültig gelöscht.';
+  }
+
+  @override
+  String get emptyTrash => 'Papierkorb leeren';
+
+  @override
+  String get emptyTrashTitle => 'Papierkorb leeren?';
+
+  @override
+  String emptyTrashMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Gegenstände werden',
+      one: '1 Gegenstand wird',
+    );
+    return '$_temp0 endgültig gelöscht. Das kann nicht rückgängig gemacht werden.';
+  }
+
+  @override
+  String get trashEmptied => 'Papierkorb geleert.';
+
+  @override
+  String get couldNotLoadTrash => 'Papierkorb konnte nicht geladen werden';
+
+  @override
+  String get dataSection => 'Daten';
+
+  @override
+  String deleteLocationTrashedNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Gegenstände daraus im Papierkorb werden',
+      one: '1 Gegenstand daraus im Papierkorb wird',
+    );
+    return '$_temp0 ebenfalls endgültig gelöscht.';
+  }
+
+  @override
+  String get couldNotRestoreItem =>
+      'Stashly konnte den Gegenstand nicht wiederherstellen.';
+
+  @override
+  String get couldNotLoadTrashMessage =>
+      'Stashly konnte den Papierkorb nicht laden.';
 }

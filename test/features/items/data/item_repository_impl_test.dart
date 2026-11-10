@@ -239,15 +239,17 @@ void main() {
         locationId: drawer.id,
       );
 
-      await repository.deleteItem(cable.id);
-
-      expect(await repository.getItemById(cable.id), isNull);
+      await repository.trashItem(cable.id);
       expect(await repository.getItemsByLocation(drawer.id), [adapter]);
+      expect((await repository.getItemById(cable.id))!.isTrashed, isTrue);
+
+      await repository.deleteItemPermanently(cable.id);
+      expect(await repository.getItemById(cable.id), isNull);
     });
 
     test('reports a missing item', () async {
       await expectLater(
-        repository.deleteItem('missing'),
+        repository.trashItem('missing'),
         throwsA(isA<NotFoundFailure>()),
       );
     });

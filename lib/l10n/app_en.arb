@@ -110,7 +110,7 @@
   "whatIsIt": "What is it?",
   "whereIsIt": "Where is it?",
   "shareItem": "Share item",
-  "deleteItemMessage": "This item will be removed from Stashly. This cannot be undone.",
+  "deleteItemMessage": "It moves to the trash. You can restore it for 30 days.",
   "couldNotShareItem": "Stashly could not share this item.",
   "added": "Added",
   "lastUpdated": "Last updated",
@@ -645,5 +645,93 @@
     "description": "Short text printed under the QR code on a paper label."
   },
   "labelFailed": "Couldn’t create the label. Try again.",
-  "scanAgain": "Scan again"
+  "scanAgain": "Scan again",
+  "movedToTrashNamed": "Moved “{name}” to the trash.",
+  "@movedToTrashNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "restoredNamed": "Restored “{name}”.",
+  "@restoredNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "undo": "Undo",
+  "trash": "Trash",
+  "trashSubtitle": "Deleted items, kept for 30 days",
+  "trashEmptyTitle": "The trash is empty",
+  "trashEmptyMessage": "Deleted items stay here for 30 days, then they are removed for good.",
+  "trashInfo": "Items here are deleted for good 30 days after you delete them.",
+  "trashDaysLeft": "{count, plural, =0{Removed today} one{1 day left} other{{count} days left}}",
+  "@trashDaysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "restore": "Restore",
+  "restoreNamed": "Restore “{name}”",
+  "@restoreNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteForever": "Delete forever",
+  "deleteForeverNamed": "Delete “{name}” forever",
+  "@deleteForeverNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteForeverTitle": "Delete “{name}” forever?",
+  "@deleteForeverTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteForeverMessage": "Its photos, tags, reminders and history are deleted too. This cannot be undone.",
+  "deletedForeverNamed": "Deleted “{name}” for good.",
+  "@deletedForeverNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "emptyTrash": "Empty trash",
+  "emptyTrashTitle": "Empty the trash?",
+  "emptyTrashMessage": "{count, plural, one{1 item is} other{{count} items are}} deleted for good. This cannot be undone.",
+  "@emptyTrashMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trashEmptied": "Trash emptied.",
+  "couldNotLoadTrash": "Couldn’t load the trash",
+  "dataSection": "Data",
+  "deleteLocationTrashedNote": "{count, plural, one{1 item from it in the trash is} other{{count} items from it in the trash are}} deleted for good too.",
+  "@deleteLocationTrashedNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "couldNotRestoreItem": "Stashly couldn’t restore the item.",
+  "couldNotLoadTrashMessage": "Stashly couldn’t load the trash."
 }

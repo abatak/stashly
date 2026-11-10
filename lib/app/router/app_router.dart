@@ -12,6 +12,7 @@ import '../../features/onboarding/presentation/providers/onboarding_provider.dar
 import '../../features/search/presentation/pages/search_page.dart';
 import '../../features/settings/presentation/pages/language_settings_page.dart';
 import '../../features/settings/presentation/pages/settings_page.dart';
+import '../../features/trash/presentation/pages/trash_page.dart';
 import 'app_routes.dart';
 
 /// All navigation for Stashly is declared here.
@@ -86,6 +87,10 @@ GoRouter createAppRouter({required OnboardingProvider onboarding}) {
       GoRoute(
         path: AppRoutes.settings,
         builder: (context, state) => const SettingsPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.trash,
+        builder: (context, state) => const TrashPage(),
       ),
       GoRoute(
         path: AppRoutes.language,

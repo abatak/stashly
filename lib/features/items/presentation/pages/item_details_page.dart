@@ -8,6 +8,7 @@ import '../../../../core/accessibility/app_accessibility.dart';
 import '../../../../core/formatting/date_formatting.dart';
 import '../../../../core/l10n/app_l10n.dart';
 import '../../../../core/l10n/localize_failure.dart';
+import '../../../../core/state/data_changes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/confirm_delete_dialog.dart';
@@ -23,6 +24,7 @@ import '../../../reminders/presentation/widgets/item_reminder_section.dart';
 import '../../../tags/domain/repositories/tag_repository.dart';
 import '../../../tags/presentation/providers/item_tags_provider.dart';
 import '../../../tags/presentation/widgets/item_tags_section.dart';
+import '../../../trash/presentation/restore_from_trash.dart';
 import '../../domain/entities/item.dart';
 import '../../domain/item_share_text.dart';
 import '../../domain/repositories/item_repository.dart';
@@ -382,6 +384,11 @@ Future<void> _removePhoto(BuildContext context) async {
 Future<void> _deleteItem(BuildContext context) async {
   final provider = context.read<ItemDetailsProvider>();
   final messenger = ScaffoldMessenger.of(context);
+  // The page closes after deleting, so Undo talks to the repository and
+  // service directly instead of this page's provider.
+  final items = context.read<ItemRepository>();
+  final reminders = context.read<ReminderService>();
+  final changes = context.read<DataChanges>();
   final item = provider.item;
   if (item == null) return;
 
@@ -394,8 +401,22 @@ Future<void> _deleteItem(BuildContext context) async {
   if (!confirmed) return;
 
   final error = await provider.delete();
-  messenger.showMessage(
-    error != null ? localizeMessage(l10n, error) : l10n.deletedNamed(item.name),
+  if (error != null) {
+    messenger.showMessage(localizeMessage(l10n, error));
+    return;
+  }
+  messenger.showUndoMessage(
+    l10n.movedToTrashNamed(item.name),
+    undoLabel: l10n.undo,
+    onUndo: () => restoreFromTrash(
+      items: items,
+      reminders: reminders,
+      changes: changes,
+      messenger: messenger,
+      itemId: item.id,
+      successMessage: l10n.restoredNamed(item.name),
+      localize: (message) => localizeMessage(l10n, message),
+    ),
   );
-  if (error == null && context.mounted) context.pop(true);
+  if (context.mounted) context.pop(true);
 }

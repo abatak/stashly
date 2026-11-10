@@ -7,14 +7,18 @@ import '../../../../core/error/failures.dart';
 import '../../domain/repositories/app_startup_repository.dart';
 
 class AppStartupRepositoryImpl implements AppStartupRepository {
-  AppStartupRepositoryImpl(this._database);
+  AppStartupRepositoryImpl(this._database, {this._housekeeping});
 
   final AppDatabase _database;
+
+  /// Cleanup run once storage is open, such as emptying expired trash.
+  final Future<void> Function()? _housekeeping;
 
   @override
   Future<void> initializeLocalStorage() async {
     try {
       await _database.database;
+      await _runHousekeeping();
     } on DatabaseException catch (error, stackTrace) {
       developer.log(
         'Failed to open the local database',
@@ -31,6 +35,19 @@ class AppStartupRepositoryImpl implements AppStartupRepository {
         stackTrace: stackTrace,
       );
       throw const UnknownFailure('Stashly could not start up.');
+    }
+  }
+
+  /// Cleanup must never stop the app from starting, so failures are only
+  /// logged and retried on the next launch.
+  Future<void> _runHousekeeping() async {
+    try {
+      await _housekeeping?.call();
+    } on Failure catch (failure) {
+      developer.log(
+        'Startup cleanup skipped: ${failure.runtimeType}',
+        name: 'AppStartupRepository',
+      );
     }
   }
 }

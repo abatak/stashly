@@ -52,4 +52,8 @@ class InMemoryItemPhotoDataSource implements ItemPhotoLocalDataSource {
   @override
   Future<void> deleteAllForItem(String itemId) async =>
       files.removeWhere((reference) => reference.startsWith('items/$itemId/'));
+
+  @override
+  Future<void> deleteFoldersExcept(Set<String> itemIds) async => files
+      .removeWhere((reference) => !itemIds.contains(reference.split('/')[1]));
 }

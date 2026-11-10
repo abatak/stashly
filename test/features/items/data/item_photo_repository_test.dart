@@ -235,10 +235,12 @@ void main() {
     );
   });
 
-  test('deleting an item deletes its photo files', () async {
+  test('deleting an item for good deletes its photo files', () async {
     await repository.setItemPhoto(adapter.id, sourcePath: await pickedFile());
 
-    await repository.deleteItem(adapter.id);
+    await repository.trashItem(adapter.id);
+    expect(await storedFiles(), isNotEmpty, reason: 'kept while in trash');
+    await repository.deleteItemPermanently(adapter.id);
 
     expect(await storedFiles(), isEmpty);
   });

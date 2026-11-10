@@ -125,7 +125,8 @@ void main() {
     expect(notifications.scheduled, isEmpty);
     expect(await reminders.getRemindersForItem(adapter.id), isEmpty);
 
-    // Add another, then delete the item: nothing is left behind.
+    // Add another, then delete the item: its notification stops, and the
+    // reminder waits in the trash with the item.
     await tapAndSettle(tester, find.text('Add reminder'));
     await pickDateAndTime(tester);
     await tapAndSettle(tester, find.text('Save reminder'));
@@ -135,8 +136,8 @@ void main() {
     await tapAndSettle(tester, find.byTooltip('Delete item'));
     await tapAndSettle(tester, find.widgetWithText(FilledButton, 'Delete'));
 
-    expect(await items.getItemById(adapter.id), isNull);
-    expect(await reminders.getReminderById(last.id), isNull);
+    expect((await items.getItemById(adapter.id))!.isTrashed, isTrue);
+    expect(await reminders.getReminderById(last.id), isNotNull);
     expect(notifications.scheduled, isEmpty);
   });
 

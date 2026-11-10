@@ -8,6 +8,7 @@ import '../core/accessibility/app_accessibility.dart';
 import '../core/l10n/app_l10n.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_spacing.dart';
+import '../core/state/data_changes.dart';
 import '../core/theme/app_theme.dart';
 import '../core/theme/theme_transition.dart';
 import '../features/items/domain/repositories/item_repository.dart';
@@ -129,6 +130,7 @@ class _StashlyAppState extends State<StashlyApp> {
               LocaleSettingsProvider(widget.localeSettingsRepository)..load(),
         ),
         ChangeNotifierProvider<OnboardingProvider>.value(value: _onboarding),
+        ChangeNotifierProvider(create: (_) => DataChanges()),
       ],
       child: _ThemedApp(
         router: _router,

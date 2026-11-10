@@ -104,7 +104,7 @@ void main() {
       await tags.setItemTags(adapter.id, ['electronics', 'cables']);
       await tags.setItemTags(cable.id, ['cables']);
 
-      await items.deleteItem(adapter.id);
+      await items.deleteItemPermanently(adapter.id);
 
       expect(await tags.getTagsForItem(adapter.id), isEmpty);
       expect((await tags.getTagsForItem(cable.id)).map((tag) => tag.name), [

@@ -85,6 +85,18 @@ class ItemPhotoLocalDataSource {
     if (await folder.exists()) await folder.delete(recursive: true);
   }
 
+  /// Deletes photo folders of items that no longer exist, for example after
+  /// their location was deleted together with its trashed items.
+  Future<void> deleteFoldersExcept(Set<String> itemIds) async {
+    final items = Directory(await _absolutePath(_itemsFolder));
+    if (!await items.exists()) return;
+    await for (final entry in items.list()) {
+      if (entry is Directory && !itemIds.contains(p.basename(entry.path))) {
+        await entry.delete(recursive: true);
+      }
+    }
+  }
+
   Future<String> _absolutePath(String reference) async {
     final root = _rootPath ??= p.join(
       (await _baseDirectory()).path,

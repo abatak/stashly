@@ -168,7 +168,41 @@ class ItemRepositoryImpl implements ItemRepository {
   }
 
   @override
-  Future<void> deleteItem(String id) async {
+  Future<void> trashItem(String id) => guardDatabaseCall(
+    () async {
+      final now = _clock();
+      final rows = await _dataSource.setTrashed(id, deletedAt: now, now: now);
+      if (rows == 0) throw _notFound;
+    },
+    logName: _logName,
+    failureMessage: 'Stashly could not delete the item.',
+  );
+
+  @override
+  Future<Item> restoreItem(String id) => guardDatabaseCall(
+    () async {
+      final rows = await _dataSource.setTrashed(
+        id,
+        deletedAt: null,
+        now: _clock(),
+      );
+      final restored = await _dataSource.findById(id);
+      if (rows == 0 || restored == null) throw _notFound;
+      return restored;
+    },
+    logName: _logName,
+    failureMessage: 'Stashly could not restore the item.',
+  );
+
+  @override
+  Future<List<Item>> getTrashedItems() => guardDatabaseCall(
+    _dataSource.findTrashed,
+    logName: _logName,
+    failureMessage: 'Stashly could not load the trash.',
+  );
+
+  @override
+  Future<void> deleteItemPermanently(String id) async {
     final existing = await guardDatabaseCall(
       () async {
         final existing = await _dataSource.findById(id);
@@ -180,9 +214,38 @@ class ItemRepositoryImpl implements ItemRepository {
       logName: _logName,
       failureMessage: 'Stashly could not delete the item.',
     );
+    // An item has photo files exactly when it has a cover photo.
     if (existing.photoPath != null) {
       await _cleanUpPhotoFiles(() => _photos.deleteAllForItem(id));
     }
+  }
+
+  @override
+  Future<int> emptyTrash() async {
+    final trashed = await getTrashedItems();
+    for (final item in trashed) {
+      await deleteItemPermanently(item.id);
+    }
+    return trashed.length;
+  }
+
+  @override
+  Future<void> purgeExpiredTrash() async {
+    final expired = await guardDatabaseCall(
+      () => _dataSource.findTrashedIdsBefore(_clock().subtract(trashRetention)),
+      logName: _logName,
+      failureMessage: 'Stashly could not clean up the trash.',
+    );
+    for (final id in expired) {
+      await deleteItemPermanently(id);
+    }
+    // Also catches photos of trashed items removed with their location.
+    final remaining = await guardDatabaseCall(
+      _dataSource.findAllIds,
+      logName: _logName,
+      failureMessage: 'Stashly could not clean up the trash.',
+    );
+    await _cleanUpPhotoFiles(() => _photos.deleteFoldersExcept(remaining));
   }
 
   @override

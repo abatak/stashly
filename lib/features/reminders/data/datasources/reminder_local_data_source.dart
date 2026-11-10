@@ -63,7 +63,11 @@ class ReminderLocalDataSource {
   Future<int> countScheduledAfter(DateTime time) async {
     final db = await _appDatabase.database;
     final rows = await db.rawQuery(
-      'SELECT COUNT(*) AS c FROM $_table WHERE scheduled_at > ?',
+      '''
+      SELECT COUNT(*) AS c FROM $_table
+      INNER JOIN items ON items.id = $_table.item_id
+      WHERE scheduled_at > ? AND items.deleted_at IS NULL
+      ''',
       [time.millisecondsSinceEpoch],
     );
     return rows.single['c']! as int;

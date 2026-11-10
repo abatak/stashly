@@ -6,13 +6,21 @@ import '../../domain/entities/location.dart';
 import '../../domain/entities/location_contents.dart';
 import '../../../../core/widgets/adaptive_dialog_action.dart';
 
-/// Resolves to true only when the user confirms the deletion.
-Future<bool> showDeleteLocationDialog(BuildContext context, Location location) {
+/// Resolves to true only when the user confirms the deletion. Trashed
+/// items from the location are deleted with it, and the dialog says so.
+Future<bool> showDeleteLocationDialog(
+  BuildContext context,
+  Location location, {
+  int trashedItemCount = 0,
+}) {
   final l10n = context.l10n;
   return showConfirmDeleteDialog(
     context,
     title: l10n.deleteNamed(location.name),
-    message: l10n.deleteLocationMessage,
+    message: trashedItemCount == 0
+        ? l10n.deleteLocationMessage
+        : '${l10n.deleteLocationMessage} '
+              '${l10n.deleteLocationTrashedNote(trashedItemCount)}',
   );
 }
 
