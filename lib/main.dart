@@ -2,7 +2,11 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import 'package:path_provider/path_provider.dart';
+
 import 'app/app.dart';
+import 'features/backup/data/platform_backup_files.dart';
+import 'features/backup/data/zip_backup_service.dart';
 import 'core/database/app_database.dart';
 import 'features/items/data/datasources/device_photo_picker.dart';
 import 'features/items/data/datasources/item_local_data_source.dart';
@@ -54,6 +58,12 @@ void main() {
   );
   final tagRepository = TagRepositoryImpl(TagLocalDataSource(appDatabase));
   final notificationService = LocalNotificationService();
+  final reminderService = ReminderService(
+    reminderRepository,
+    itemRepository,
+    locationRepository,
+    notificationService,
+  );
   // Not awaited: the app starts without waiting, and works if this fails.
   unawaited(notificationService.initialize());
 
@@ -68,12 +78,7 @@ void main() {
       itemStatusRepository: itemStatusRepository,
       itemPhotoRepository: itemPhotoRepository,
       photoPicker: DevicePhotoPicker(),
-      reminderService: ReminderService(
-        reminderRepository,
-        itemRepository,
-        locationRepository,
-        notificationService,
-      ),
+      reminderService: reminderService,
       reminderRepository: reminderRepository,
       tagRepository: tagRepository,
       itemShare: PlatformItemShare(),
@@ -84,6 +89,14 @@ void main() {
       speechService: DeviceSpeechService(),
       codeScanner: CameraCodeScanner(),
       labelPrinter: PdfLabelPrinter(),
+      backupService: ZipBackupService(
+        database: appDatabase,
+        reminders: reminderService,
+        documentsDirectory: getApplicationDocumentsDirectory,
+        temporaryDirectory: getTemporaryDirectory,
+        share: shareBackupFile,
+        pick: pickBackupFile,
+      ),
     ),
   );
 }

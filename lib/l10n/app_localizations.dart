@@ -2225,6 +2225,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This item already has 8 photos.'**
   String get maxPhotosReached;
+
+  /// No description provided for @backupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup & restore'**
+  String get backupTitle;
+
+  /// No description provided for @backupSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save everything to one file, or restore it'**
+  String get backupSubtitle;
+
+  /// No description provided for @backupIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Stashly keeps everything on this device. A backup puts it all in one file you can keep somewhere safe.'**
+  String get backupIntro;
+
+  /// No description provided for @createBackupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a backup'**
+  String get createBackupTitle;
+
+  /// No description provided for @createBackupBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All locations, items, photos and history in one file. Save it to Files or a cloud drive, or send it to yourself.'**
+  String get createBackupBody;
+
+  /// No description provided for @createBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Make backup'**
+  String get createBackup;
+
+  /// No description provided for @lastBackupOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Last backup: {date}'**
+  String lastBackupOn(String date);
+
+  /// No description provided for @noBackupYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No backup yet'**
+  String get noBackupYet;
+
+  /// No description provided for @backupCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup created.'**
+  String get backupCreated;
+
+  /// No description provided for @backingUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Making backup…'**
+  String get backingUp;
+
+  /// No description provided for @restoreBackupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore a backup'**
+  String get restoreBackupTitle;
+
+  /// No description provided for @restoreBackupBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaces everything in Stashly with the contents of a backup file.'**
+  String get restoreBackupBody;
+
+  /// No description provided for @chooseBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose backup file'**
+  String get chooseBackup;
+
+  /// No description provided for @checkingBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking backup…'**
+  String get checkingBackup;
+
+  /// No description provided for @restoringBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Restoring…'**
+  String get restoringBackup;
+
+  /// No description provided for @restoreConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore the backup from {date}?'**
+  String restoreConfirmTitle(String date);
+
+  /// No description provided for @restoreConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'It contains {items} and {photos}. Everything currently in Stashly is replaced. This cannot be undone.'**
+  String restoreConfirmMessage(String items, String photos);
+
+  /// No description provided for @restoreConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get restoreConfirm;
+
+  /// No description provided for @backupRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup restored.'**
+  String get backupRestored;
+
+  /// No description provided for @photoCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 photo} other{{count} photos}}'**
+  String photoCount(int count);
+
+  /// No description provided for @notABackup.
+  ///
+  /// In en, this message translates to:
+  /// **'This file isn’t a Stashly backup.'**
+  String get notABackup;
+
+  /// No description provided for @newerBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup is from a newer version of Stashly. Update the app first.'**
+  String get newerBackup;
+
+  /// No description provided for @createBackupFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Stashly couldn’t create the backup.'**
+  String get createBackupFailed;
+
+  /// No description provided for @restoreBackupFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Stashly couldn’t restore the backup. Your data was not changed.'**
+  String get restoreBackupFailed;
 }
 
 class _AppLocalizationsDelegate

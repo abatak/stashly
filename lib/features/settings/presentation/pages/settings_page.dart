@@ -89,6 +89,16 @@ class SettingsPage extends StatelessWidget {
               onTap: () => context.push(AppRoutes.trash),
             ),
           ),
+          const SizedBox(height: AppSpacing.sm),
+          GlassCard(
+            child: ListTile(
+              leading: const Icon(Icons.cloud_upload_outlined),
+              title: Text(l10n.backupTitle),
+              subtitle: Text(l10n.backupSubtitle),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push(AppRoutes.backup),
+            ),
+          ),
           if (kDebugMode) ...[
             const SizedBox(height: AppSpacing.lg),
             GlassCard(

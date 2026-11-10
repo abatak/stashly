@@ -5,6 +5,7 @@ import 'package:stashly/core/database/app_database.dart';
 import 'package:stashly/core/error/failures.dart';
 import 'package:stashly/features/items/data/datasources/item_local_data_source.dart';
 import 'package:stashly/features/items/data/datasources/item_photo_local_data_source.dart';
+import 'package:stashly/features/backup/domain/backup_service.dart';
 import 'package:stashly/features/items/data/datasources/item_event_local_data_source.dart';
 import 'package:stashly/features/items/data/datasources/item_gallery_local_data_source.dart';
 import 'package:stashly/features/items/data/repositories/item_photo_repository_impl.dart';
@@ -30,6 +31,7 @@ import 'package:stashly/features/tags/data/datasources/tag_local_data_source.dar
 import 'package:stashly/features/tags/data/repositories/tag_repository_impl.dart';
 import 'package:stashly/features/voice/domain/services/speech_service.dart';
 
+import 'fake_backup.dart';
 import 'fake_labels.dart';
 import 'fake_notifications.dart';
 import 'fake_photos.dart';
@@ -138,6 +140,7 @@ Widget buildTestApp(
   OnboardingRepository? onboardingRepository,
   CodeScanner? codeScanner,
   LabelPrinter? labelPrinter,
+  BackupService? backupService,
   Key? key,
 }) {
   final locations = LocationRepositoryImpl(
@@ -187,5 +190,6 @@ Widget buildTestApp(
     speechService: speechService ?? FakeSpeechService(),
     codeScanner: codeScanner ?? FakeCodeScanner(),
     labelPrinter: labelPrinter ?? RecordingLabelPrinter(),
+    backupService: backupService ?? FakeBackupService(),
   );
 }

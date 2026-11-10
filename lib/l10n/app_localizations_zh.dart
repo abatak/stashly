@@ -1288,4 +1288,89 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get maxPhotosReached => '此物品已有 8 张照片。';
+
+  @override
+  String get backupTitle => '备份与恢复';
+
+  @override
+  String get backupSubtitle => '将所有内容保存到一个文件或从中恢复';
+
+  @override
+  String get backupIntro => 'Stashly 将所有内容保存在此设备上。备份会把所有内容放进一个文件，方便你妥善保存。';
+
+  @override
+  String get createBackupTitle => '创建备份';
+
+  @override
+  String get createBackupBody => '所有位置、物品、照片和历史记录都在一个文件中。可存到“文件”或云盘，或发送给自己。';
+
+  @override
+  String get createBackup => '立即备份';
+
+  @override
+  String lastBackupOn(String date) {
+    return '上次备份：$date';
+  }
+
+  @override
+  String get noBackupYet => '尚无备份';
+
+  @override
+  String get backupCreated => '备份已创建。';
+
+  @override
+  String get backingUp => '正在备份…';
+
+  @override
+  String get restoreBackupTitle => '恢复备份';
+
+  @override
+  String get restoreBackupBody => '用备份文件的内容替换 Stashly 中的所有内容。';
+
+  @override
+  String get chooseBackup => '选择备份文件';
+
+  @override
+  String get checkingBackup => '正在检查备份…';
+
+  @override
+  String get restoringBackup => '正在恢复…';
+
+  @override
+  String restoreConfirmTitle(String date) {
+    return '要恢复 $date 的备份吗？';
+  }
+
+  @override
+  String restoreConfirmMessage(String items, String photos) {
+    return '其中包含 $items 和 $photos。Stashly 中现有的所有内容都将被替换，且无法撤销。';
+  }
+
+  @override
+  String get restoreConfirm => '恢复';
+
+  @override
+  String get backupRestored => '备份已恢复。';
+
+  @override
+  String photoCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 张照片',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notABackup => '此文件不是 Stashly 备份。';
+
+  @override
+  String get newerBackup => '此备份来自更新版本的 Stashly，请先更新应用。';
+
+  @override
+  String get createBackupFailed => 'Stashly 无法创建备份。';
+
+  @override
+  String get restoreBackupFailed => 'Stashly 无法恢复备份，你的数据未被更改。';
 }

@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/home/presentation/pages/home_page.dart';
+import '../../features/backup/presentation/pages/backup_page.dart';
 import '../../features/items/domain/entities/item_status.dart';
 import '../../features/items/presentation/pages/item_details_page.dart';
 import '../../features/items/presentation/pages/item_form_page.dart';
@@ -94,6 +95,10 @@ GoRouter createAppRouter({required OnboardingProvider onboarding}) {
       GoRoute(
         path: AppRoutes.settings,
         builder: (context, state) => const SettingsPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.backup,
+        builder: (context, state) => const BackupPage(),
       ),
       GoRoute(
         path: AppRoutes.trash,

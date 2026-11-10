@@ -145,6 +145,18 @@ class ReminderService {
   Future<void> cancelNotificationsForItem(String itemId) =>
       _bestEffort(() => _notifications.cancelRemindersForItem(itemId));
 
+  /// Replaces every scheduled notification with the upcoming reminders of
+  /// active items, for example after a backup was restored. Best effort.
+  Future<void> rescheduleAll() => _bestEffort(() async {
+    await _notifications.cancelAll();
+    final upcoming = await _reminders.getUpcomingReminders();
+    for (final itemId in {for (final r in upcoming) r.itemId}) {
+      final item = await _items.getItemById(itemId);
+      if (item == null || item.isTrashed) continue;
+      await rescheduleForItem(itemId);
+    }
+  });
+
   /// Schedules the item's future reminders again, for example after it was
   /// restored from the trash. Best effort: the restore itself already
   /// succeeded, so a notification problem is only logged.

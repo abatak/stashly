@@ -1363,4 +1363,97 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get maxPhotosReached => 'Dieser Gegenstand hat bereits 8 Fotos.';
+
+  @override
+  String get backupTitle => 'Sichern & wiederherstellen';
+
+  @override
+  String get backupSubtitle =>
+      'Alles in einer Datei sichern oder wiederherstellen';
+
+  @override
+  String get backupIntro =>
+      'Stashly speichert alles auf diesem Gerät. Eine Sicherung packt alles in eine Datei, die du sicher aufbewahren kannst.';
+
+  @override
+  String get createBackupTitle => 'Sicherung erstellen';
+
+  @override
+  String get createBackupBody =>
+      'Alle Orte, Gegenstände, Fotos und der Verlauf in einer Datei. Speichere sie in Dateien oder einer Cloud oder schick sie dir selbst.';
+
+  @override
+  String get createBackup => 'Sicherung erstellen';
+
+  @override
+  String lastBackupOn(String date) {
+    return 'Letzte Sicherung: $date';
+  }
+
+  @override
+  String get noBackupYet => 'Noch keine Sicherung';
+
+  @override
+  String get backupCreated => 'Sicherung erstellt.';
+
+  @override
+  String get backingUp => 'Sicherung läuft …';
+
+  @override
+  String get restoreBackupTitle => 'Sicherung wiederherstellen';
+
+  @override
+  String get restoreBackupBody =>
+      'Ersetzt alles in Stashly durch den Inhalt einer Sicherungsdatei.';
+
+  @override
+  String get chooseBackup => 'Sicherungsdatei wählen';
+
+  @override
+  String get checkingBackup => 'Sicherung wird geprüft …';
+
+  @override
+  String get restoringBackup => 'Wird wiederhergestellt …';
+
+  @override
+  String restoreConfirmTitle(String date) {
+    return 'Sicherung vom $date wiederherstellen?';
+  }
+
+  @override
+  String restoreConfirmMessage(String items, String photos) {
+    return 'Sie enthält $items und $photos. Alles, was jetzt in Stashly ist, wird ersetzt. Das kann nicht rückgängig gemacht werden.';
+  }
+
+  @override
+  String get restoreConfirm => 'Wiederherstellen';
+
+  @override
+  String get backupRestored => 'Sicherung wiederhergestellt.';
+
+  @override
+  String photoCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Fotos',
+      one: '1 Foto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notABackup => 'Diese Datei ist keine Stashly-Sicherung.';
+
+  @override
+  String get newerBackup =>
+      'Diese Sicherung stammt aus einer neueren Stashly-Version. Aktualisiere zuerst die App.';
+
+  @override
+  String get createBackupFailed =>
+      'Stashly konnte die Sicherung nicht erstellen.';
+
+  @override
+  String get restoreBackupFailed =>
+      'Stashly konnte die Sicherung nicht wiederherstellen. Deine Daten wurden nicht geändert.';
 }

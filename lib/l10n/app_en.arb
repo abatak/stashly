@@ -909,5 +909,60 @@
   "setAsCover": "Make cover",
   "coverChanged": "Cover photo changed.",
   "closePhotoViewer": "Close photo",
-  "maxPhotosReached": "This item already has 8 photos."
+  "maxPhotosReached": "This item already has 8 photos.",
+  "backupTitle": "Backup & restore",
+  "backupSubtitle": "Save everything to one file, or restore it",
+  "backupIntro": "Stashly keeps everything on this device. A backup puts it all in one file you can keep somewhere safe.",
+  "createBackupTitle": "Make a backup",
+  "createBackupBody": "All locations, items, photos and history in one file. Save it to Files or a cloud drive, or send it to yourself.",
+  "createBackup": "Make backup",
+  "lastBackupOn": "Last backup: {date}",
+  "@lastBackupOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "noBackupYet": "No backup yet",
+  "backupCreated": "Backup created.",
+  "backingUp": "Making backup…",
+  "restoreBackupTitle": "Restore a backup",
+  "restoreBackupBody": "Replaces everything in Stashly with the contents of a backup file.",
+  "chooseBackup": "Choose backup file",
+  "checkingBackup": "Checking backup…",
+  "restoringBackup": "Restoring…",
+  "restoreConfirmTitle": "Restore the backup from {date}?",
+  "@restoreConfirmTitle": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreConfirmMessage": "It contains {items} and {photos}. Everything currently in Stashly is replaced. This cannot be undone.",
+  "@restoreConfirmMessage": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      },
+      "photos": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreConfirm": "Restore",
+  "backupRestored": "Backup restored.",
+  "photoCount": "{count, plural, one{1 photo} other{{count} photos}}",
+  "@photoCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notABackup": "This file isn’t a Stashly backup.",
+  "newerBackup": "This backup is from a newer version of Stashly. Update the app first.",
+  "createBackupFailed": "Stashly couldn’t create the backup.",
+  "restoreBackupFailed": "Stashly couldn’t restore the backup. Your data was not changed."
 }

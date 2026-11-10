@@ -222,6 +222,7 @@ void main() {
             'quick add': AppRoutes.quickAddPath(locationId: shelfId),
             'settings': AppRoutes.settings,
             'trash': AppRoutes.trash,
+            'backup': AppRoutes.backup,
             'lent search': AppRoutes.searchPath(status: 'lent'),
             'language': AppRoutes.language,
             'missing item': AppRoutes.itemPath('missing'),
@@ -234,10 +235,12 @@ void main() {
 
           // Lend sheet, with the keyboard up for the name.
           await go(tester, AppRoutes.itemPath(ladderId));
-          await tester.tap(
-            find.widgetWithIcon(TextButton, Icons.outbox_outlined),
-          );
+          final lend = find.widgetWithIcon(TextButton, Icons.outbox_outlined);
+          await tester.ensureVisible(lend);
           await tester.pumpAndSettle();
+          await tester.tap(lend);
+          await tester.pumpAndSettle();
+          expect(find.byType(BottomSheet), findsOneWidget, reason: tag);
           expectNoOverflow(tester, '$tag lend sheet');
           setKeyboard(tester, device.keyboard);
           await tester.pumpAndSettle();

@@ -13,6 +13,7 @@ abstract final class AppRoutes {
   static const String settings = '/settings';
   static const String scan = '/scan';
   static const String trash = '/settings/trash';
+  static const String backup = '/settings/backup';
 
   static String locationPath(String locationId) => '/locations/$locationId';
 

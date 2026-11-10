@@ -1293,4 +1293,91 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get maxPhotosReached => 'このアイテムにはすでに8枚の写真があります。';
+
+  @override
+  String get backupTitle => 'バックアップと復元';
+
+  @override
+  String get backupSubtitle => 'すべてを1つのファイルに保存・復元';
+
+  @override
+  String get backupIntro =>
+      'Stashlyはすべてをこの端末に保存します。バックアップはすべてを1つのファイルにまとめ、安全な場所に保管できます。';
+
+  @override
+  String get createBackupTitle => 'バックアップを作成';
+
+  @override
+  String get createBackupBody =>
+      'すべての場所、アイテム、写真、履歴を1つのファイルに。ファイルアプリやクラウドに保存するか、自分に送信してください。';
+
+  @override
+  String get createBackup => 'バックアップする';
+
+  @override
+  String lastBackupOn(String date) {
+    return '前回のバックアップ: $date';
+  }
+
+  @override
+  String get noBackupYet => 'まだバックアップはありません';
+
+  @override
+  String get backupCreated => 'バックアップを作成しました。';
+
+  @override
+  String get backingUp => 'バックアップ中…';
+
+  @override
+  String get restoreBackupTitle => 'バックアップを復元';
+
+  @override
+  String get restoreBackupBody => 'Stashlyのすべてをバックアップファイルの内容に置き換えます。';
+
+  @override
+  String get chooseBackup => 'バックアップファイルを選択';
+
+  @override
+  String get checkingBackup => '確認中…';
+
+  @override
+  String get restoringBackup => '復元中…';
+
+  @override
+  String restoreConfirmTitle(String date) {
+    return '$dateのバックアップを復元しますか？';
+  }
+
+  @override
+  String restoreConfirmMessage(String items, String photos) {
+    return '$items、$photosが含まれています。現在のStashlyの内容はすべて置き換えられます。この操作は元に戻せません。';
+  }
+
+  @override
+  String get restoreConfirm => '復元する';
+
+  @override
+  String get backupRestored => 'バックアップを復元しました。';
+
+  @override
+  String photoCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '写真$count枚',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notABackup => 'このファイルはStashlyのバックアップではありません。';
+
+  @override
+  String get newerBackup => 'このバックアップは新しいバージョンのStashlyで作成されました。先にアプリを更新してください。';
+
+  @override
+  String get createBackupFailed => 'Stashlyはバックアップを作成できませんでした。';
+
+  @override
+  String get restoreBackupFailed => 'Stashlyはバックアップを復元できませんでした。データは変更されていません。';
 }

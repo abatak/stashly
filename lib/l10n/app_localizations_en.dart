@@ -1342,4 +1342,95 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get maxPhotosReached => 'This item already has 8 photos.';
+
+  @override
+  String get backupTitle => 'Backup & restore';
+
+  @override
+  String get backupSubtitle => 'Save everything to one file, or restore it';
+
+  @override
+  String get backupIntro =>
+      'Stashly keeps everything on this device. A backup puts it all in one file you can keep somewhere safe.';
+
+  @override
+  String get createBackupTitle => 'Make a backup';
+
+  @override
+  String get createBackupBody =>
+      'All locations, items, photos and history in one file. Save it to Files or a cloud drive, or send it to yourself.';
+
+  @override
+  String get createBackup => 'Make backup';
+
+  @override
+  String lastBackupOn(String date) {
+    return 'Last backup: $date';
+  }
+
+  @override
+  String get noBackupYet => 'No backup yet';
+
+  @override
+  String get backupCreated => 'Backup created.';
+
+  @override
+  String get backingUp => 'Making backup…';
+
+  @override
+  String get restoreBackupTitle => 'Restore a backup';
+
+  @override
+  String get restoreBackupBody =>
+      'Replaces everything in Stashly with the contents of a backup file.';
+
+  @override
+  String get chooseBackup => 'Choose backup file';
+
+  @override
+  String get checkingBackup => 'Checking backup…';
+
+  @override
+  String get restoringBackup => 'Restoring…';
+
+  @override
+  String restoreConfirmTitle(String date) {
+    return 'Restore the backup from $date?';
+  }
+
+  @override
+  String restoreConfirmMessage(String items, String photos) {
+    return 'It contains $items and $photos. Everything currently in Stashly is replaced. This cannot be undone.';
+  }
+
+  @override
+  String get restoreConfirm => 'Restore';
+
+  @override
+  String get backupRestored => 'Backup restored.';
+
+  @override
+  String photoCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos',
+      one: '1 photo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notABackup => 'This file isn’t a Stashly backup.';
+
+  @override
+  String get newerBackup =>
+      'This backup is from a newer version of Stashly. Update the app first.';
+
+  @override
+  String get createBackupFailed => 'Stashly couldn’t create the backup.';
+
+  @override
+  String get restoreBackupFailed =>
+      'Stashly couldn’t restore the backup. Your data was not changed.';
 }

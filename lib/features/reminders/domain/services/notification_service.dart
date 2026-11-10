@@ -33,6 +33,10 @@ abstract interface class NotificationService {
   /// Schedules [notification], replacing any pending one with its ID.
   Future<void> scheduleReminder(ReminderNotification notification);
 
+  /// Cancels every pending reminder notification, for example before the
+  /// reminders of a restored backup are scheduled.
+  Future<void> cancelAll();
+
   Future<void> cancelReminder(int id);
 
   /// Cancels every pending notification for [itemId].

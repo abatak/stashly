@@ -30,12 +30,14 @@ class AppDatabase {
     return _opening ??= _open();
   }
 
+  /// Where the database file lives on this device.
+  Future<String> filePath() async =>
+      _path ?? p.join(await _factory.getDatabasesPath(), defaultFileName);
+
   Future<Database> _open() async {
     try {
-      final path =
-          _path ?? p.join(await _factory.getDatabasesPath(), defaultFileName);
       final database = await _factory.openDatabase(
-        path,
+        await filePath(),
         options: OpenDatabaseOptions(
           version: schemaVersion,
           onConfigure: _onConfigure,
@@ -51,9 +53,36 @@ class AppDatabase {
     }
   }
 
+  /// Closes the connection; the next use of [database] opens it again.
+  /// Waits for an open in progress so it is not left behind half-open.
   Future<void> close() async {
+    final opening = _opening;
+    if (opening != null) {
+      try {
+        await opening;
+      } on Object {
+        // Opening failed, so there is nothing to close.
+      }
+    }
     await _database?.close();
     _database = null;
+  }
+
+  /// Opens another database file read-only, for example a backup about to
+  /// be restored, runs [body] on it and closes it again.
+  Future<T> inspectFile<T>(
+    String path,
+    Future<T> Function(Database db) body,
+  ) async {
+    final db = await _factory.openDatabase(
+      path,
+      options: OpenDatabaseOptions(readOnly: true, singleInstance: false),
+    );
+    try {
+      return await body(db);
+    } finally {
+      await db.close();
+    }
   }
 
   Future<void> _onConfigure(Database db) async {

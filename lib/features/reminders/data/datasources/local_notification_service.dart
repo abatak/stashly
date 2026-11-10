@@ -116,6 +116,10 @@ class LocalNotificationService implements NotificationService {
       _guard('cancel', () => _plugin.cancel(id: id));
 
   @override
+  Future<void> cancelAll() =>
+      _guard('cancel all', () => _plugin.cancelAllPendingNotifications());
+
+  @override
   Future<void> cancelRemindersForItem(String itemId) =>
       _guard('cancel for item', () async {
         final pending = await _plugin.pendingNotificationRequests();

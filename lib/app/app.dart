@@ -11,6 +11,7 @@ import '../core/theme/app_spacing.dart';
 import '../core/state/data_changes.dart';
 import '../core/theme/app_theme.dart';
 import '../core/theme/theme_transition.dart';
+import '../features/backup/domain/backup_service.dart';
 import '../features/items/domain/repositories/item_photo_repository.dart';
 import '../features/items/domain/repositories/item_repository.dart';
 import '../features/items/domain/repositories/item_status_repository.dart';
@@ -55,6 +56,7 @@ class StashlyApp extends StatefulWidget {
     required this.speechService,
     required this.codeScanner,
     required this.labelPrinter,
+    required this.backupService,
     super.key,
   });
 
@@ -75,6 +77,7 @@ class StashlyApp extends StatefulWidget {
   final SpeechService speechService;
   final CodeScanner codeScanner;
   final LabelPrinter labelPrinter;
+  final BackupService backupService;
 
   @override
   State<StashlyApp> createState() => _StashlyAppState();
@@ -127,6 +130,7 @@ class _StashlyAppState extends State<StashlyApp> {
         Provider<SpeechService>.value(value: widget.speechService),
         Provider<CodeScanner>.value(value: widget.codeScanner),
         Provider<LabelPrinter>.value(value: widget.labelPrinter),
+        Provider<BackupService>.value(value: widget.backupService),
         ChangeNotifierProvider(
           create: (_) =>
               AppStartupProvider(widget.startupRepository)..initialize(),

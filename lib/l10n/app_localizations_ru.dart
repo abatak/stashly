@@ -1366,4 +1366,97 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get maxPhotosReached => 'У этого предмета уже 8 фото.';
+
+  @override
+  String get backupTitle => 'Резервная копия';
+
+  @override
+  String get backupSubtitle => 'Сохранить всё в один файл или восстановить';
+
+  @override
+  String get backupIntro =>
+      'Stashly хранит всё на этом устройстве. Резервная копия собирает всё в один файл, который можно хранить в надёжном месте.';
+
+  @override
+  String get createBackupTitle => 'Создать копию';
+
+  @override
+  String get createBackupBody =>
+      'Все места, предметы, фото и история в одном файле. Сохраните его в «Файлы» или облако либо отправьте себе.';
+
+  @override
+  String get createBackup => 'Создать копию';
+
+  @override
+  String lastBackupOn(String date) {
+    return 'Последняя копия: $date';
+  }
+
+  @override
+  String get noBackupYet => 'Копий ещё нет';
+
+  @override
+  String get backupCreated => 'Копия создана.';
+
+  @override
+  String get backingUp => 'Создаём копию…';
+
+  @override
+  String get restoreBackupTitle => 'Восстановить копию';
+
+  @override
+  String get restoreBackupBody =>
+      'Заменяет всё в Stashly содержимым файла копии.';
+
+  @override
+  String get chooseBackup => 'Выбрать файл копии';
+
+  @override
+  String get checkingBackup => 'Проверяем копию…';
+
+  @override
+  String get restoringBackup => 'Восстанавливаем…';
+
+  @override
+  String restoreConfirmTitle(String date) {
+    return 'Восстановить копию от $date?';
+  }
+
+  @override
+  String restoreConfirmMessage(String items, String photos) {
+    return 'В ней $items и $photos. Всё, что сейчас в Stashly, будет заменено. Это нельзя отменить.';
+  }
+
+  @override
+  String get restoreConfirm => 'Восстановить';
+
+  @override
+  String get backupRestored => 'Копия восстановлена.';
+
+  @override
+  String photoCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count фото',
+      many: '$count фото',
+      few: '$count фото',
+      one: '$count фото',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notABackup => 'Этот файл не является копией Stashly.';
+
+  @override
+  String get newerBackup =>
+      'Эта копия создана в более новой версии Stashly. Сначала обновите приложение.';
+
+  @override
+  String get createBackupFailed => 'Stashly не удалось создать копию.';
+
+  @override
+  String get restoreBackupFailed =>
+      'Stashly не удалось восстановить копию. Ваши данные не изменились.';
 }

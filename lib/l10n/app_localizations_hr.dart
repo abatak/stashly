@@ -1362,4 +1362,96 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get maxPhotosReached => 'Ova stavka već ima 8 fotografija.';
+
+  @override
+  String get backupTitle => 'Backup i vraćanje';
+
+  @override
+  String get backupSubtitle => 'Spremi sve u jednu datoteku ili je vrati';
+
+  @override
+  String get backupIntro =>
+      'Stashly sve čuva na ovom uređaju. Backup sve sprema u jednu datoteku koju možeš čuvati na sigurnom.';
+
+  @override
+  String get createBackupTitle => 'Napravi backup';
+
+  @override
+  String get createBackupBody =>
+      'Sve lokacije, stavke, fotografije i povijest u jednoj datoteci. Spremi je u Datoteke ili na cloud, ili je pošalji sebi.';
+
+  @override
+  String get createBackup => 'Napravi backup';
+
+  @override
+  String lastBackupOn(String date) {
+    return 'Zadnji backup: $date';
+  }
+
+  @override
+  String get noBackupYet => 'Još nema backupa';
+
+  @override
+  String get backupCreated => 'Backup je napravljen.';
+
+  @override
+  String get backingUp => 'Radim backup…';
+
+  @override
+  String get restoreBackupTitle => 'Vrati backup';
+
+  @override
+  String get restoreBackupBody =>
+      'Zamjenjuje sve u Stashlyju sadržajem datoteke backupa.';
+
+  @override
+  String get chooseBackup => 'Odaberi datoteku backupa';
+
+  @override
+  String get checkingBackup => 'Provjeravam backup…';
+
+  @override
+  String get restoringBackup => 'Vraćam…';
+
+  @override
+  String restoreConfirmTitle(String date) {
+    return 'Vratiti backup od $date?';
+  }
+
+  @override
+  String restoreConfirmMessage(String items, String photos) {
+    return 'Sadrži: $items i $photos. Sve što je trenutno u Stashlyju bit će zamijenjeno. Ovo se ne može poništiti.';
+  }
+
+  @override
+  String get restoreConfirm => 'Vrati backup';
+
+  @override
+  String get backupRestored => 'Backup je vraćen.';
+
+  @override
+  String photoCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fotografija',
+      few: '$count fotografije',
+      one: '$count fotografija',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notABackup => 'Ova datoteka nije Stashly backup.';
+
+  @override
+  String get newerBackup =>
+      'Ovaj backup je iz novije verzije Stashlyja. Najprije ažuriraj aplikaciju.';
+
+  @override
+  String get createBackupFailed => 'Stashly nije mogao napraviti backup.';
+
+  @override
+  String get restoreBackupFailed =>
+      'Stashly nije mogao vratiti backup. Tvoji podaci nisu promijenjeni.';
 }

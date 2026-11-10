@@ -60,6 +60,15 @@ class FakeNotificationService implements NotificationService {
   }
 
   @override
+  Future<void> cancelAll() async {
+    cancelledAll++;
+    scheduled.clear();
+  }
+
+  /// How often every notification was cancelled at once.
+  int cancelledAll = 0;
+
+  @override
   Future<void> cancelRemindersForItem(String itemId) async {
     if (failNextCancel) {
       failNextCancel = false;
