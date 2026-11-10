@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'app_colors.dart';
 import 'app_spacing.dart';
@@ -82,6 +83,13 @@ abstract final class AppTheme {
         scrolledUnderElevation: 0,
         centerTitle: isCupertino,
         titleTextStyle: textTheme.titleLarge,
+        // The bar is transparent, so Flutter can't infer the status bar
+        // icon colour from it: dark icons on the light canvas and vice versa.
+        systemOverlayStyle:
+            (brightness == Brightness.light
+                    ? SystemUiOverlayStyle.dark
+                    : SystemUiOverlayStyle.light)
+                .copyWith(statusBarColor: Colors.transparent),
       ),
       listTileTheme: ListTileThemeData(
         iconColor: colors.textSecondary,
