@@ -5,7 +5,9 @@ import 'package:stashly/core/database/app_database.dart';
 import 'package:stashly/core/error/failures.dart';
 import 'package:stashly/features/items/data/datasources/item_local_data_source.dart';
 import 'package:stashly/features/items/data/datasources/item_photo_local_data_source.dart';
+import 'package:stashly/features/items/data/datasources/item_event_local_data_source.dart';
 import 'package:stashly/features/items/data/repositories/item_repository_impl.dart';
+import 'package:stashly/features/items/data/repositories/item_status_repository_impl.dart';
 import 'package:stashly/features/items/domain/services/item_share.dart';
 import 'package:stashly/features/items/domain/services/photo_picker.dart';
 import 'package:stashly/features/labels/domain/services/label_printer.dart';
@@ -139,9 +141,14 @@ Widget buildTestApp(
   final locations = LocationRepositoryImpl(
     LocationLocalDataSource(appDatabase),
   );
+  final itemDataSource = ItemLocalDataSource(appDatabase);
   final items = ItemRepositoryImpl(
-    ItemLocalDataSource(appDatabase),
+    itemDataSource,
     photoDataSource: photoDataSource ?? InMemoryItemPhotoDataSource(),
+  );
+  final itemStatus = ItemStatusRepositoryImpl(
+    itemDataSource,
+    ItemEventLocalDataSource(appDatabase),
   );
   final reminders = ReminderRepositoryImpl(
     ReminderLocalDataSource(appDatabase),
@@ -153,6 +160,7 @@ Widget buildTestApp(
     startupRepository: FakeStartupRepository(failure: startupFailure),
     locationRepository: locations,
     itemRepository: items,
+    itemStatusRepository: itemStatus,
     photoPicker: photoPicker ?? FakePhotoPicker(),
     reminderService: ReminderService(
       reminders,

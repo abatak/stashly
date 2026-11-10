@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import '../../../../core/error/failures.dart';
 import '../../../items/domain/entities/item.dart';
 import '../../../items/domain/repositories/item_repository.dart';
+import '../../../items/domain/repositories/item_status_repository.dart';
 import '../../../locations/domain/entities/location.dart';
 import '../../../locations/domain/repositories/location_repository.dart';
 import '../../../reminders/domain/repositories/reminder_repository.dart';
@@ -29,8 +30,9 @@ class HomeOverviewProvider extends ChangeNotifier {
     this._items,
     this._locations,
     this._reminders,
-    this._tags,
-  );
+    this._tags, {
+    ItemStatusRepository? status,
+  }) : _itemStatus = status;
 
   static const int recentLimit = 5;
 
@@ -38,12 +40,14 @@ class HomeOverviewProvider extends ChangeNotifier {
   final LocationRepository _locations;
   final ReminderRepository _reminders;
   final TagRepository _tags;
+  final ItemStatusRepository? _itemStatus;
 
   HomeOverviewStatus _status = HomeOverviewStatus.loading;
   String? _errorMessage;
   int _itemCount = 0;
   int _locationCount = 0;
   int _reminderCount = 0;
+  int _lentCount = 0;
   List<RecentItem> _recentItems = const [];
   bool _isDisposed = false;
 
@@ -52,6 +56,9 @@ class HomeOverviewProvider extends ChangeNotifier {
   int get itemCount => _itemCount;
   int get locationCount => _locationCount;
   int get reminderCount => _reminderCount;
+
+  /// Items currently lent out; 0 hides the "lent out" row.
+  int get lentCount => _lentCount;
   List<RecentItem> get recentItems => _recentItems;
 
   Future<void> load() async {
@@ -65,6 +72,7 @@ class HomeOverviewProvider extends ChangeNotifier {
       final itemCount = await _items.countItems();
       final locationCount = await _locations.countLocations();
       final reminderCount = await _reminders.countUpcomingReminders();
+      final lentCount = await _itemStatus?.countLentItems() ?? 0;
       final recent = await _items.getRecentItems(limit: recentLimit);
       final paths = await _locations.getLocationPaths({
         for (final item in recent) item.locationId,
@@ -75,6 +83,7 @@ class HomeOverviewProvider extends ChangeNotifier {
       _itemCount = itemCount;
       _locationCount = locationCount;
       _reminderCount = reminderCount;
+      _lentCount = lentCount;
       _recentItems = [
         for (final item in recent)
           RecentItem(

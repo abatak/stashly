@@ -1105,4 +1105,172 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get couldNotLoadTrashMessage => 'Stashlyはゴミ箱を読み込めませんでした。';
+
+  @override
+  String itemStatus(String status) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      'lent': '貸出中',
+      'missing': '見つからない',
+      'other': '定位置',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get statusTitle => '状態';
+
+  @override
+  String get lendItem => '貸す';
+
+  @override
+  String lendTitle(String name) {
+    return '「$name」を貸す';
+  }
+
+  @override
+  String get lentToLabel => '誰に貸しましたか？';
+
+  @override
+  String get lentToHint => '名前';
+
+  @override
+  String get returnBy => '返却日';
+
+  @override
+  String get returnByNone => '返却日なし';
+
+  @override
+  String get clearReturnDate => '返却日を削除';
+
+  @override
+  String get remindOnReturnDate => 'その日に通知する';
+
+  @override
+  String lentToNamed(String person) {
+    return '$personに貸出中';
+  }
+
+  @override
+  String lentUntilDate(String date) {
+    return '返却日 $date';
+  }
+
+  @override
+  String overdueSince(String date) {
+    return '$dateから返却遅れ';
+  }
+
+  @override
+  String get markReturned => '返ってきた';
+
+  @override
+  String get markMissing => '見つからない';
+
+  @override
+  String get markFound => '見つかった';
+
+  @override
+  String get foundWhereTitle => 'どこにありましたか？';
+
+  @override
+  String get foundSamePlace => 'いつもの場所';
+
+  @override
+  String get foundElsewhere => '別の場所…';
+
+  @override
+  String statusLentMessage(String name, String person) {
+    return '「$name」を$personに貸しました。';
+  }
+
+  @override
+  String statusReturnedMessage(String name) {
+    return '「$name」が返ってきました。';
+  }
+
+  @override
+  String statusMissingMessage(String name) {
+    return '「$name」を見つからないに設定しました。';
+  }
+
+  @override
+  String statusFoundMessage(String name) {
+    return '「$name」が見つかってよかったです！';
+  }
+
+  @override
+  String lendReminderMessage(String name, String person) {
+    return '$personから「$name」を返してもらう';
+  }
+
+  @override
+  String get historyTitle => '履歴';
+
+  @override
+  String historyCreated(String path) {
+    return '$pathに追加';
+  }
+
+  @override
+  String get historyCreatedNoPath => '追加';
+
+  @override
+  String historyMoved(String path) {
+    return '$pathに移動';
+  }
+
+  @override
+  String historyMovedFrom(String path) {
+    return '移動元: $path';
+  }
+
+  @override
+  String historyLent(String person) {
+    return '$personに貸出';
+  }
+
+  @override
+  String get historyReturned => '返却';
+
+  @override
+  String get historyMissing => '見つからないに設定';
+
+  @override
+  String get historyFound => '見つかった';
+
+  @override
+  String get historyTrashed => 'ゴミ箱に移動';
+
+  @override
+  String get historyRestored => 'ゴミ箱から復元';
+
+  @override
+  String get historyShowAll => 'すべて表示';
+
+  @override
+  String get historyShowLess => '表示を減らす';
+
+  @override
+  String lentStat(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count件を貸出中',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String itemSemanticsStatus(String status) {
+    return '状態: $status';
+  }
+
+  @override
+  String get enterBorrower => '誰に貸したか入力してください。';
+
+  @override
+  String get couldNotUpdateItem => 'Stashlyはアイテムを更新できませんでした。';
+
+  @override
+  String get couldNotLoadHistory => 'Stashlyは履歴を読み込めませんでした。';
 }

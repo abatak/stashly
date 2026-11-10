@@ -113,9 +113,11 @@ class ItemLocalDataSource {
     String query, {
     required int limit,
     String? tagId,
+    ItemStatus? status,
   }) async {
     if (query.isEmpty) {
-      return tagId == null ? const [] : findByTag(tagId);
+      if (tagId == null && status == null) return const [];
+      return _findFiltered(tagId: tagId, status: status, limit: limit);
     }
 
     final db = await _appDatabase.database;
@@ -123,6 +125,7 @@ class ItemLocalDataSource {
     final tagFilter = tagId == null
         ? ''
         : 'AND items.id IN (SELECT item_id FROM item_tags WHERE tag_id = ?)';
+    final statusFilter = status == null ? '' : 'AND status = ?';
     final rows = await db.rawQuery(
       '''
       SELECT * FROM items
@@ -135,6 +138,7 @@ class ItemLocalDataSource {
         )
       )
       $tagFilter
+      $statusFilter
       AND $_active
       ORDER BY
         CASE
@@ -151,9 +155,85 @@ class ItemLocalDataSource {
         created_at
       LIMIT ?
       ''',
-      ['%$escaped%', '%$escaped%', ?tagId, query, '$escaped%', query, limit],
+      [
+        '%$escaped%',
+        '%$escaped%',
+        ?tagId,
+        ?status?.storageValue,
+        query,
+        '$escaped%',
+        query,
+        limit,
+      ],
     );
     return rows.map(_fromRow).toList();
+  }
+
+  /// Active items with [tagId] and/or [status], by name.
+  Future<List<Item>> _findFiltered({
+    required String? tagId,
+    required ItemStatus? status,
+    required int limit,
+  }) async {
+    final db = await _appDatabase.database;
+    final rows = await db.rawQuery(
+      '''
+      SELECT * FROM items
+      WHERE $_active
+      ${tagId == null ? '' : 'AND id IN (SELECT item_id FROM item_tags WHERE tag_id = ?)'}
+      ${status == null ? '' : 'AND status = ?'}
+      ORDER BY $_orderBy
+      LIMIT ?
+      ''',
+      [?tagId, ?status?.storageValue, limit],
+    );
+    return rows.map(_fromRow).toList();
+  }
+
+  Future<int> countWithStatus(ItemStatus status) async {
+    final db = await _appDatabase.database;
+    final rows = await db.rawQuery(
+      'SELECT COUNT(*) AS c FROM $_table WHERE $_active AND status = ?',
+      [status.storageValue],
+    );
+    return rows.single['c']! as int;
+  }
+
+  /// Changes the status of an active item and records [event] in the same
+  /// transaction. Returns the number of updated rows.
+  Future<int> updateStatus(
+    String id, {
+    required ItemStatus status,
+    required String? lentTo,
+    required DateTime? lentUntil,
+    required DateTime now,
+    required ItemEventKind event,
+  }) async {
+    final db = await _appDatabase.database;
+    return db.transaction((txn) async {
+      final rows = await txn.update(
+        _table,
+        {
+          'status': status.storageValue,
+          'lent_to': lentTo,
+          'lent_until': lentUntil?.millisecondsSinceEpoch,
+          'updated_at': now.millisecondsSinceEpoch,
+        },
+        where: 'id = ? AND $_active',
+        whereArgs: [id],
+      );
+      if (rows > 0) {
+        await ItemEventLocalDataSource.insert(
+          txn,
+          itemId: id,
+          kind: event,
+          at: now,
+          person: lentTo,
+          until: lentUntil,
+        );
+      }
+      return rows;
+    });
   }
 
   static String _escapeLikePattern(String value) => value

@@ -10,6 +10,7 @@ import '../../../../core/state/reload_on_data_changes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/glass_input.dart';
 import '../../../../core/widgets/status_message.dart';
+import '../../../items/domain/entities/item.dart';
 import '../../../items/domain/repositories/item_repository.dart';
 import '../../../locations/domain/repositories/location_repository.dart';
 import '../../../tags/domain/repositories/tag_repository.dart';
@@ -22,7 +23,10 @@ import '../providers/search_provider.dart';
 import '../widgets/search_result_tile.dart';
 
 class SearchPage extends StatefulWidget {
-  const SearchPage({super.key});
+  const SearchPage({this.initialStatus, super.key});
+
+  /// Opens with this status filter on, e.g. from "Lent out" on home.
+  final ItemStatus? initialStatus;
 
   @override
   State<SearchPage> createState() => _SearchPageState();
@@ -44,11 +48,14 @@ class _SearchPageState extends State<SearchPage> {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(
-          create: (context) => SearchProvider(
-            context.read<ItemRepository>(),
-            context.read<LocationRepository>(),
-            context.read<TagRepository>(),
-          )..loadTags(),
+          create: (context) =>
+              SearchProvider(
+                  context.read<ItemRepository>(),
+                  context.read<LocationRepository>(),
+                  context.read<TagRepository>(),
+                )
+                ..loadTags()
+                ..selectStatus(widget.initialStatus),
         ),
         ChangeNotifierProvider(
           create: (context) {
@@ -208,7 +215,10 @@ class _SearchBody extends StatelessWidget {
     final l10n = context.l10n;
     final tags = context.select((SearchProvider p) => p.availableTags);
     final selectedTagId = context.select((SearchProvider p) => p.selectedTagId);
-    final hasFilter = selectedTagId != null;
+    final selectedStatus = context.select(
+      (SearchProvider p) => p.selectedStatus,
+    );
+    final hasFilter = selectedTagId != null || selectedStatus != null;
 
     final content = switch (status) {
       SearchStatus.idle => StatusMessage(
@@ -264,8 +274,7 @@ class _SearchBody extends StatelessWidget {
       ),
     };
 
-    if (tags.isEmpty) return content;
-
+    final search = context.read<SearchProvider>();
     return Column(
       children: [
         // Sized by its chips, so large text is never clipped.
@@ -277,15 +286,28 @@ class _SearchBody extends StatelessWidget {
           ),
           child: Row(
             children: [
-              Padding(
-                padding: const EdgeInsets.only(right: AppSpacing.sm),
-                child: TagNameChip(
-                  l10n.allTags,
-                  hashed: false,
-                  selected: selectedTagId == null,
-                  onTap: () => context.read<SearchProvider>().selectTag(null),
+              for (final status in const [ItemStatus.lent, ItemStatus.missing])
+                Padding(
+                  padding: const EdgeInsets.only(right: AppSpacing.sm),
+                  child: TagNameChip(
+                    l10n.itemStatus(status.storageValue),
+                    hashed: false,
+                    selected: selectedStatus == status,
+                    onTap: () => search.selectStatus(
+                      selectedStatus == status ? null : status,
+                    ),
+                  ),
                 ),
-              ),
+              if (tags.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(right: AppSpacing.sm),
+                  child: TagNameChip(
+                    l10n.allTags,
+                    hashed: false,
+                    selected: selectedTagId == null,
+                    onTap: () => context.read<SearchProvider>().selectTag(null),
+                  ),
+                ),
               for (final tag in tags)
                 Padding(
                   padding: const EdgeInsets.only(right: AppSpacing.sm),

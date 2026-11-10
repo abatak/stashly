@@ -14,6 +14,7 @@ import '../../../../core/widgets/status_message.dart';
 import '../../../home/presentation/providers/home_overview_provider.dart';
 import '../../../items/domain/entities/item.dart';
 import '../../../items/domain/repositories/item_repository.dart';
+import '../../../items/domain/repositories/item_status_repository.dart';
 import '../../../items/presentation/providers/item_list_provider.dart';
 import '../../../labels/presentation/widgets/location_label_sheet.dart';
 import '../../../reminders/domain/repositories/reminder_repository.dart';
@@ -59,6 +60,7 @@ class LocationListPage extends StatelessWidget {
               context.read<LocationRepository>(),
               context.read<ReminderRepository>(),
               context.read<TagRepository>(),
+              status: context.read<ItemStatusRepository>(),
             )..load(),
           ),
       ],
@@ -122,6 +124,7 @@ class _LocationListView extends StatelessWidget {
             LocationListStatus.ready when isRoot => HomeRootBody(
               onSearch: () => _openSearch(context),
               onScan: () => _openScanner(context),
+              onShowLent: () => _openLentItems(context),
               onQuickAdd: () => _quickAdd(context),
               onOpenLocation: (location) => _openLocation(context, location),
               onRenameLocation: (location) =>
@@ -227,6 +230,13 @@ Future<void> _openLocation(BuildContext context, Location location) async {
 
 Future<void> _openSearch(BuildContext context) async {
   await context.push(AppRoutes.search);
+  if (context.mounted) _refreshAfterReturn(context);
+}
+
+Future<void> _openLentItems(BuildContext context) async {
+  await context.push(
+    AppRoutes.searchPath(status: ItemStatus.lent.storageValue),
+  );
   if (context.mounted) _refreshAfterReturn(context);
 }
 

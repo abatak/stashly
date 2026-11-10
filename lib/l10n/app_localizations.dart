@@ -1937,6 +1937,258 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stashly couldn’t load the trash.'**
   String get couldNotLoadTrashMessage;
+
+  /// No description provided for @itemStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'{status, select, lent{Lent out} missing{Missing} other{In place}}'**
+  String itemStatus(String status);
+
+  /// No description provided for @statusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get statusTitle;
+
+  /// No description provided for @lendItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Lend'**
+  String get lendItem;
+
+  /// No description provided for @lendTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lend “{name}”'**
+  String lendTitle(String name);
+
+  /// No description provided for @lentToLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Who has it?'**
+  String get lentToLabel;
+
+  /// No description provided for @lentToHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get lentToHint;
+
+  /// No description provided for @returnBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Due back'**
+  String get returnBy;
+
+  /// No description provided for @returnByNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No return date'**
+  String get returnByNone;
+
+  /// No description provided for @clearReturnDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove return date'**
+  String get clearReturnDate;
+
+  /// No description provided for @remindOnReturnDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me that day'**
+  String get remindOnReturnDate;
+
+  /// No description provided for @lentToNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Lent to {person}'**
+  String lentToNamed(String person);
+
+  /// No description provided for @lentUntilDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Due back {date}'**
+  String lentUntilDate(String date);
+
+  /// No description provided for @overdueSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue since {date}'**
+  String overdueSince(String date);
+
+  /// No description provided for @markReturned.
+  ///
+  /// In en, this message translates to:
+  /// **'It’s back'**
+  String get markReturned;
+
+  /// No description provided for @markMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Can’t find it'**
+  String get markMissing;
+
+  /// No description provided for @markFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Found it'**
+  String get markFound;
+
+  /// No description provided for @foundWhereTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where was it?'**
+  String get foundWhereTitle;
+
+  /// No description provided for @foundSamePlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Where it belongs'**
+  String get foundSamePlace;
+
+  /// No description provided for @foundElsewhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Somewhere else…'**
+  String get foundElsewhere;
+
+  /// No description provided for @statusLentMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Lent “{name}” to {person}.'**
+  String statusLentMessage(String name, String person);
+
+  /// No description provided for @statusReturnedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'“{name}” is back.'**
+  String statusReturnedMessage(String name);
+
+  /// No description provided for @statusMissingMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked “{name}” as missing.'**
+  String statusMissingMessage(String name);
+
+  /// No description provided for @statusFoundMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Glad you found “{name}”!'**
+  String statusFoundMessage(String name);
+
+  /// No description provided for @lendReminderMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Get “{name}” back from {person}'**
+  String lendReminderMessage(String name, String person);
+
+  /// No description provided for @historyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get historyTitle;
+
+  /// No description provided for @historyCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to {path}'**
+  String historyCreated(String path);
+
+  /// No description provided for @historyCreatedNoPath.
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get historyCreatedNoPath;
+
+  /// No description provided for @historyMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved to {path}'**
+  String historyMoved(String path);
+
+  /// No description provided for @historyMovedFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'from {path}'**
+  String historyMovedFrom(String path);
+
+  /// No description provided for @historyLent.
+  ///
+  /// In en, this message translates to:
+  /// **'Lent to {person}'**
+  String historyLent(String person);
+
+  /// No description provided for @historyReturned.
+  ///
+  /// In en, this message translates to:
+  /// **'Returned'**
+  String get historyReturned;
+
+  /// No description provided for @historyMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as missing'**
+  String get historyMissing;
+
+  /// No description provided for @historyFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Found again'**
+  String get historyFound;
+
+  /// No description provided for @historyTrashed.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved to the trash'**
+  String get historyTrashed;
+
+  /// No description provided for @historyRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Restored from the trash'**
+  String get historyRestored;
+
+  /// No description provided for @historyShowAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all'**
+  String get historyShowAll;
+
+  /// No description provided for @historyShowLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get historyShowLess;
+
+  /// No description provided for @lentStat.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 item lent out} other{{count} items lent out}}'**
+  String lentStat(int count);
+
+  /// No description provided for @itemSemanticsStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status: {status}'**
+  String itemSemanticsStatus(String status);
+
+  /// No description provided for @enterBorrower.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter who has the item.'**
+  String get enterBorrower;
+
+  /// No description provided for @couldNotUpdateItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Stashly couldn’t update the item.'**
+  String get couldNotUpdateItem;
+
+  /// No description provided for @couldNotLoadHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Stashly couldn’t load the history.'**
+  String get couldNotLoadHistory;
 }
 
 class _AppLocalizationsDelegate

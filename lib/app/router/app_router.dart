@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/home/presentation/pages/home_page.dart';
+import '../../features/items/domain/entities/item_status.dart';
 import '../../features/items/presentation/pages/item_details_page.dart';
 import '../../features/items/presentation/pages/item_form_page.dart';
 import '../../features/items/presentation/pages/quick_add_page.dart';
@@ -78,7 +79,13 @@ GoRouter createAppRouter({required OnboardingProvider onboarding}) {
       ),
       GoRoute(
         path: AppRoutes.search,
-        builder: (context, state) => const SearchPage(),
+        builder: (context, state) {
+          // Only lent/missing are filters; anything else opens plain search.
+          final status = ItemStatus.parse(state.uri.queryParameters['status']);
+          return SearchPage(
+            initialStatus: status == ItemStatus.inPlace ? null : status,
+          );
+        },
       ),
       GoRoute(
         path: AppRoutes.scan,

@@ -12,6 +12,7 @@ import '../core/state/data_changes.dart';
 import '../core/theme/app_theme.dart';
 import '../core/theme/theme_transition.dart';
 import '../features/items/domain/repositories/item_repository.dart';
+import '../features/items/domain/repositories/item_status_repository.dart';
 import '../features/items/domain/services/item_share.dart';
 import '../features/items/domain/services/photo_picker.dart';
 import '../features/labels/domain/services/label_printer.dart';
@@ -39,6 +40,7 @@ class StashlyApp extends StatefulWidget {
     required this.startupRepository,
     required this.locationRepository,
     required this.itemRepository,
+    required this.itemStatusRepository,
     required this.photoPicker,
     required this.reminderService,
     required this.reminderRepository,
@@ -57,6 +59,7 @@ class StashlyApp extends StatefulWidget {
   final AppStartupRepository startupRepository;
   final LocationRepository locationRepository;
   final ItemRepository itemRepository;
+  final ItemStatusRepository itemStatusRepository;
   final PhotoPicker photoPicker;
   final ReminderService reminderService;
   final ReminderRepository reminderRepository;
@@ -109,6 +112,9 @@ class _StashlyAppState extends State<StashlyApp> {
       providers: [
         Provider<LocationRepository>.value(value: widget.locationRepository),
         Provider<ItemRepository>.value(value: widget.itemRepository),
+        Provider<ItemStatusRepository>.value(
+          value: widget.itemStatusRepository,
+        ),
         Provider<PhotoPicker>.value(value: widget.photoPicker),
         Provider<ReminderService>.value(value: widget.reminderService),
         Provider<ReminderRepository>.value(value: widget.reminderRepository),

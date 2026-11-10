@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../domain/entities/item.dart';
+import 'item_status_badge.dart';
 import '../../../../core/accessibility/app_accessibility.dart';
 import '../../../../core/l10n/app_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -38,6 +39,7 @@ class ItemTile extends StatelessWidget {
         locationPath: locationPath,
         notes: notes,
         tags: tags.map((tag) => tag.name),
+        status: itemStatusLabel(item, context.l10n),
         l10n: context.l10n,
       ),
       excludeChildSemantics: true,
@@ -55,6 +57,7 @@ class ItemTile extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: textTheme.titleMedium,
                 ),
+                ItemStatusBadge(item: item),
                 if (notes != null) ...[
                   const SizedBox(height: AppSpacing.xs),
                   Text(

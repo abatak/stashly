@@ -1172,4 +1172,174 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get couldNotLoadTrashMessage => 'Stashly nije mogao učitati koš.';
+
+  @override
+  String itemStatus(String status) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      'lent': 'Posuđeno',
+      'missing': 'Nedostaje',
+      'other': 'Na mjestu',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get statusTitle => 'Status';
+
+  @override
+  String get lendItem => 'Posudi';
+
+  @override
+  String lendTitle(String name) {
+    return 'Posudi “$name”';
+  }
+
+  @override
+  String get lentToLabel => 'Kome je posuđeno?';
+
+  @override
+  String get lentToHint => 'Ime';
+
+  @override
+  String get returnBy => 'Vraćanje do';
+
+  @override
+  String get returnByNone => 'Bez datuma povrata';
+
+  @override
+  String get clearReturnDate => 'Ukloni datum povrata';
+
+  @override
+  String get remindOnReturnDate => 'Podsjeti me tog dana';
+
+  @override
+  String lentToNamed(String person) {
+    return 'Posuđeno: $person';
+  }
+
+  @override
+  String lentUntilDate(String date) {
+    return 'Vraća se do $date';
+  }
+
+  @override
+  String overdueSince(String date) {
+    return 'Kasni od $date';
+  }
+
+  @override
+  String get markReturned => 'Vraćeno je';
+
+  @override
+  String get markMissing => 'Ne mogu je naći';
+
+  @override
+  String get markFound => 'Pronađeno';
+
+  @override
+  String get foundWhereTitle => 'Gdje je bila?';
+
+  @override
+  String get foundSamePlace => 'Na svom mjestu';
+
+  @override
+  String get foundElsewhere => 'Negdje drugdje…';
+
+  @override
+  String statusLentMessage(String name, String person) {
+    return '“$name” posuđeno: $person.';
+  }
+
+  @override
+  String statusReturnedMessage(String name) {
+    return '“$name” je vraćeno.';
+  }
+
+  @override
+  String statusMissingMessage(String name) {
+    return '“$name” označeno kao nestalo.';
+  }
+
+  @override
+  String statusFoundMessage(String name) {
+    return 'Super, “$name” je pronađeno!';
+  }
+
+  @override
+  String lendReminderMessage(String name, String person) {
+    return 'Vrati “$name” od: $person';
+  }
+
+  @override
+  String get historyTitle => 'Povijest';
+
+  @override
+  String historyCreated(String path) {
+    return 'Dodano u: $path';
+  }
+
+  @override
+  String get historyCreatedNoPath => 'Dodano';
+
+  @override
+  String historyMoved(String path) {
+    return 'Premješteno u: $path';
+  }
+
+  @override
+  String historyMovedFrom(String path) {
+    return 'iz: $path';
+  }
+
+  @override
+  String historyLent(String person) {
+    return 'Posuđeno: $person';
+  }
+
+  @override
+  String get historyReturned => 'Vraćeno';
+
+  @override
+  String get historyMissing => 'Označeno kao nestalo';
+
+  @override
+  String get historyFound => 'Ponovno pronađeno';
+
+  @override
+  String get historyTrashed => 'Premješteno u koš';
+
+  @override
+  String get historyRestored => 'Vraćeno iz koša';
+
+  @override
+  String get historyShowAll => 'Prikaži sve';
+
+  @override
+  String get historyShowLess => 'Prikaži manje';
+
+  @override
+  String lentStat(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stavki posuđeno',
+      few: '$count stavke posuđene',
+      one: '$count stavka posuđena',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String itemSemanticsStatus(String status) {
+    return 'Status: $status';
+  }
+
+  @override
+  String get enterBorrower => 'Upiši kome je stavka posuđena.';
+
+  @override
+  String get couldNotUpdateItem => 'Stashly nije mogao ažurirati stavku.';
+
+  @override
+  String get couldNotLoadHistory => 'Stashly nije mogao učitati povijest.';
 }

@@ -77,7 +77,11 @@ class FailingItemRepository implements ItemRepository {
   Future<List<Item>> getRecentItems({int limit = 5}) => _fail();
 
   @override
-  Future<List<Item>> searchItems(String query, {String? tagId}) => _fail();
+  Future<List<Item>> searchItems(
+    String query, {
+    String? tagId,
+    ItemStatus? status,
+  }) => _fail();
 
   @override
   Future<Item> setItemPhoto(String id, {required String sourcePath}) => _fail();

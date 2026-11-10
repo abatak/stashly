@@ -31,5 +31,10 @@ abstract final class AppRoutes {
 
   static String itemPath(String itemId) => '/items/$itemId';
 
+  /// Search, optionally showing only items with [status] (its stored name).
+  static String searchPath({String? status}) => status == null
+      ? search
+      : Uri(path: search, queryParameters: {'status': status}).toString();
+
   static String editItemPath(String itemId) => '/items/$itemId/edit';
 }

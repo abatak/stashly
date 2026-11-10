@@ -7,7 +7,9 @@ import 'core/database/app_database.dart';
 import 'features/items/data/datasources/device_photo_picker.dart';
 import 'features/items/data/datasources/item_local_data_source.dart';
 import 'features/items/data/datasources/item_photo_local_data_source.dart';
+import 'features/items/data/datasources/item_event_local_data_source.dart';
 import 'features/items/data/repositories/item_repository_impl.dart';
+import 'features/items/data/repositories/item_status_repository_impl.dart';
 import 'features/items/data/services/platform_item_share.dart';
 import 'features/labels/data/pdf_label_printer.dart';
 import 'features/labels/presentation/scanner/camera_code_scanner.dart';
@@ -32,9 +34,14 @@ void main() {
   final locationRepository = LocationRepositoryImpl(
     LocationLocalDataSource(appDatabase),
   );
+  final itemDataSource = ItemLocalDataSource(appDatabase);
   final itemRepository = ItemRepositoryImpl(
-    ItemLocalDataSource(appDatabase),
+    itemDataSource,
     photoDataSource: ItemPhotoLocalDataSource(),
+  );
+  final itemStatusRepository = ItemStatusRepositoryImpl(
+    itemDataSource,
+    ItemEventLocalDataSource(appDatabase),
   );
   final reminderRepository = ReminderRepositoryImpl(
     ReminderLocalDataSource(appDatabase),
@@ -52,6 +59,7 @@ void main() {
       ),
       locationRepository: locationRepository,
       itemRepository: itemRepository,
+      itemStatusRepository: itemStatusRepository,
       photoPicker: DevicePhotoPicker(),
       reminderService: ReminderService(
         reminderRepository,

@@ -15,9 +15,13 @@ String itemSemanticsLabel({
   String? notes,
   Iterable<String> tags = const [],
   String? addedOn,
+  String? status,
   AppLocalizations? l10n,
 }) {
   final parts = <String>[name];
+  if (status != null && status.isNotEmpty) {
+    parts.add(l10n?.itemSemanticsStatus(status) ?? 'Status: $status');
+  }
   if (locationPath != null && locationPath.isNotEmpty) {
     parts.add(
       l10n?.itemSemanticsLocation(locationPath) ?? 'Location: $locationPath',

@@ -28,8 +28,8 @@ class ItemSearchResult {
 
 enum SearchStatus { idle, loading, ready, error }
 
-/// Searches items by name or tag while the user types, with an optional
-/// tag filter.
+/// Searches items by name or tag while the user types, with optional tag
+/// and status filters.
 class SearchProvider extends ChangeNotifier {
   SearchProvider(
     this._itemRepository,
@@ -49,6 +49,7 @@ class SearchProvider extends ChangeNotifier {
   SearchStatus _status = SearchStatus.idle;
   String _query = '';
   String? _selectedTagId;
+  ItemStatus? _selectedStatus;
   List<Tag> _availableTags = const [];
   List<ItemSearchResult> _results = const [];
   String? _errorMessage;
@@ -61,11 +62,12 @@ class SearchProvider extends ChangeNotifier {
   /// The trimmed query of the latest search.
   String get query => _query;
   String? get selectedTagId => _selectedTagId;
+  ItemStatus? get selectedStatus => _selectedStatus;
   List<Tag> get availableTags => _availableTags;
   List<ItemSearchResult> get results => _results;
   String? get errorMessage => _errorMessage;
 
-  bool get hasActiveFilter => _selectedTagId != null;
+  bool get hasActiveFilter => _selectedTagId != null || _selectedStatus != null;
 
   Future<void> loadTags() async {
     try {
@@ -80,7 +82,7 @@ class SearchProvider extends ChangeNotifier {
   void updateQuery(String text) {
     _debounceTimer?.cancel();
     final query = text.trim();
-    if (query.isEmpty && _selectedTagId == null) {
+    if (query.isEmpty && !hasActiveFilter) {
       _resetQuery();
       return;
     }
@@ -92,7 +94,7 @@ class SearchProvider extends ChangeNotifier {
   Future<void> searchNow(String text) {
     _debounceTimer?.cancel();
     final query = text.trim();
-    if (query.isEmpty && _selectedTagId == null) {
+    if (query.isEmpty && !hasActiveFilter) {
       _resetQuery();
       return Future.value();
     }
@@ -102,7 +104,18 @@ class SearchProvider extends ChangeNotifier {
   Future<void> selectTag(String? tagId) {
     if (tagId == _selectedTagId) return Future.value();
     _selectedTagId = tagId;
-    if (_query.isEmpty && tagId == null) {
+    return _applyFilters();
+  }
+
+  /// Shows only lent or missing items, or every status when null.
+  Future<void> selectStatus(ItemStatus? status) {
+    if (status == _selectedStatus) return Future.value();
+    _selectedStatus = status;
+    return _applyFilters();
+  }
+
+  Future<void> _applyFilters() {
+    if (_query.isEmpty && !hasActiveFilter) {
       _resetQuery();
       return Future.value();
     }
@@ -112,7 +125,7 @@ class SearchProvider extends ChangeNotifier {
   /// Runs the current query again, e.g. after items were changed elsewhere.
   Future<void> refresh() async {
     await loadTags();
-    if (_query.isNotEmpty || _selectedTagId != null) await _search(_query);
+    if (_query.isNotEmpty || hasActiveFilter) await _search(_query);
   }
 
   void clear() {
@@ -120,6 +133,7 @@ class SearchProvider extends ChangeNotifier {
     _latestSearchId++;
     _query = '';
     _selectedTagId = null;
+    _selectedStatus = null;
     _results = const [];
     _errorMessage = null;
     _status = SearchStatus.idle;
@@ -147,6 +161,7 @@ class SearchProvider extends ChangeNotifier {
       final items = await _itemRepository.searchItems(
         query,
         tagId: _selectedTagId,
+        status: _selectedStatus,
       );
       final ids = {for (final item in items) item.id};
       final locationIds = {for (final item in items) item.locationId};

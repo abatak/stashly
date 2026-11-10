@@ -22,10 +22,18 @@ class _CountingItemRepository extends ItemRepositoryImpl {
   Completer<void>? gate;
 
   @override
-  Future<List<Item>> searchItems(String query, {String? tagId}) async {
+  Future<List<Item>> searchItems(
+    String query, {
+    String? tagId,
+    ItemStatus? status,
+  }) async {
     final gate = this.gate;
     queries.add(query);
-    final results = await super.searchItems(query, tagId: tagId);
+    final results = await super.searchItems(
+      query,
+      tagId: tagId,
+      status: status,
+    );
     await gate?.future;
     return results;
   }

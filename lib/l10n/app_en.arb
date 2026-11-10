@@ -733,5 +733,165 @@
     }
   },
   "couldNotRestoreItem": "Stashly couldn’t restore the item.",
-  "couldNotLoadTrashMessage": "Stashly couldn’t load the trash."
+  "couldNotLoadTrashMessage": "Stashly couldn’t load the trash.",
+  "itemStatus": "{status, select, lent{Lent out} missing{Missing} other{In place}}",
+  "@itemStatus": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "statusTitle": "Status",
+  "lendItem": "Lend",
+  "lendTitle": "Lend “{name}”",
+  "@lendTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "lentToLabel": "Who has it?",
+  "lentToHint": "Name",
+  "returnBy": "Due back",
+  "returnByNone": "No return date",
+  "clearReturnDate": "Remove return date",
+  "remindOnReturnDate": "Remind me that day",
+  "lentToNamed": "Lent to {person}",
+  "@lentToNamed": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
+  },
+  "lentUntilDate": "Due back {date}",
+  "@lentUntilDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "overdueSince": "Overdue since {date}",
+  "@overdueSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "markReturned": "It’s back",
+  "markMissing": "Can’t find it",
+  "markFound": "Found it",
+  "foundWhereTitle": "Where was it?",
+  "foundSamePlace": "Where it belongs",
+  "foundElsewhere": "Somewhere else…",
+  "statusLentMessage": "Lent “{name}” to {person}.",
+  "@statusLentMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "person": {
+        "type": "String"
+      }
+    }
+  },
+  "statusReturnedMessage": "“{name}” is back.",
+  "@statusReturnedMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "statusMissingMessage": "Marked “{name}” as missing.",
+  "@statusMissingMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "statusFoundMessage": "Glad you found “{name}”!",
+  "@statusFoundMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "lendReminderMessage": "Get “{name}” back from {person}",
+  "@lendReminderMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "person": {
+        "type": "String"
+      }
+    }
+  },
+  "historyTitle": "History",
+  "historyCreated": "Added to {path}",
+  "@historyCreated": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "historyCreatedNoPath": "Added",
+  "historyMoved": "Moved to {path}",
+  "@historyMoved": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "historyMovedFrom": "from {path}",
+  "@historyMovedFrom": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "historyLent": "Lent to {person}",
+  "@historyLent": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
+  },
+  "historyReturned": "Returned",
+  "historyMissing": "Marked as missing",
+  "historyFound": "Found again",
+  "historyTrashed": "Moved to the trash",
+  "historyRestored": "Restored from the trash",
+  "historyShowAll": "Show all",
+  "historyShowLess": "Show less",
+  "lentStat": "{count, plural, one{1 item lent out} other{{count} items lent out}}",
+  "@lentStat": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "itemSemanticsStatus": "Status: {status}",
+  "@itemSemanticsStatus": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "enterBorrower": "Enter who has the item.",
+  "couldNotUpdateItem": "Stashly couldn’t update the item.",
+  "couldNotLoadHistory": "Stashly couldn’t load the history."
 }

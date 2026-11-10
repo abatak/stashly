@@ -1100,4 +1100,172 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get couldNotLoadTrashMessage => 'Stashly 无法加载回收站。';
+
+  @override
+  String itemStatus(String status) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      'lent': '已借出',
+      'missing': '找不到',
+      'other': '在原位',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get statusTitle => '状态';
+
+  @override
+  String get lendItem => '借出';
+
+  @override
+  String lendTitle(String name) {
+    return '借出“$name”';
+  }
+
+  @override
+  String get lentToLabel => '借给了谁？';
+
+  @override
+  String get lentToHint => '姓名';
+
+  @override
+  String get returnBy => '归还日期';
+
+  @override
+  String get returnByNone => '无归还日期';
+
+  @override
+  String get clearReturnDate => '移除归还日期';
+
+  @override
+  String get remindOnReturnDate => '当天提醒我';
+
+  @override
+  String lentToNamed(String person) {
+    return '借给了 $person';
+  }
+
+  @override
+  String lentUntilDate(String date) {
+    return '$date 前归还';
+  }
+
+  @override
+  String overdueSince(String date) {
+    return '自 $date 起逾期';
+  }
+
+  @override
+  String get markReturned => '已归还';
+
+  @override
+  String get markMissing => '找不到了';
+
+  @override
+  String get markFound => '找到了';
+
+  @override
+  String get foundWhereTitle => '在哪里找到的？';
+
+  @override
+  String get foundSamePlace => '在原来的位置';
+
+  @override
+  String get foundElsewhere => '其他地方…';
+
+  @override
+  String statusLentMessage(String name, String person) {
+    return '已将“$name”借给 $person。';
+  }
+
+  @override
+  String statusReturnedMessage(String name) {
+    return '“$name”已归还。';
+  }
+
+  @override
+  String statusMissingMessage(String name) {
+    return '已将“$name”标记为找不到。';
+  }
+
+  @override
+  String statusFoundMessage(String name) {
+    return '太好了，找到“$name”了！';
+  }
+
+  @override
+  String lendReminderMessage(String name, String person) {
+    return '向 $person 取回“$name”';
+  }
+
+  @override
+  String get historyTitle => '历史记录';
+
+  @override
+  String historyCreated(String path) {
+    return '已添加到 $path';
+  }
+
+  @override
+  String get historyCreatedNoPath => '已添加';
+
+  @override
+  String historyMoved(String path) {
+    return '已移到 $path';
+  }
+
+  @override
+  String historyMovedFrom(String path) {
+    return '原位置：$path';
+  }
+
+  @override
+  String historyLent(String person) {
+    return '借给了 $person';
+  }
+
+  @override
+  String get historyReturned => '已归还';
+
+  @override
+  String get historyMissing => '标记为找不到';
+
+  @override
+  String get historyFound => '已找到';
+
+  @override
+  String get historyTrashed => '移到回收站';
+
+  @override
+  String get historyRestored => '已从回收站恢复';
+
+  @override
+  String get historyShowAll => '显示全部';
+
+  @override
+  String get historyShowLess => '收起';
+
+  @override
+  String lentStat(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 件物品已借出',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String itemSemanticsStatus(String status) {
+    return '状态：$status';
+  }
+
+  @override
+  String get enterBorrower => '请输入借用人。';
+
+  @override
+  String get couldNotUpdateItem => 'Stashly 无法更新该物品。';
+
+  @override
+  String get couldNotLoadHistory => 'Stashly 无法加载历史记录。';
 }

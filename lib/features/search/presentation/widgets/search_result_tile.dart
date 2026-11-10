@@ -7,6 +7,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/glass_card.dart';
 import '../../../locations/domain/location_path_format.dart';
 import '../../../tags/presentation/widgets/tag_chips.dart';
+import '../../../items/presentation/widgets/item_status_badge.dart';
 import '../providers/search_provider.dart';
 
 class SearchResultTile extends StatelessWidget {
@@ -41,6 +42,7 @@ class SearchResultTile extends StatelessWidget {
         name: result.item.name,
         locationPath: spokenLocation,
         tags: result.tags.map((tag) => tag.name),
+        status: itemStatusLabel(result.item, l10n),
         l10n: l10n,
       ),
       excludeChildSemantics: true,
@@ -58,6 +60,7 @@ class SearchResultTile extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: textTheme.titleMedium,
                 ),
+                ItemStatusBadge(item: result.item),
                 const SizedBox(height: AppSpacing.xs),
                 Text(
                   pathLabel,

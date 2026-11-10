@@ -95,11 +95,20 @@ class ItemRepositoryImpl implements ItemRepository {
   );
 
   @override
-  Future<List<Item>> searchItems(String query, {String? tagId}) async {
+  Future<List<Item>> searchItems(
+    String query, {
+    String? tagId,
+    ItemStatus? status,
+  }) async {
     final trimmed = query.trim();
-    if (trimmed.isEmpty && tagId == null) return const [];
+    if (trimmed.isEmpty && tagId == null && status == null) return const [];
     return guardDatabaseCall(
-      () => _dataSource.search(trimmed, limit: searchResultLimit, tagId: tagId),
+      () => _dataSource.search(
+        trimmed,
+        limit: searchResultLimit,
+        tagId: tagId,
+        status: status,
+      ),
       logName: _logName,
       failureMessage: 'Stashly could not search your items.',
     );

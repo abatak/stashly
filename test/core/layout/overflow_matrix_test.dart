@@ -4,7 +4,9 @@ import 'package:go_router/go_router.dart';
 import 'package:stashly/app/router/app_routes.dart';
 import 'package:stashly/core/database/app_database.dart';
 import 'package:stashly/features/items/data/datasources/item_local_data_source.dart';
+import 'package:stashly/features/items/data/datasources/item_event_local_data_source.dart';
 import 'package:stashly/features/items/data/repositories/item_repository_impl.dart';
+import 'package:stashly/features/items/data/repositories/item_status_repository_impl.dart';
 import 'package:stashly/features/locations/data/datasources/location_local_data_source.dart';
 import 'package:stashly/features/locations/data/repositories/location_repository_impl.dart';
 import 'package:stashly/features/locations/presentation/widgets/location_choice_field.dart';
@@ -55,6 +57,7 @@ void main() {
   late AppDatabase appDatabase;
   late String shelfId;
   late String itemId;
+  late String ladderId;
 
   setUp(() async {
     appDatabase = createInMemoryAppDatabase();
@@ -83,6 +86,18 @@ void main() {
       locationId: shelf.id,
     );
     await items.trashItem(broken.id);
+    await ItemStatusRepositoryImpl(
+      ItemLocalDataSource(appDatabase),
+      ItemEventLocalDataSource(appDatabase),
+    ).lendItem(
+      item.id,
+      to: 'Maximilian from the apartment upstairs',
+      until: DateTime.utc(2026, 2, 1),
+    );
+    ladderId = (await items.createItem(
+      name: 'Folding ladder',
+      locationId: shelf.id,
+    )).id;
     shelfId = shelf.id;
     itemId = item.id;
   });
@@ -197,6 +212,7 @@ void main() {
             'quick add': AppRoutes.quickAddPath(locationId: shelfId),
             'settings': AppRoutes.settings,
             'trash': AppRoutes.trash,
+            'lent search': AppRoutes.searchPath(status: 'lent'),
             'language': AppRoutes.language,
             'missing item': AppRoutes.itemPath('missing'),
             'missing location': AppRoutes.locationPath('missing'),
@@ -205,6 +221,19 @@ void main() {
             await go(tester, entry.value);
             expectNoOverflow(tester, '$tag ${entry.key}');
           }
+
+          // Lend sheet, with the keyboard up for the name.
+          await go(tester, AppRoutes.itemPath(ladderId));
+          await tester.tap(
+            find.widgetWithIcon(TextButton, Icons.outbox_outlined),
+          );
+          await tester.pumpAndSettle();
+          expectNoOverflow(tester, '$tag lend sheet');
+          setKeyboard(tester, device.keyboard);
+          await tester.pumpAndSettle();
+          expectNoOverflow(tester, '$tag lend sheet with keyboard');
+          tester.view.resetViewInsets();
+          await tester.pumpAndSettle();
 
           // QR label sheet for a location.
           await go(tester, AppRoutes.locationPath(shelfId));

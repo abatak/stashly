@@ -29,7 +29,13 @@ abstract interface class ItemRepository {
   /// Items whose name or tag contains [query], ignoring case and surrounding
   /// whitespace. When [tagId] is set, only items with that tag are returned.
   /// Returns an empty list for a blank query unless a tag filter is set.
-  Future<List<Item>> searchItems(String query, {String? tagId});
+  /// When [status] is set, only items with that status are returned; a
+  /// blank query with a tag or status filter lists every match.
+  Future<List<Item>> searchItems(
+    String query, {
+    String? tagId,
+    ItemStatus? status,
+  });
 
   /// Replaces the editable fields; changing [locationId] moves the item.
   Future<Item> updateItem(

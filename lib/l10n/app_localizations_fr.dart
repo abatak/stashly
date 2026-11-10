@@ -1168,4 +1168,174 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get couldNotLoadTrashMessage =>
       'Stashly n’a pas pu charger la corbeille.';
+
+  @override
+  String itemStatus(String status) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      'lent': 'Prêté',
+      'missing': 'Introuvable',
+      'other': 'À sa place',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get statusTitle => 'Statut';
+
+  @override
+  String get lendItem => 'Prêter';
+
+  @override
+  String lendTitle(String name) {
+    return 'Prêter « $name »';
+  }
+
+  @override
+  String get lentToLabel => 'Qui l’a ?';
+
+  @override
+  String get lentToHint => 'Nom';
+
+  @override
+  String get returnBy => 'À rendre le';
+
+  @override
+  String get returnByNone => 'Pas de date de retour';
+
+  @override
+  String get clearReturnDate => 'Retirer la date de retour';
+
+  @override
+  String get remindOnReturnDate => 'Me le rappeler ce jour-là';
+
+  @override
+  String lentToNamed(String person) {
+    return 'Prêté à $person';
+  }
+
+  @override
+  String lentUntilDate(String date) {
+    return 'À rendre le $date';
+  }
+
+  @override
+  String overdueSince(String date) {
+    return 'En retard depuis le $date';
+  }
+
+  @override
+  String get markReturned => 'Il est revenu';
+
+  @override
+  String get markMissing => 'Introuvable';
+
+  @override
+  String get markFound => 'Retrouvé';
+
+  @override
+  String get foundWhereTitle => 'Où était-il ?';
+
+  @override
+  String get foundSamePlace => 'À sa place';
+
+  @override
+  String get foundElsewhere => 'Ailleurs…';
+
+  @override
+  String statusLentMessage(String name, String person) {
+    return '« $name » prêté à $person.';
+  }
+
+  @override
+  String statusReturnedMessage(String name) {
+    return '« $name » est revenu.';
+  }
+
+  @override
+  String statusMissingMessage(String name) {
+    return '« $name » marqué comme introuvable.';
+  }
+
+  @override
+  String statusFoundMessage(String name) {
+    return 'Ravi que vous ayez retrouvé « $name » !';
+  }
+
+  @override
+  String lendReminderMessage(String name, String person) {
+    return 'Récupérer « $name » auprès de $person';
+  }
+
+  @override
+  String get historyTitle => 'Historique';
+
+  @override
+  String historyCreated(String path) {
+    return 'Ajouté dans $path';
+  }
+
+  @override
+  String get historyCreatedNoPath => 'Ajouté';
+
+  @override
+  String historyMoved(String path) {
+    return 'Déplacé vers $path';
+  }
+
+  @override
+  String historyMovedFrom(String path) {
+    return 'depuis $path';
+  }
+
+  @override
+  String historyLent(String person) {
+    return 'Prêté à $person';
+  }
+
+  @override
+  String get historyReturned => 'Rendu';
+
+  @override
+  String get historyMissing => 'Marqué comme introuvable';
+
+  @override
+  String get historyFound => 'Retrouvé';
+
+  @override
+  String get historyTrashed => 'Placé dans la corbeille';
+
+  @override
+  String get historyRestored => 'Restauré depuis la corbeille';
+
+  @override
+  String get historyShowAll => 'Tout afficher';
+
+  @override
+  String get historyShowLess => 'Afficher moins';
+
+  @override
+  String lentStat(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count éléments prêtés',
+      one: '1 élément prêté',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String itemSemanticsStatus(String status) {
+    return 'Statut : $status';
+  }
+
+  @override
+  String get enterBorrower => 'Indiquez qui a l’élément.';
+
+  @override
+  String get couldNotUpdateItem =>
+      'Stashly n’a pas pu mettre à jour l’élément.';
+
+  @override
+  String get couldNotLoadHistory => 'Stashly n’a pas pu charger l’historique.';
 }
