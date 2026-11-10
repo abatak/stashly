@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cat lib/features/tags/domain/repositories/tag_repository.dart | sed -n 1,60p; ls test/features/*/presentation test/core; sed -n 1,60p test/features/search/presentation/*.dart | head -80)",
+      "Bash(grep -vE \"^\\\\-\\\\-$\")",
+      "Bash(dart format *)",
+      "Bash(flutter test *)"
+    ],
+    "additionalDirectories": [
+      "/Users/antonio/AndroidStudioProjects/stashly/test/features/search/presentation"
+    ]
+  }
+}

@@ -1,0 +1,298 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:stashly/core/database/app_database.dart';
+import 'package:stashly/features/onboarding/presentation/pages/onboarding_page.dart';
+import 'package:stashly/features/settings/domain/theme_preference.dart';
+
+import '../../helpers/test_app.dart';
+import '../../helpers/test_database.dart';
+
+void main() {
+  late AppDatabase appDatabase;
+
+  setUp(() => appDatabase = createInMemoryAppDatabase());
+  tearDown(() => appDatabase.close());
+
+  Future<void> pumpOnboarding(
+    WidgetTester tester, {
+    InMemoryOnboardingRepository? onboarding,
+    InMemoryThemeSettingsRepository? theme,
+    Size? size,
+  }) async {
+    if (size != null) {
+      await tester.binding.setSurfaceSize(size);
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+    }
+    await tester.pumpWidget(
+      buildTestApp(
+        appDatabase,
+        onboardingRepository:
+            onboarding ?? InMemoryOnboardingRepository(completed: false),
+        themeSettingsRepository: theme,
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  double progressOf(WidgetTester tester) {
+    return tester
+        .widget<LinearProgressIndicator>(find.byType(LinearProgressIndicator))
+        .value!;
+  }
+
+  testWidgets('a fresh install shows the first onboarding screen', (
+    tester,
+  ) async {
+    await pumpOnboarding(tester);
+
+    expect(find.byType(OnboardingPage), findsOneWidget);
+    expect(find.text('Remember where everything is.'), findsOneWidget);
+    expect(
+      find.text(
+        'Keep track of your belongings and exactly where you put them.',
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('Skip'), findsOneWidget);
+    expect(find.text('Next'), findsOneWidget);
+    expect(progressOf(tester), closeTo(1 / 3, 0.02));
+    expect(find.text('Stashly'), findsNothing);
+  });
+
+  testWidgets('completed onboarding opens the main app', (tester) async {
+    await tester.pumpWidget(buildTestApp(appDatabase));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(OnboardingPage), findsNothing);
+    expect(find.text('Stashly'), findsOneWidget);
+  });
+
+  testWidgets('Next walks through all three screens', (tester) async {
+    await pumpOnboarding(tester);
+
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text('Find it when you need it.'), findsOneWidget);
+    expect(progressOf(tester), closeTo(2 / 3, 0.02));
+    expect(find.text('Next'), findsOneWidget);
+
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text('Your things. Your space.'), findsOneWidget);
+    expect(progressOf(tester), closeTo(1, 0.02));
+    expect(find.text('Get Started'), findsOneWidget);
+    expect(find.text('Next'), findsNothing);
+  });
+
+  testWidgets('swiping left and right changes pages and progress', (
+    tester,
+  ) async {
+    await pumpOnboarding(tester);
+
+    await tester.fling(find.byType(PageView), const Offset(-400, 0), 1000);
+    await tester.pumpAndSettle();
+    expect(find.text('Find it when you need it.'), findsOneWidget);
+    expect(progressOf(tester), closeTo(2 / 3, 0.02));
+
+    await tester.fling(find.byType(PageView), const Offset(-400, 0), 1000);
+    await tester.pumpAndSettle();
+    expect(find.text('Your things. Your space.'), findsOneWidget);
+    expect(progressOf(tester), closeTo(1, 0.02));
+
+    await tester.fling(find.byType(PageView), const Offset(400, 0), 1000);
+    await tester.pumpAndSettle();
+    expect(find.text('Find it when you need it.'), findsOneWidget);
+    expect(progressOf(tester), closeTo(2 / 3, 0.02));
+  });
+
+  testWidgets('progress follows the swipe before the page settles', (
+    tester,
+  ) async {
+    await pumpOnboarding(tester);
+    expect(progressOf(tester), closeTo(1 / 3, 0.02));
+
+    await tester.drag(find.byType(PageView), const Offset(-240, 0));
+    await tester.pump();
+
+    final mid = progressOf(tester);
+    expect(mid, greaterThan(1 / 3 + 0.02));
+    expect(mid, lessThan(2 / 3));
+  });
+
+  testWidgets('Skip marks onboarding complete and opens the app', (
+    tester,
+  ) async {
+    final onboarding = InMemoryOnboardingRepository(completed: false);
+    await pumpOnboarding(tester, onboarding: onboarding);
+
+    await tester.tap(find.text('Skip'));
+    await tester.pumpAndSettle();
+
+    expect(onboarding.completed, isTrue);
+    expect(find.byType(OnboardingPage), findsNothing);
+    expect(find.text('Stashly'), findsOneWidget);
+
+    await tester.pumpWidget(
+      buildTestApp(
+        appDatabase,
+        onboardingRepository: onboarding,
+        key: UniqueKey(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(OnboardingPage), findsNothing);
+    expect(find.text('Stashly'), findsOneWidget);
+  });
+
+  testWidgets('Get Started marks onboarding complete and opens the app', (
+    tester,
+  ) async {
+    final onboarding = InMemoryOnboardingRepository(completed: false);
+    await pumpOnboarding(tester, onboarding: onboarding);
+
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Get Started'));
+    await tester.pumpAndSettle();
+
+    expect(onboarding.completed, isTrue);
+    expect(find.byType(OnboardingPage), findsNothing);
+    expect(find.text('Stashly'), findsOneWidget);
+
+    await tester.pumpWidget(
+      buildTestApp(
+        appDatabase,
+        onboardingRepository: onboarding,
+        key: UniqueKey(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(OnboardingPage), findsNothing);
+  });
+
+  testWidgets('the Android back button walks from screen 3 to 1', (
+    tester,
+  ) async {
+    final onboarding = InMemoryOnboardingRepository(completed: false);
+    await pumpOnboarding(tester, onboarding: onboarding);
+
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text('Your things. Your space.'), findsOneWidget);
+
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text('Find it when you need it.'), findsOneWidget);
+    expect(onboarding.completed, isFalse);
+
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text('Remember where everything is.'), findsOneWidget);
+    expect(onboarding.completed, isFalse);
+  });
+
+  testWidgets('back on the first screen does not complete onboarding', (
+    tester,
+  ) async {
+    final onboarding = InMemoryOnboardingRepository(completed: false);
+    await pumpOnboarding(tester, onboarding: onboarding);
+
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+
+    expect(onboarding.completed, isFalse);
+    expect(find.text('Remember where everything is.'), findsOneWidget);
+  });
+
+  testWidgets('onboarding fits a small phone without overflow', (tester) async {
+    await pumpOnboarding(tester, size: const Size(320, 568));
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('Remember where everything is.'), findsOneWidget);
+    expect(find.text('Skip'), findsOneWidget);
+    expect(find.text('Next'), findsOneWidget);
+    expect(find.byType(LinearProgressIndicator), findsOneWidget);
+  });
+
+  testWidgets('onboarding fits a tall phone without overflow', (tester) async {
+    await pumpOnboarding(tester, size: const Size(430, 932));
+
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text('Get Started'), findsOneWidget);
+    expect(find.text('Your things. Your space.'), findsOneWidget);
+  });
+
+  testWidgets('illustrations keep their aspect ratio', (tester) async {
+    await pumpOnboarding(tester);
+
+    // The frame has the artwork's own 4:3 shape, so filling it neither
+    // distorts the picture nor leaves empty bands around it.
+    final image = tester.widget<Image>(find.byType(Image).first);
+    expect(image.fit, BoxFit.cover);
+    final frame = tester.getSize(
+      find
+          .ancestor(
+            of: find.byType(Image).first,
+            matching: find.byType(ClipRRect),
+          )
+          .first,
+    );
+    expect(frame.width / frame.height, closeTo(4 / 3, 0.01));
+  });
+
+  testWidgets('dark theme still shows the tour', (tester) async {
+    await pumpOnboarding(
+      tester,
+      theme: InMemoryThemeSettingsRepository(ThemePreference.dark),
+    );
+    final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
+    expect(app.themeMode, ThemeMode.dark);
+    expect(find.text('Remember where everything is.'), findsOneWidget);
+  });
+
+  testWidgets('light theme still shows the tour', (tester) async {
+    await pumpOnboarding(
+      tester,
+      theme: InMemoryThemeSettingsRepository(ThemePreference.light),
+    );
+    final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
+    expect(app.themeMode, ThemeMode.light);
+    expect(find.text('Remember where everything is.'), findsOneWidget);
+  });
+
+  testWidgets('system theme still shows the tour', (tester) async {
+    await pumpOnboarding(
+      tester,
+      theme: InMemoryThemeSettingsRepository(ThemePreference.system),
+    );
+    final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
+    expect(app.themeMode, ThemeMode.system);
+    expect(find.text('Remember where everything is.'), findsOneWidget);
+  });
+
+  testWidgets('debug reset onboarding shows the tour again', (tester) async {
+    final onboarding = InMemoryOnboardingRepository();
+    await tester.pumpWidget(
+      buildTestApp(appDatabase, onboardingRepository: onboarding),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Stashly'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Open Settings'));
+    await tester.pumpAndSettle();
+    // The debug action sits at the bottom of Settings; scroll to it.
+    await tester.scrollUntilVisible(find.text('Reset onboarding'), 200);
+    await tapAndSettle(tester, find.text('Reset onboarding'));
+
+    expect(onboarding.completed, isFalse);
+    expect(find.text('Remember where everything is.'), findsOneWidget);
+  });
+}

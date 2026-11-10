@@ -1,0 +1,1056 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Russian (`ru`).
+class AppLocalizationsRu extends AppLocalizations {
+  AppLocalizationsRu([String locale = 'ru']) : super(locale);
+
+  @override
+  String get appTitle => 'Stashly';
+
+  @override
+  String get settings => 'Настройки';
+
+  @override
+  String get appearance => 'Оформление';
+
+  @override
+  String get language => 'Язык';
+
+  @override
+  String get search => 'Поиск';
+
+  @override
+  String get locations => 'Места';
+
+  @override
+  String get items => 'Вещи';
+
+  @override
+  String get item => 'Вещь';
+
+  @override
+  String get yourSpace => 'Ваше пространство';
+
+  @override
+  String get recentlyAdded => 'Недавно добавленные';
+
+  @override
+  String get themeSystem => 'Системная';
+
+  @override
+  String get themeLight => 'Светлая';
+
+  @override
+  String get themeDark => 'Тёмная';
+
+  @override
+  String get themeSystemSubtitle => 'Как на устройстве';
+
+  @override
+  String get themeLightSubtitle => 'Светлые поверхности';
+
+  @override
+  String get themeDarkSubtitle => 'Тёмные поверхности';
+
+  @override
+  String get resetOnboarding => 'Сбросить обучение';
+
+  @override
+  String get developmentOnly => 'Только для разработки';
+
+  @override
+  String get skip => 'Пропустить';
+
+  @override
+  String get next => 'Далее';
+
+  @override
+  String get getStarted => 'Начать';
+
+  @override
+  String get skipOnboarding => 'Пропустить обучение';
+
+  @override
+  String get nextPage => 'Следующая страница';
+
+  @override
+  String get getStartedLabel => 'Начать';
+
+  @override
+  String get onboardingRememberTitle => 'Помните, где что лежит.';
+
+  @override
+  String get onboardingRememberDescription =>
+      'Следите за вещами и тем, куда вы их положили.';
+
+  @override
+  String get onboardingRememberImageLabel =>
+      'Наушники, ключи, камера, кабели и книги в ящиках и коробках';
+
+  @override
+  String get onboardingFindTitle => 'Находите нужное вовремя.';
+
+  @override
+  String get onboardingFindDescription =>
+      'Ищите вещи, просматривайте места и сразу переходите туда, где они лежат.';
+
+  @override
+  String get onboardingFindImageLabel =>
+      'Поиск HDMI-адаптера по пути Дом, Офис, Стол и Ящик 2';
+
+  @override
+  String get onboardingSpaceTitle => 'Ваши вещи. Ваше пространство.';
+
+  @override
+  String get onboardingSpaceDescription =>
+      'Держите всё в порядке, под рукой и легко находимым.';
+
+  @override
+  String get onboardingSpaceImageLabel =>
+      'Ваше пространство: 24 вещи, 8 мест, 5 избранных, недавно камера, HDMI-адаптер и ключи';
+
+  @override
+  String get cancel => 'Отмена';
+
+  @override
+  String get delete => 'Удалить';
+
+  @override
+  String get save => 'Сохранить';
+
+  @override
+  String get add => 'Добавить';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get remove => 'Убрать';
+
+  @override
+  String get tryAgain => 'Повторить';
+
+  @override
+  String get loading => 'Загрузка';
+
+  @override
+  String get loadingEllipsis => 'Загрузка…';
+
+  @override
+  String get notNow => 'Не сейчас';
+
+  @override
+  String get openSettings => 'Открыть настройки';
+
+  @override
+  String get share => 'Поделиться';
+
+  @override
+  String get edit => 'Изменить';
+
+  @override
+  String get move => 'Переместить';
+
+  @override
+  String get rename => 'Переименовать';
+
+  @override
+  String get name => 'Название';
+
+  @override
+  String get notes => 'Заметки';
+
+  @override
+  String get location => 'Место';
+
+  @override
+  String get tags => 'Теги';
+
+  @override
+  String get reminder => 'Напоминание';
+
+  @override
+  String get today => 'Сегодня';
+
+  @override
+  String get tomorrow => 'Завтра';
+
+  @override
+  String get searchItems => 'Искать вещи';
+
+  @override
+  String get searchHint => 'Введите название, место или тег';
+
+  @override
+  String get clearSearch => 'Очистить поиск';
+
+  @override
+  String get searchYourItems => 'Ищите свои вещи';
+
+  @override
+  String get searchYourItemsMessage =>
+      'Найдите вещь или тег, чтобы узнать, где она лежит.';
+
+  @override
+  String get noItemsFound => 'Ничего не найдено';
+
+  @override
+  String get tryAnotherTagOrSearch => 'Попробуйте другой тег или запрос.';
+
+  @override
+  String get tryDifferentSearchTerm => 'Попробуйте другой запрос.';
+
+  @override
+  String get searchDidNotWork => 'Поиск не удался';
+
+  @override
+  String get searching => 'Идёт поиск';
+
+  @override
+  String get allTags => 'Все';
+
+  @override
+  String get noLocationsYet => 'Пока нет мест';
+
+  @override
+  String get noLocationsYetMessage =>
+      'Добавьте место вроде «Дом» или «Офис», чтобы начать.';
+
+  @override
+  String get addLocation => 'Добавить место';
+
+  @override
+  String get addItem => 'Добавить вещь';
+
+  @override
+  String get activeRemindersOnly => 'Только активные напоминания';
+
+  @override
+  String get nothingAddedYet => 'Пока ничего нет';
+
+  @override
+  String get startByAddingFirstItem => 'Начните с первой вещи.';
+
+  @override
+  String get couldNotLoadLocations => 'Не удалось загрузить места';
+
+  @override
+  String get couldNotLoadItems => 'Не удалось загрузить вещи';
+
+  @override
+  String get couldNotLoadYourSpace => 'Не удалось загрузить пространство';
+
+  @override
+  String get couldNotLoadThisItem => 'Не удалось загрузить эту вещь';
+
+  @override
+  String get couldNotOpenThisItem => 'Не удалось открыть эту вещь';
+
+  @override
+  String get couldNotStartNewItem => 'Не удалось создать вещь';
+
+  @override
+  String get nothingInsideYetMessage =>
+      'Добавьте вещь сюда или меньшее место внутри — полку, ящик или коробку.';
+
+  @override
+  String get noSmallerSpots => 'Внутри пока нет меньших мест.';
+
+  @override
+  String get noItemsHereYet => 'Здесь пока нет вещей. Добавьте первую.';
+
+  @override
+  String get newLocation => 'Новое место';
+
+  @override
+  String get renameLocation => 'Переименовать место';
+
+  @override
+  String get locationNameHint => 'напр. Спальня, шкаф, верхняя полка';
+
+  @override
+  String get deleteLocationMessage => 'Это место пустое. Отменить нельзя.';
+
+  @override
+  String get chooseALocation => 'Выберите место';
+
+  @override
+  String get opensLocationPicker => 'Открывает выбор места';
+
+  @override
+  String get goUpToAllLocations => 'К списку всех мест';
+
+  @override
+  String get upOneLevel => 'На уровень выше';
+
+  @override
+  String get showAllLocations => 'Показать все места';
+
+  @override
+  String get openLocationToChoose => 'Откройте место, чтобы выбрать его';
+
+  @override
+  String get createLocationFirst => 'Сначала создайте место на экране «Места».';
+
+  @override
+  String get youCanStoreHere => 'Можно сохранить вещь прямо здесь.';
+
+  @override
+  String get searchThisLevel => 'Поиск на этом уровне';
+
+  @override
+  String get searchThisLevelHint => 'Офис или стол';
+
+  @override
+  String get noMatchingLocations => 'Нет подходящих мест';
+
+  @override
+  String get noMatchingLocationsMessage =>
+      'Попробуйте другое имя и коснитесь места.';
+
+  @override
+  String get opensThisLocation => 'Открывает это место';
+
+  @override
+  String get newItem => 'Новая вещь';
+
+  @override
+  String get editItem => 'Изменить вещь';
+
+  @override
+  String get saveItem => 'Сохранить вещь';
+
+  @override
+  String get saveChanges => 'Сохранить изменения';
+
+  @override
+  String get itemName => 'Название вещи';
+
+  @override
+  String get itemNameHint => 'напр. HDMI-адаптер';
+
+  @override
+  String get notesOptional => 'Заметки (необязательно)';
+
+  @override
+  String get notesHint => 'напр. USB-C на HDMI';
+
+  @override
+  String get whatIsIt => 'Что это?';
+
+  @override
+  String get whereIsIt => 'Где это?';
+
+  @override
+  String get shareItem => 'Поделиться вещью';
+
+  @override
+  String get deleteItemMessage =>
+      'Вещь будет удалена из Stashly. Отменить нельзя.';
+
+  @override
+  String get couldNotShareItem => 'Stashly не смог поделиться этой вещью.';
+
+  @override
+  String get added => 'Добавлено';
+
+  @override
+  String get lastUpdated => 'Обновлено';
+
+  @override
+  String get locationUnavailable => 'Место недоступно';
+
+  @override
+  String get addPhoto => 'Добавить фото';
+
+  @override
+  String get changePhoto => 'Сменить фото';
+
+  @override
+  String get removePhoto => 'Удалить фото';
+
+  @override
+  String get takePhoto => 'Сделать фото';
+
+  @override
+  String get chooseFromGallery => 'Выбрать из галереи';
+
+  @override
+  String get photoNotFound => 'Фото не найдено';
+
+  @override
+  String get updatingPhoto => 'Обновление фото';
+
+  @override
+  String get photoCannotBeShown => 'Это фото нельзя показать';
+
+  @override
+  String get removePhotoTitle => 'Удалить фото?';
+
+  @override
+  String get removePhotoMessage =>
+      'Фото будет удалено из Stashly. Вещь останется.';
+
+  @override
+  String get photoRemoved => 'Фото удалено.';
+
+  @override
+  String get photoAdded => 'Фото добавлено';
+
+  @override
+  String get addReminder => 'Добавить напоминание';
+
+  @override
+  String get editReminder => 'Изменить напоминание';
+
+  @override
+  String get deleteReminder => 'Удалить напоминание';
+
+  @override
+  String get removeReminder => 'Убрать напоминание';
+
+  @override
+  String get noReminder => 'Нет напоминания';
+
+  @override
+  String get couldNotLoadReminder => 'Не удалось загрузить напоминание.';
+
+  @override
+  String get removeReminderTitle => 'Убрать напоминание?';
+
+  @override
+  String get removeReminderMessage =>
+      'Уведомление об этой вещи приходить не будет.';
+
+  @override
+  String get reminderRemoved => 'Напоминание удалено.';
+
+  @override
+  String get chooseTimeInFuture => 'Выберите время в будущем.';
+
+  @override
+  String get messageOptional => 'Сообщение (необязательно)';
+
+  @override
+  String get reminderMessageHint => 'Например: взять в офис';
+
+  @override
+  String get saveReminder => 'Сохранить напоминание';
+
+  @override
+  String get stashlyReminder => 'Напоминание Stashly';
+
+  @override
+  String get shareLocationLabel => 'Место:';
+
+  @override
+  String get shareNotesLabel => 'Заметки:';
+
+  @override
+  String get remindersChannel => 'Напоминания';
+
+  @override
+  String get remindersChannelDescription =>
+      'Напоминания, которые вы задаёте для вещей.';
+
+  @override
+  String get startVoiceInput => 'Начать голосовой ввод';
+
+  @override
+  String get stopVoiceInput => 'Остановить голосовой ввод';
+
+  @override
+  String get processingVoiceInput => 'Обработка голоса';
+
+  @override
+  String get voiceInputUnavailable => 'Голосовой ввод недоступен';
+
+  @override
+  String get microphonePermissionNeeded => 'Нужен доступ к микрофону';
+
+  @override
+  String get voiceInputFailed => 'Голосовой ввод не удался';
+
+  @override
+  String get microphonePermissionTitle => 'Нужно разрешение на микрофон';
+
+  @override
+  String get microphonePermissionBody =>
+      'Для голоса нужен микрофон. Можно продолжить ввод текстом.';
+
+  @override
+  String get listening => 'Слушаю';
+
+  @override
+  String get listeningEllipsis => 'Слушаю…';
+
+  @override
+  String get addTag => 'Добавить тег';
+
+  @override
+  String get addTagHint => 'напр. кабели';
+
+  @override
+  String get noTagsYet => 'Пока нет тегов';
+
+  @override
+  String get couldNotLoadTags => 'Не удалось загрузить теги.';
+
+  @override
+  String get somethingWentWrong => 'Что-то пошло не так.';
+
+  @override
+  String get couldNotOpenStorage =>
+      'Stashly не смог открыть локальное хранилище.';
+
+  @override
+  String get couldNotStartUp => 'Stashly не смог запуститься.';
+
+  @override
+  String get itemNoLongerExists => 'Этой вещи больше нет.';
+
+  @override
+  String get locationNoLongerExists => 'Этого места больше нет.';
+
+  @override
+  String get reminderNoLongerExists => 'Этого напоминания больше нет.';
+
+  @override
+  String get enterItemName => 'Введите название вещи.';
+
+  @override
+  String get enterLocationName => 'Введите название места.';
+
+  @override
+  String get enterTagName => 'Введите название тега.';
+
+  @override
+  String get tagNameTooLong => 'Название тега — не больше 32 символов.';
+
+  @override
+  String get tagAlreadyExists => 'Такой тег уже есть.';
+
+  @override
+  String get selectedLocationGone => 'Выбранного места больше нет.';
+
+  @override
+  String get cannotMoveLocationInsideItself =>
+      'Место нельзя поместить внутрь себя.';
+
+  @override
+  String get moveOrDeleteInsideFirst =>
+      'Сначала переместите или удалите всё внутри.';
+
+  @override
+  String get locationNameExistsHere => 'Место с таким именем здесь уже есть.';
+
+  @override
+  String get parentLocationGone => 'Выбранного родительского места больше нет.';
+
+  @override
+  String get notificationsDisabled =>
+      'Уведомления выключены. Включите их в настройках, чтобы получать напоминания.';
+
+  @override
+  String get cameraAccessRequired =>
+      'Для снимка нужен доступ к камере. Разрешите его в настройках или выберите фото из галереи.';
+
+  @override
+  String get photoAccessRequired =>
+      'Чтобы выбрать фото, нужен доступ к снимкам. Разрешите его в настройках или сделайте фото.';
+
+  @override
+  String get noCameraAvailable =>
+      'Камера недоступна. Выберите фото из галереи.';
+
+  @override
+  String get invalidImage =>
+      'Это изображение нельзя использовать. Выберите другое фото.';
+
+  @override
+  String get couldNotGetPhoto => 'Stashly не смог получить фото.';
+
+  @override
+  String get invalidPhotoFile =>
+      'Это фото нельзя использовать. Выберите другое.';
+
+  @override
+  String get microphonePermissionMessage =>
+      'Для голоса нужно разрешение на микрофон.';
+
+  @override
+  String get speechUnavailableMessage =>
+      'Голосовой ввод на этом устройстве недоступен. Можно вводить текстом.';
+
+  @override
+  String get speechFailedMessage =>
+      'Stashly не расслышал. Повторите или введите текстом.';
+
+  @override
+  String get remindersUnavailable =>
+      'Напоминания сейчас недоступны на этом устройстве.';
+
+  @override
+  String get couldNotUpdateReminderNotification =>
+      'Stashly не смог обновить уведомление. Повторите попытку.';
+
+  @override
+  String get couldNotSaveItem => 'Stashly не смог сохранить вещь.';
+
+  @override
+  String get couldNotLoadItem => 'Stashly не смог загрузить вещь.';
+
+  @override
+  String get couldNotLoadItemsGeneric => 'Stashly не смог загрузить вещи.';
+
+  @override
+  String get couldNotSearchItems => 'Stashly не смог выполнить поиск.';
+
+  @override
+  String get couldNotMoveItem => 'Stashly не смог переместить вещь.';
+
+  @override
+  String get couldNotDeleteItem => 'Stashly не смог удалить вещь.';
+
+  @override
+  String get couldNotSavePhoto => 'Stashly не смог сохранить фото.';
+
+  @override
+  String get couldNotLoadPhoto => 'Stashly не смог загрузить фото.';
+
+  @override
+  String get couldNotSaveLocation => 'Stashly не смог сохранить место.';
+
+  @override
+  String get couldNotLoadLocation => 'Stashly не смог загрузить место.';
+
+  @override
+  String get couldNotLoadLocationsGeneric => 'Stashly не смог загрузить места.';
+
+  @override
+  String get couldNotDeleteLocation => 'Stashly не смог удалить место.';
+
+  @override
+  String get couldNotCheckLocationContents =>
+      'Stashly не смог проверить содержимое места.';
+
+  @override
+  String get couldNotSaveTag => 'Stashly не смог сохранить тег.';
+
+  @override
+  String get couldNotLoadTagsGeneric => 'Stashly не смог загрузить ваши теги.';
+
+  @override
+  String get couldNotLoadItemTags => 'Stashly не смог загрузить теги.';
+
+  @override
+  String get couldNotSaveTags => 'Stashly не смог сохранить теги.';
+
+  @override
+  String get couldNotRemoveTag => 'Stashly не смог удалить тег.';
+
+  @override
+  String get couldNotSaveReminder => 'Stashly не смог сохранить напоминание.';
+
+  @override
+  String get couldNotLoadReminderGeneric =>
+      'Stashly не смог загрузить напоминание.';
+
+  @override
+  String get couldNotLoadReminders => 'Stashly не смог загрузить напоминания.';
+
+  @override
+  String get couldNotRemoveReminder => 'Stashly не смог удалить напоминание.';
+
+  @override
+  String onboardingProgress(int step, int total) {
+    return 'Обучение, шаг $step из $total';
+  }
+
+  @override
+  String deleteNamed(String name) {
+    return 'Удалить «$name»?';
+  }
+
+  @override
+  String cannotDeleteNamed(String name) {
+    return 'Нельзя удалить «$name»';
+  }
+
+  @override
+  String deletedNamed(String name) {
+    return 'Удалено «$name».';
+  }
+
+  @override
+  String movedToNamed(String name) {
+    return 'Перемещено в «$name».';
+  }
+
+  @override
+  String newLocationIn(String name) {
+    return 'Новое место в $name';
+  }
+
+  @override
+  String nothingInsideNamed(String name) {
+    return 'В «$name» пока ничего нет';
+  }
+
+  @override
+  String noLocationsInsideNamed(String name) {
+    return 'В «$name» нет мест';
+  }
+
+  @override
+  String storeInNamed(String name) {
+    return 'Сохранить в «$name»';
+  }
+
+  @override
+  String goUpToNamed(String name) {
+    return 'К $name';
+  }
+
+  @override
+  String openNamed(String name) {
+    return 'Открыть $name';
+  }
+
+  @override
+  String optionsForNamed(String name) {
+    return 'Действия для $name';
+  }
+
+  @override
+  String renameNamed(String name) {
+    return 'Переименовать $name';
+  }
+
+  @override
+  String deleteNamedAction(String name) {
+    return 'Удалить $name';
+  }
+
+  @override
+  String get deleteItem => 'Удалить предмет';
+
+  @override
+  String shareNamed(String name) {
+    return 'Поделиться $name';
+  }
+
+  @override
+  String editNamed(String name) {
+    return 'Изменить $name';
+  }
+
+  @override
+  String moveNamed(String name) {
+    return 'Переместить $name';
+  }
+
+  @override
+  String addPhotoOf(String name) {
+    return 'Добавить фото: $name';
+  }
+
+  @override
+  String photoOf(String name) {
+    return 'Фото: $name';
+  }
+
+  @override
+  String photoOfIn(String name, String location) {
+    return 'Фото: $name, место: $location';
+  }
+
+  @override
+  String removeTagNamed(String name) {
+    return 'Удалить тег $name';
+  }
+
+  @override
+  String rememberItem(String name) {
+    return 'Не забудьте: $name';
+  }
+
+  @override
+  String notificationItem(String name) {
+    return 'Вещь: $name';
+  }
+
+  @override
+  String notificationLocation(String path) {
+    return 'Место: $path';
+  }
+
+  @override
+  String reminderSetFor(String time) {
+    return 'Напоминание на $time.';
+  }
+
+  @override
+  String reminderPassed(String time) {
+    return '$time (прошло)';
+  }
+
+  @override
+  String reminderSemantics(String value) {
+    return 'Напоминание. $value';
+  }
+
+  @override
+  String reminderSemanticsWithMessage(String value, String message) {
+    return 'Напоминание. $value. $message';
+  }
+
+  @override
+  String listeningWithText(String text) {
+    return 'Слушаю, $text';
+  }
+
+  @override
+  String locationChoiceLabel(String label, String value) {
+    return '$label, $value';
+  }
+
+  @override
+  String detailLabelValue(String label, String value) {
+    return '$label: $value';
+  }
+
+  @override
+  String statCardLabel(String value, String label) {
+    return '$value $label';
+  }
+
+  @override
+  String itemSemanticsLocation(String path) {
+    return 'Место: $path';
+  }
+
+  @override
+  String itemSemanticsNotes(String notes) {
+    return 'Заметки: $notes';
+  }
+
+  @override
+  String itemSemanticsTags(String tags) {
+    return 'Теги: $tags';
+  }
+
+  @override
+  String itemSemanticsAdded(String date) {
+    return 'Добавлено $date';
+  }
+
+  @override
+  String contentsAnd(String first, String second) {
+    return '$first и $second';
+  }
+
+  @override
+  String locationNotEmptyBody(String contents) {
+    return 'Внутри ещё есть $contents. Сначала переместите или удалите их.';
+  }
+
+  @override
+  String itemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count предмета',
+      many: '$count предметов',
+      few: '$count предмета',
+      one: '$count предмет',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String locationCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count места',
+      many: '$count мест',
+      few: '$count места',
+      one: '$count место',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reminderCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count напоминания',
+      many: '$count напоминаний',
+      few: '$count напоминания',
+      one: '$count напоминание',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Вещи',
+      many: 'Вещей',
+      few: 'Вещи',
+      one: 'Вещь',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statLocations(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Места',
+      many: 'Мест',
+      few: 'Места',
+      one: 'Место',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statReminders(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Напоминания',
+      many: 'Напоминаний',
+      few: 'Напоминания',
+      one: 'Напоминание',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String placeCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count места',
+      many: '$count мест',
+      few: '$count места',
+      one: '$count место',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String locationsPlaces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Места, $count места',
+      many: 'Места, $count мест',
+      few: 'Места, $count места',
+      one: 'Места, 1 место',
+      zero: 'Места',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String searchResultsFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count результата',
+      many: '$count результатов',
+      few: '$count результата',
+      one: '$count результат',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get remindMeOn => 'Напомнить в этот день';
+
+  @override
+  String get remindMeAt => 'Напомнить в это время';
+
+  @override
+  String namedSelected(String name) {
+    return 'Выбрано: $name.';
+  }
+
+  @override
+  String get scanLabel => 'Сканировать этикетку';
+
+  @override
+  String get scanHint => 'Наведите камеру на QR-этикетку Stashly';
+
+  @override
+  String get scanChecking => 'Проверяем этикетку…';
+
+  @override
+  String get scanNotStashlyTitle => 'Это не этикетка Stashly';
+
+  @override
+  String get scanNotStashlyMessage =>
+      'Место открывают только QR-этикетки, созданные в Stashly. Попробуйте другую.';
+
+  @override
+  String get scanLocationMissingTitle => 'Этого места больше нет';
+
+  @override
+  String get scanLocationMissingMessage =>
+      'Вероятно, его удалили после печати этикетки.';
+
+  @override
+  String get scanErrorTitle => 'Не удалось открыть этикетку';
+
+  @override
+  String get cameraPermissionTitle => 'Нужен доступ к камере';
+
+  @override
+  String get cameraPermissionBody =>
+      'Разрешите доступ к камере в настройках, чтобы сканировать QR-этикетки.';
+
+  @override
+  String get cameraUnavailableTitle => 'Камера недоступна';
+
+  @override
+  String get cameraUnavailableBody =>
+      'Вещи по-прежнему можно найти поиском или просмотром мест.';
+
+  @override
+  String get flashlight => 'Фонарик';
+
+  @override
+  String get qrLabel => 'QR-этикетка';
+
+  @override
+  String get qrLabelHint =>
+      'Распечатайте и наклейте на коробку или полку. При сканировании откроется это место.';
+
+  @override
+  String get printLabel => 'Печать';
+
+  @override
+  String get shareLabelPdf => 'Поделиться PDF';
+
+  @override
+  String get labelCaption => 'Сканируйте в Stashly';
+
+  @override
+  String get labelFailed => 'Не удалось создать этикетку. Попробуйте ещё раз.';
+
+  @override
+  String get scanAgain => 'Сканировать снова';
+}

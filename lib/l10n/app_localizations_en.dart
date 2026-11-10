@@ -1,0 +1,1041 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appTitle => 'Stashly';
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get appearance => 'Appearance';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get search => 'Search';
+
+  @override
+  String get locations => 'Locations';
+
+  @override
+  String get items => 'Items';
+
+  @override
+  String get item => 'Item';
+
+  @override
+  String get yourSpace => 'Your Space';
+
+  @override
+  String get recentlyAdded => 'Recently added';
+
+  @override
+  String get themeSystem => 'System';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get themeSystemSubtitle => 'Match the device appearance';
+
+  @override
+  String get themeLightSubtitle => 'Soft light surfaces';
+
+  @override
+  String get themeDarkSubtitle => 'Deep charcoal surfaces';
+
+  @override
+  String get resetOnboarding => 'Reset onboarding';
+
+  @override
+  String get developmentOnly => 'Development only';
+
+  @override
+  String get skip => 'Skip';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get getStarted => 'Get Started';
+
+  @override
+  String get skipOnboarding => 'Skip onboarding';
+
+  @override
+  String get nextPage => 'Next page';
+
+  @override
+  String get getStartedLabel => 'Get started';
+
+  @override
+  String get onboardingRememberTitle => 'Remember where everything is.';
+
+  @override
+  String get onboardingRememberDescription =>
+      'Keep track of your belongings and exactly where you put them.';
+
+  @override
+  String get onboardingRememberImageLabel =>
+      'Organized headphones, keys, camera, cables, and books in drawers and storage boxes';
+
+  @override
+  String get onboardingFindTitle => 'Find it when you need it.';
+
+  @override
+  String get onboardingFindDescription =>
+      'Search your items, browse locations, and get straight to where they are stored.';
+
+  @override
+  String get onboardingFindImageLabel =>
+      'Search for HDMI Adapter with a location path through Home, Office, Desk, and Drawer 2';
+
+  @override
+  String get onboardingSpaceTitle => 'Your things. Your space.';
+
+  @override
+  String get onboardingSpaceDescription =>
+      'Keep everything organized, easy to find, and always within reach.';
+
+  @override
+  String get onboardingSpaceImageLabel =>
+      'Your Space with 24 items, 8 locations, 5 favorites, and recently added camera, HDMI adapter, and keys';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get remove => 'Remove';
+
+  @override
+  String get tryAgain => 'Try again';
+
+  @override
+  String get loading => 'Loading';
+
+  @override
+  String get loadingEllipsis => 'Loading…';
+
+  @override
+  String get notNow => 'Not now';
+
+  @override
+  String get openSettings => 'Open Settings';
+
+  @override
+  String get share => 'Share';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get move => 'Move';
+
+  @override
+  String get rename => 'Rename';
+
+  @override
+  String get name => 'Name';
+
+  @override
+  String get notes => 'Notes';
+
+  @override
+  String get location => 'Location';
+
+  @override
+  String get tags => 'Tags';
+
+  @override
+  String get reminder => 'Reminder';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get tomorrow => 'Tomorrow';
+
+  @override
+  String get searchItems => 'Search items';
+
+  @override
+  String get searchHint => 'Enter an item name, location, or tag';
+
+  @override
+  String get clearSearch => 'Clear search';
+
+  @override
+  String get searchYourItems => 'Search your items';
+
+  @override
+  String get searchYourItemsMessage =>
+      'Search for an item or tag to find where you stored it.';
+
+  @override
+  String get noItemsFound => 'No items found';
+
+  @override
+  String get tryAnotherTagOrSearch => 'Try another tag or search.';
+
+  @override
+  String get tryDifferentSearchTerm => 'Try a different search term.';
+
+  @override
+  String get searchDidNotWork => 'Search didn’t work';
+
+  @override
+  String get searching => 'Searching';
+
+  @override
+  String get allTags => 'All';
+
+  @override
+  String get noLocationsYet => 'No locations yet';
+
+  @override
+  String get noLocationsYetMessage =>
+      'Add a place like Home or Office to start organizing.';
+
+  @override
+  String get addLocation => 'Add location';
+
+  @override
+  String get addItem => 'Add item';
+
+  @override
+  String get activeRemindersOnly => 'Active reminders only';
+
+  @override
+  String get nothingAddedYet => 'Nothing added yet';
+
+  @override
+  String get startByAddingFirstItem => 'Start by adding your first item.';
+
+  @override
+  String get couldNotLoadLocations => 'Couldn’t load locations';
+
+  @override
+  String get couldNotLoadItems => 'Couldn’t load items';
+
+  @override
+  String get couldNotLoadYourSpace => 'Couldn’t load your space';
+
+  @override
+  String get couldNotLoadThisItem => 'Couldn’t load this item';
+
+  @override
+  String get couldNotOpenThisItem => 'Couldn’t open this item';
+
+  @override
+  String get couldNotStartNewItem => 'Couldn’t start a new item';
+
+  @override
+  String get nothingInsideYetMessage =>
+      'Add an item stored here, or a smaller spot inside it like a shelf, drawer or box.';
+
+  @override
+  String get noSmallerSpots => 'No smaller spots inside yet.';
+
+  @override
+  String get noItemsHereYet =>
+      'No items here yet. Add your first item to this location.';
+
+  @override
+  String get newLocation => 'New location';
+
+  @override
+  String get renameLocation => 'Rename location';
+
+  @override
+  String get locationNameHint => 'e.g. Bedroom, Wardrobe, Top shelf';
+
+  @override
+  String get deleteLocationMessage =>
+      'This location is empty. This cannot be undone.';
+
+  @override
+  String get chooseALocation => 'Choose a location';
+
+  @override
+  String get opensLocationPicker => 'Opens the location picker';
+
+  @override
+  String get goUpToAllLocations => 'Go up to all locations';
+
+  @override
+  String get upOneLevel => 'Up one level';
+
+  @override
+  String get showAllLocations => 'Show all locations';
+
+  @override
+  String get openLocationToChoose => 'Open a location to choose it';
+
+  @override
+  String get createLocationFirst =>
+      'Create a location from the Locations screen first.';
+
+  @override
+  String get youCanStoreHere => 'You can store the item right here.';
+
+  @override
+  String get searchThisLevel => 'Search this level';
+
+  @override
+  String get searchThisLevelHint => 'Office or Desk';
+
+  @override
+  String get noMatchingLocations => 'No matching locations';
+
+  @override
+  String get noMatchingLocationsMessage =>
+      'Try another name, then tap a location to choose it.';
+
+  @override
+  String get opensThisLocation => 'Opens this location';
+
+  @override
+  String get newItem => 'New item';
+
+  @override
+  String get editItem => 'Edit item';
+
+  @override
+  String get saveItem => 'Save item';
+
+  @override
+  String get saveChanges => 'Save changes';
+
+  @override
+  String get itemName => 'Item name';
+
+  @override
+  String get itemNameHint => 'e.g. HDMI adapter';
+
+  @override
+  String get notesOptional => 'Notes (optional)';
+
+  @override
+  String get notesHint => 'e.g. USB-C to HDMI';
+
+  @override
+  String get whatIsIt => 'What is it?';
+
+  @override
+  String get whereIsIt => 'Where is it?';
+
+  @override
+  String get shareItem => 'Share item';
+
+  @override
+  String get deleteItemMessage =>
+      'This item will be removed from Stashly. This cannot be undone.';
+
+  @override
+  String get couldNotShareItem => 'Stashly could not share this item.';
+
+  @override
+  String get added => 'Added';
+
+  @override
+  String get lastUpdated => 'Last updated';
+
+  @override
+  String get locationUnavailable => 'Location unavailable';
+
+  @override
+  String get addPhoto => 'Add photo';
+
+  @override
+  String get changePhoto => 'Change photo';
+
+  @override
+  String get removePhoto => 'Remove photo';
+
+  @override
+  String get takePhoto => 'Take photo';
+
+  @override
+  String get chooseFromGallery => 'Choose from gallery';
+
+  @override
+  String get photoNotFound => 'Photo not found';
+
+  @override
+  String get updatingPhoto => 'Updating photo';
+
+  @override
+  String get photoCannotBeShown => 'This photo can’t be shown';
+
+  @override
+  String get removePhotoTitle => 'Remove photo?';
+
+  @override
+  String get removePhotoMessage =>
+      'The photo will be deleted from Stashly. The item stays.';
+
+  @override
+  String get photoRemoved => 'Photo removed.';
+
+  @override
+  String get photoAdded => 'Photo added';
+
+  @override
+  String get addReminder => 'Add reminder';
+
+  @override
+  String get editReminder => 'Edit reminder';
+
+  @override
+  String get deleteReminder => 'Delete reminder';
+
+  @override
+  String get removeReminder => 'Remove reminder';
+
+  @override
+  String get noReminder => 'No reminder';
+
+  @override
+  String get couldNotLoadReminder => 'Couldn’t load the reminder.';
+
+  @override
+  String get removeReminderTitle => 'Remove reminder?';
+
+  @override
+  String get removeReminderMessage => 'You won’t be notified about this item.';
+
+  @override
+  String get reminderRemoved => 'Reminder removed.';
+
+  @override
+  String get chooseTimeInFuture => 'Choose a time in the future.';
+
+  @override
+  String get messageOptional => 'Message (optional)';
+
+  @override
+  String get reminderMessageHint => 'For example: Take it to the office';
+
+  @override
+  String get saveReminder => 'Save reminder';
+
+  @override
+  String get stashlyReminder => 'Stashly Reminder';
+
+  @override
+  String get shareLocationLabel => 'Location:';
+
+  @override
+  String get shareNotesLabel => 'Notes:';
+
+  @override
+  String get remindersChannel => 'Reminders';
+
+  @override
+  String get remindersChannelDescription => 'Reminders you set for your items.';
+
+  @override
+  String get startVoiceInput => 'Start voice input';
+
+  @override
+  String get stopVoiceInput => 'Stop voice input';
+
+  @override
+  String get processingVoiceInput => 'Processing voice input';
+
+  @override
+  String get voiceInputUnavailable => 'Voice input unavailable';
+
+  @override
+  String get microphonePermissionNeeded => 'Microphone permission needed';
+
+  @override
+  String get voiceInputFailed => 'Voice input failed';
+
+  @override
+  String get microphonePermissionTitle => 'Microphone permission is required';
+
+  @override
+  String get microphonePermissionBody =>
+      'Voice input needs the microphone. You can keep typing instead.';
+
+  @override
+  String get listening => 'Listening';
+
+  @override
+  String get listeningEllipsis => 'Listening…';
+
+  @override
+  String get addTag => 'Add tag';
+
+  @override
+  String get addTagHint => 'e.g. cables';
+
+  @override
+  String get noTagsYet => 'No tags yet';
+
+  @override
+  String get couldNotLoadTags => 'Couldn’t load the tags.';
+
+  @override
+  String get somethingWentWrong => 'Something went wrong.';
+
+  @override
+  String get couldNotOpenStorage => 'Stashly could not open its local storage.';
+
+  @override
+  String get couldNotStartUp => 'Stashly could not start up.';
+
+  @override
+  String get itemNoLongerExists => 'This item no longer exists.';
+
+  @override
+  String get locationNoLongerExists => 'This location no longer exists.';
+
+  @override
+  String get reminderNoLongerExists => 'This reminder no longer exists.';
+
+  @override
+  String get enterItemName => 'Enter a name for the item.';
+
+  @override
+  String get enterLocationName => 'Enter a name for the location.';
+
+  @override
+  String get enterTagName => 'Enter a tag name.';
+
+  @override
+  String get tagNameTooLong => 'Tag names can be at most 32 characters.';
+
+  @override
+  String get tagAlreadyExists => 'A tag with this name already exists.';
+
+  @override
+  String get selectedLocationGone => 'The selected location no longer exists.';
+
+  @override
+  String get cannotMoveLocationInsideItself =>
+      'A location cannot be moved inside itself.';
+
+  @override
+  String get moveOrDeleteInsideFirst =>
+      'Move or delete everything inside this location first.';
+
+  @override
+  String get locationNameExistsHere =>
+      'A location with this name already exists here.';
+
+  @override
+  String get parentLocationGone =>
+      'The selected parent location no longer exists.';
+
+  @override
+  String get notificationsDisabled =>
+      'Notifications are disabled. Enable notifications in Settings to receive reminders.';
+
+  @override
+  String get cameraAccessRequired =>
+      'Camera access is required to take a photo. You can allow access in Settings or choose a photo from your gallery.';
+
+  @override
+  String get photoAccessRequired =>
+      'Photo access is required to choose a photo. You can allow access in Settings or take a photo instead.';
+
+  @override
+  String get noCameraAvailable =>
+      'No camera is available. Choose a photo from your gallery instead.';
+
+  @override
+  String get invalidImage =>
+      'This image can’t be used. Choose a different photo.';
+
+  @override
+  String get couldNotGetPhoto => 'Stashly could not get the photo.';
+
+  @override
+  String get invalidPhotoFile =>
+      'This photo can’t be used. Choose a different one.';
+
+  @override
+  String get microphonePermissionMessage =>
+      'Microphone permission is required for voice input.';
+
+  @override
+  String get speechUnavailableMessage =>
+      'Voice input isn’t available on this device. You can still type.';
+
+  @override
+  String get speechFailedMessage =>
+      'Stashly couldn’t hear that. Try again or type instead.';
+
+  @override
+  String get remindersUnavailable =>
+      'Reminders aren’t available on this device right now.';
+
+  @override
+  String get couldNotUpdateReminderNotification =>
+      'Stashly could not update the reminder notification. Try again.';
+
+  @override
+  String get couldNotSaveItem => 'Stashly could not save the item.';
+
+  @override
+  String get couldNotLoadItem => 'Stashly could not load the item.';
+
+  @override
+  String get couldNotLoadItemsGeneric => 'Stashly could not load the items.';
+
+  @override
+  String get couldNotSearchItems => 'Stashly could not search your items.';
+
+  @override
+  String get couldNotMoveItem => 'Stashly could not move the item.';
+
+  @override
+  String get couldNotDeleteItem => 'Stashly could not delete the item.';
+
+  @override
+  String get couldNotSavePhoto => 'Stashly could not save the photo.';
+
+  @override
+  String get couldNotLoadPhoto => 'Stashly could not load the photo.';
+
+  @override
+  String get couldNotSaveLocation => 'Stashly could not save the location.';
+
+  @override
+  String get couldNotLoadLocation => 'Stashly could not load the location.';
+
+  @override
+  String get couldNotLoadLocationsGeneric =>
+      'Stashly could not load the locations.';
+
+  @override
+  String get couldNotDeleteLocation => 'Stashly could not delete the location.';
+
+  @override
+  String get couldNotCheckLocationContents =>
+      'Stashly could not check what is in this location.';
+
+  @override
+  String get couldNotSaveTag => 'Stashly could not save the tag.';
+
+  @override
+  String get couldNotLoadTagsGeneric => 'Stashly could not load your tags.';
+
+  @override
+  String get couldNotLoadItemTags => 'Stashly could not load the tags.';
+
+  @override
+  String get couldNotSaveTags => 'Stashly could not save the tags.';
+
+  @override
+  String get couldNotRemoveTag => 'Stashly could not remove the tag.';
+
+  @override
+  String get couldNotSaveReminder => 'Stashly could not save the reminder.';
+
+  @override
+  String get couldNotLoadReminderGeneric =>
+      'Stashly could not load the reminder.';
+
+  @override
+  String get couldNotLoadReminders => 'Stashly could not load your reminders.';
+
+  @override
+  String get couldNotRemoveReminder => 'Stashly could not remove the reminder.';
+
+  @override
+  String onboardingProgress(int step, int total) {
+    return 'Onboarding progress, step $step of $total';
+  }
+
+  @override
+  String deleteNamed(String name) {
+    return 'Delete “$name”?';
+  }
+
+  @override
+  String cannotDeleteNamed(String name) {
+    return 'Can’t delete “$name”';
+  }
+
+  @override
+  String deletedNamed(String name) {
+    return 'Deleted “$name”.';
+  }
+
+  @override
+  String movedToNamed(String name) {
+    return 'Moved to “$name”.';
+  }
+
+  @override
+  String newLocationIn(String name) {
+    return 'New location in $name';
+  }
+
+  @override
+  String nothingInsideNamed(String name) {
+    return 'Nothing inside “$name” yet';
+  }
+
+  @override
+  String noLocationsInsideNamed(String name) {
+    return 'No locations inside “$name”';
+  }
+
+  @override
+  String storeInNamed(String name) {
+    return 'Store in “$name”';
+  }
+
+  @override
+  String goUpToNamed(String name) {
+    return 'Go up to $name';
+  }
+
+  @override
+  String openNamed(String name) {
+    return 'Open $name';
+  }
+
+  @override
+  String optionsForNamed(String name) {
+    return 'Options for $name';
+  }
+
+  @override
+  String renameNamed(String name) {
+    return 'Rename $name';
+  }
+
+  @override
+  String deleteNamedAction(String name) {
+    return 'Delete $name';
+  }
+
+  @override
+  String get deleteItem => 'Delete item';
+
+  @override
+  String shareNamed(String name) {
+    return 'Share $name';
+  }
+
+  @override
+  String editNamed(String name) {
+    return 'Edit $name';
+  }
+
+  @override
+  String moveNamed(String name) {
+    return 'Move $name';
+  }
+
+  @override
+  String addPhotoOf(String name) {
+    return 'Add photo of $name';
+  }
+
+  @override
+  String photoOf(String name) {
+    return 'Photo of $name';
+  }
+
+  @override
+  String photoOfIn(String name, String location) {
+    return 'Photo of $name stored in $location';
+  }
+
+  @override
+  String removeTagNamed(String name) {
+    return 'Remove $name tag';
+  }
+
+  @override
+  String rememberItem(String name) {
+    return 'Remember: $name';
+  }
+
+  @override
+  String notificationItem(String name) {
+    return 'Item: $name';
+  }
+
+  @override
+  String notificationLocation(String path) {
+    return 'Location: $path';
+  }
+
+  @override
+  String reminderSetFor(String time) {
+    return 'Reminder set for $time.';
+  }
+
+  @override
+  String reminderPassed(String time) {
+    return '$time (passed)';
+  }
+
+  @override
+  String reminderSemantics(String value) {
+    return 'Reminder. $value';
+  }
+
+  @override
+  String reminderSemanticsWithMessage(String value, String message) {
+    return 'Reminder. $value. $message';
+  }
+
+  @override
+  String listeningWithText(String text) {
+    return 'Listening, $text';
+  }
+
+  @override
+  String locationChoiceLabel(String label, String value) {
+    return '$label, $value';
+  }
+
+  @override
+  String detailLabelValue(String label, String value) {
+    return '$label: $value';
+  }
+
+  @override
+  String statCardLabel(String value, String label) {
+    return '$value $label';
+  }
+
+  @override
+  String itemSemanticsLocation(String path) {
+    return 'Location: $path';
+  }
+
+  @override
+  String itemSemanticsNotes(String notes) {
+    return 'Notes: $notes';
+  }
+
+  @override
+  String itemSemanticsTags(String tags) {
+    return 'Tags: $tags';
+  }
+
+  @override
+  String itemSemanticsAdded(String date) {
+    return 'Added $date';
+  }
+
+  @override
+  String contentsAnd(String first, String second) {
+    return '$first and $second';
+  }
+
+  @override
+  String locationNotEmptyBody(String contents) {
+    return 'It still contains $contents. Move or delete them first, then try again.';
+  }
+
+  @override
+  String itemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String locationCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count locations',
+      one: '1 location',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reminderCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reminders',
+      one: '1 reminder',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Items',
+      one: 'Item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statLocations(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Locations',
+      one: 'Location',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statReminders(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Reminders',
+      one: 'Reminder',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String placeCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count places',
+      one: '1 place',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String locationsPlaces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Locations, $count places',
+      one: 'Locations, 1 place',
+      zero: 'Locations',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String searchResultsFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count results found',
+      one: '1 result found',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get remindMeOn => 'Remind me on';
+
+  @override
+  String get remindMeAt => 'Remind me at';
+
+  @override
+  String namedSelected(String name) {
+    return '$name selected.';
+  }
+
+  @override
+  String get scanLabel => 'Scan label';
+
+  @override
+  String get scanHint => 'Point the camera at a Stashly QR label';
+
+  @override
+  String get scanChecking => 'Checking label…';
+
+  @override
+  String get scanNotStashlyTitle => 'Not a Stashly label';
+
+  @override
+  String get scanNotStashlyMessage =>
+      'Only QR labels made in Stashly open a location. Try another label.';
+
+  @override
+  String get scanLocationMissingTitle => 'This location no longer exists';
+
+  @override
+  String get scanLocationMissingMessage =>
+      'It was probably deleted after the label was printed.';
+
+  @override
+  String get scanErrorTitle => 'Couldn’t open this label';
+
+  @override
+  String get cameraPermissionTitle => 'Camera access needed';
+
+  @override
+  String get cameraPermissionBody =>
+      'Allow camera access in Settings to scan QR labels.';
+
+  @override
+  String get cameraUnavailableTitle => 'Camera isn’t available';
+
+  @override
+  String get cameraUnavailableBody =>
+      'You can still find things with search or by browsing locations.';
+
+  @override
+  String get flashlight => 'Flashlight';
+
+  @override
+  String get qrLabel => 'QR label';
+
+  @override
+  String get qrLabelHint =>
+      'Print it and stick it on the box or shelf. Scanning it opens this location.';
+
+  @override
+  String get printLabel => 'Print';
+
+  @override
+  String get shareLabelPdf => 'Share PDF';
+
+  @override
+  String get labelCaption => 'Scan with Stashly';
+
+  @override
+  String get labelFailed => 'Couldn’t create the label. Try again.';
+
+  @override
+  String get scanAgain => 'Scan again';
+}

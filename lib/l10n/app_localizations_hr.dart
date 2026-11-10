@@ -1,0 +1,1057 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Croatian (`hr`).
+class AppLocalizationsHr extends AppLocalizations {
+  AppLocalizationsHr([String locale = 'hr']) : super(locale);
+
+  @override
+  String get appTitle => 'Stashly';
+
+  @override
+  String get settings => 'Postavke';
+
+  @override
+  String get appearance => 'Izgled';
+
+  @override
+  String get language => 'Jezik';
+
+  @override
+  String get search => 'Pretraživanje';
+
+  @override
+  String get locations => 'Lokacije';
+
+  @override
+  String get items => 'Stavke';
+
+  @override
+  String get item => 'Stavka';
+
+  @override
+  String get yourSpace => 'Vaš prostor';
+
+  @override
+  String get recentlyAdded => 'Nedavno dodano';
+
+  @override
+  String get themeSystem => 'Sustav';
+
+  @override
+  String get themeLight => 'Svijetlo';
+
+  @override
+  String get themeDark => 'Tamno';
+
+  @override
+  String get themeSystemSubtitle => 'Prati izgled uređaja';
+
+  @override
+  String get themeLightSubtitle => 'Svijetle površine';
+
+  @override
+  String get themeDarkSubtitle => 'Tamni ugljenasti izgled';
+
+  @override
+  String get resetOnboarding => 'Poništi uvod';
+
+  @override
+  String get developmentOnly => 'Samo za razvoj';
+
+  @override
+  String get skip => 'Preskoči';
+
+  @override
+  String get next => 'Dalje';
+
+  @override
+  String get getStarted => 'Započni';
+
+  @override
+  String get skipOnboarding => 'Preskoči uvod';
+
+  @override
+  String get nextPage => 'Sljedeća stranica';
+
+  @override
+  String get getStartedLabel => 'Započni';
+
+  @override
+  String get onboardingRememberTitle => 'Zapamtite gdje je sve.';
+
+  @override
+  String get onboardingRememberDescription =>
+      'Pratite svoje stvari i točno mjesto gdje ste ih ostavili.';
+
+  @override
+  String get onboardingRememberImageLabel =>
+      'Složene slušalice, ključevi, kamera, kabeli i knjige u ladicama i kutijama';
+
+  @override
+  String get onboardingFindTitle => 'Pronađite to kad zatreba.';
+
+  @override
+  String get onboardingFindDescription =>
+      'Pretražite stavke, pregledajte lokacije i idite ravno tamo gdje su pohranjene.';
+
+  @override
+  String get onboardingFindImageLabel =>
+      'Pretraživanje HDMI adaptera uz putanju Dom, Ured, Stol i Ladica 2';
+
+  @override
+  String get onboardingSpaceTitle => 'Vaše stvari. Vaš prostor.';
+
+  @override
+  String get onboardingSpaceDescription =>
+      'Neka sve bude složeno, lako za pronaći i uvijek nadohvat ruke.';
+
+  @override
+  String get onboardingSpaceImageLabel =>
+      'Vaš prostor: 24 stavke, 8 lokacija, 5 favorita te nedavno dodani kamera, HDMI adapter i ključevi';
+
+  @override
+  String get cancel => 'Odustani';
+
+  @override
+  String get delete => 'Izbriši';
+
+  @override
+  String get save => 'Spremi';
+
+  @override
+  String get add => 'Dodaj';
+
+  @override
+  String get ok => 'U redu';
+
+  @override
+  String get remove => 'Ukloni';
+
+  @override
+  String get tryAgain => 'Pokušaj ponovno';
+
+  @override
+  String get loading => 'Učitavanje';
+
+  @override
+  String get loadingEllipsis => 'Učitavanje…';
+
+  @override
+  String get notNow => 'Ne sada';
+
+  @override
+  String get openSettings => 'Otvori postavke';
+
+  @override
+  String get share => 'Podijeli';
+
+  @override
+  String get edit => 'Uredi';
+
+  @override
+  String get move => 'Premjesti';
+
+  @override
+  String get rename => 'Preimenuj';
+
+  @override
+  String get name => 'Naziv';
+
+  @override
+  String get notes => 'Bilješke';
+
+  @override
+  String get location => 'Lokacija';
+
+  @override
+  String get tags => 'Oznake';
+
+  @override
+  String get reminder => 'Podsjetnik';
+
+  @override
+  String get today => 'Danas';
+
+  @override
+  String get tomorrow => 'Sutra';
+
+  @override
+  String get searchItems => 'Pretraži stavke';
+
+  @override
+  String get searchHint => 'Unesite naziv stavke, lokaciju ili oznaku';
+
+  @override
+  String get clearSearch => 'Očisti pretraživanje';
+
+  @override
+  String get searchYourItems => 'Pretražite svoje stavke';
+
+  @override
+  String get searchYourItemsMessage =>
+      'Pretražite stavku ili oznaku da biste saznali gdje je spremljena.';
+
+  @override
+  String get noItemsFound => 'Nema pronađenih stavki';
+
+  @override
+  String get tryAnotherTagOrSearch =>
+      'Pokušajte s drugom oznakom ili pretragom.';
+
+  @override
+  String get tryDifferentSearchTerm => 'Pokušajte s drugim pojmom.';
+
+  @override
+  String get searchDidNotWork => 'Pretraživanje nije uspjelo';
+
+  @override
+  String get searching => 'Pretraživanje';
+
+  @override
+  String get allTags => 'Sve';
+
+  @override
+  String get noLocationsYet => 'Još nema lokacija';
+
+  @override
+  String get noLocationsYetMessage =>
+      'Dodajte mjesto poput Doma ili Ureda da biste počeli slagati.';
+
+  @override
+  String get addLocation => 'Dodaj lokaciju';
+
+  @override
+  String get addItem => 'Dodaj stavku';
+
+  @override
+  String get activeRemindersOnly => 'Samo aktivni podsjetnici';
+
+  @override
+  String get nothingAddedYet => 'Još ništa nije dodano';
+
+  @override
+  String get startByAddingFirstItem => 'Počnite dodavanjem prve stavke.';
+
+  @override
+  String get couldNotLoadLocations => 'Lokacije se nisu mogle učitati';
+
+  @override
+  String get couldNotLoadItems => 'Stavke se nisu mogle učitati';
+
+  @override
+  String get couldNotLoadYourSpace => 'Vaš se prostor nije mogao učitati';
+
+  @override
+  String get couldNotLoadThisItem => 'Ova se stavka nije mogla učitati';
+
+  @override
+  String get couldNotOpenThisItem => 'Ova se stavka nije mogla otvoriti';
+
+  @override
+  String get couldNotStartNewItem => 'Nova se stavka nije mogla započeti';
+
+  @override
+  String get nothingInsideYetMessage =>
+      'Dodajte stavku ovdje ili manje mjesto unutra, poput police, ladice ili kutije.';
+
+  @override
+  String get noSmallerSpots => 'Unutra još nema manjih mjesta.';
+
+  @override
+  String get noItemsHereYet =>
+      'Ovdje još nema stavki. Dodajte prvu stavku na ovu lokaciju.';
+
+  @override
+  String get newLocation => 'Nova lokacija';
+
+  @override
+  String get renameLocation => 'Preimenuj lokaciju';
+
+  @override
+  String get locationNameHint => 'npr. Spavaća soba, ormar, gornja polica';
+
+  @override
+  String get deleteLocationMessage =>
+      'Ova je lokacija prazna. Ovo se ne može poništiti.';
+
+  @override
+  String get chooseALocation => 'Odaberite lokaciju';
+
+  @override
+  String get opensLocationPicker => 'Otvara birač lokacije';
+
+  @override
+  String get goUpToAllLocations => 'Natrag na sve lokacije';
+
+  @override
+  String get upOneLevel => 'Jednu razinu gore';
+
+  @override
+  String get showAllLocations => 'Prikaži sve lokacije';
+
+  @override
+  String get openLocationToChoose => 'Otvorite lokaciju da biste je odabrali';
+
+  @override
+  String get createLocationFirst =>
+      'Prvo izradite lokaciju na zaslonu Lokacije.';
+
+  @override
+  String get youCanStoreHere => 'Stavku možete spremiti baš ovdje.';
+
+  @override
+  String get searchThisLevel => 'Pretraži ovu razinu';
+
+  @override
+  String get searchThisLevelHint => 'Ured ili stol';
+
+  @override
+  String get noMatchingLocations => 'Nema odgovarajućih lokacija';
+
+  @override
+  String get noMatchingLocationsMessage =>
+      'Pokušajte s drugim nazivom, zatim dodirnite lokaciju.';
+
+  @override
+  String get opensThisLocation => 'Otvara ovu lokaciju';
+
+  @override
+  String get newItem => 'Nova stavka';
+
+  @override
+  String get editItem => 'Uredi stavku';
+
+  @override
+  String get saveItem => 'Spremi stavku';
+
+  @override
+  String get saveChanges => 'Spremi promjene';
+
+  @override
+  String get itemName => 'Naziv stavke';
+
+  @override
+  String get itemNameHint => 'npr. HDMI adapter';
+
+  @override
+  String get notesOptional => 'Bilješke (nije obavezno)';
+
+  @override
+  String get notesHint => 'npr. USB-C na HDMI';
+
+  @override
+  String get whatIsIt => 'Što je to?';
+
+  @override
+  String get whereIsIt => 'Gdje je?';
+
+  @override
+  String get shareItem => 'Podijeli stavku';
+
+  @override
+  String get deleteItemMessage =>
+      'Ova će stavka biti uklonjena iz Stashlyja. Ovo se ne može poništiti.';
+
+  @override
+  String get couldNotShareItem => 'Stashly nije mogao podijeliti ovu stavku.';
+
+  @override
+  String get added => 'Dodano';
+
+  @override
+  String get lastUpdated => 'Zadnja izmjena';
+
+  @override
+  String get locationUnavailable => 'Lokacija nije dostupna';
+
+  @override
+  String get addPhoto => 'Dodaj fotografiju';
+
+  @override
+  String get changePhoto => 'Promijeni fotografiju';
+
+  @override
+  String get removePhoto => 'Ukloni fotografiju';
+
+  @override
+  String get takePhoto => 'Uslikaj';
+
+  @override
+  String get chooseFromGallery => 'Odaberi iz galerije';
+
+  @override
+  String get photoNotFound => 'Fotografija nije pronađena';
+
+  @override
+  String get updatingPhoto => 'Ažuriranje fotografije';
+
+  @override
+  String get photoCannotBeShown => 'Ova se fotografija ne može prikazati';
+
+  @override
+  String get removePhotoTitle => 'Ukloniti fotografiju?';
+
+  @override
+  String get removePhotoMessage =>
+      'Fotografija će biti izbrisana iz Stashlyja. Stavka ostaje.';
+
+  @override
+  String get photoRemoved => 'Fotografija je uklonjena.';
+
+  @override
+  String get photoAdded => 'Fotografija dodana';
+
+  @override
+  String get addReminder => 'Dodaj podsjetnik';
+
+  @override
+  String get editReminder => 'Uredi podsjetnik';
+
+  @override
+  String get deleteReminder => 'Izbriši podsjetnik';
+
+  @override
+  String get removeReminder => 'Ukloni podsjetnik';
+
+  @override
+  String get noReminder => 'Nema podsjetnika';
+
+  @override
+  String get couldNotLoadReminder => 'Podsjetnik se nije mogao učitati.';
+
+  @override
+  String get removeReminderTitle => 'Ukloniti podsjetnik?';
+
+  @override
+  String get removeReminderMessage => 'Nećete biti obaviješteni o ovoj stavci.';
+
+  @override
+  String get reminderRemoved => 'Podsjetnik je uklonjen.';
+
+  @override
+  String get chooseTimeInFuture => 'Odaberite vrijeme u budućnosti.';
+
+  @override
+  String get messageOptional => 'Poruka (nije obavezno)';
+
+  @override
+  String get reminderMessageHint => 'Na primjer: Ponesi u ured';
+
+  @override
+  String get saveReminder => 'Spremi podsjetnik';
+
+  @override
+  String get stashlyReminder => 'Stashly podsjetnik';
+
+  @override
+  String get shareLocationLabel => 'Lokacija:';
+
+  @override
+  String get shareNotesLabel => 'Bilješke:';
+
+  @override
+  String get remindersChannel => 'Podsjetnici';
+
+  @override
+  String get remindersChannelDescription =>
+      'Podsjetnici koje postavljate za svoje stavke.';
+
+  @override
+  String get startVoiceInput => 'Pokreni glasovni unos';
+
+  @override
+  String get stopVoiceInput => 'Zaustavi glasovni unos';
+
+  @override
+  String get processingVoiceInput => 'Obrada glasovnog unosa';
+
+  @override
+  String get voiceInputUnavailable => 'Glasovni unos nije dostupan';
+
+  @override
+  String get microphonePermissionNeeded => 'Potrebno je dopuštenje za mikrofon';
+
+  @override
+  String get voiceInputFailed => 'Glasovni unos nije uspio';
+
+  @override
+  String get microphonePermissionTitle => 'Potrebno je dopuštenje za mikrofon';
+
+  @override
+  String get microphonePermissionBody =>
+      'Glasovni unos treba mikrofon. Možete i dalje tipkati.';
+
+  @override
+  String get listening => 'Slušam';
+
+  @override
+  String get listeningEllipsis => 'Slušam…';
+
+  @override
+  String get addTag => 'Dodaj oznaku';
+
+  @override
+  String get addTagHint => 'npr. kabeli';
+
+  @override
+  String get noTagsYet => 'Još nema oznaka';
+
+  @override
+  String get couldNotLoadTags => 'Oznake se nisu mogle učitati.';
+
+  @override
+  String get somethingWentWrong => 'Nešto je pošlo po zlu.';
+
+  @override
+  String get couldNotOpenStorage =>
+      'Stashly nije mogao otvoriti lokalnu pohranu.';
+
+  @override
+  String get couldNotStartUp => 'Stashly se nije mogao pokrenuti.';
+
+  @override
+  String get itemNoLongerExists => 'Ova stavka više ne postoji.';
+
+  @override
+  String get locationNoLongerExists => 'Ova lokacija više ne postoji.';
+
+  @override
+  String get reminderNoLongerExists => 'Ovaj podsjetnik više ne postoji.';
+
+  @override
+  String get enterItemName => 'Unesite naziv stavke.';
+
+  @override
+  String get enterLocationName => 'Unesite naziv lokacije.';
+
+  @override
+  String get enterTagName => 'Unesite naziv oznake.';
+
+  @override
+  String get tagNameTooLong => 'Nazivi oznaka mogu imati najviše 32 znaka.';
+
+  @override
+  String get tagAlreadyExists => 'Oznaka s ovim nazivom već postoji.';
+
+  @override
+  String get selectedLocationGone => 'Odabrana lokacija više ne postoji.';
+
+  @override
+  String get cannotMoveLocationInsideItself =>
+      'Lokacija se ne može premjestiti u samu sebe.';
+
+  @override
+  String get moveOrDeleteInsideFirst =>
+      'Prvo premjestite ili izbrišite sve unutar ove lokacije.';
+
+  @override
+  String get locationNameExistsHere =>
+      'Lokacija s ovim nazivom već postoji ovdje.';
+
+  @override
+  String get parentLocationGone =>
+      'Odabrana nadređena lokacija više ne postoji.';
+
+  @override
+  String get notificationsDisabled =>
+      'Obavijesti su isključene. Uključite ih u Postavkama da biste primali podsjetnike.';
+
+  @override
+  String get cameraAccessRequired =>
+      'Za slikanje je potreban pristup kameri. Dopustite ga u Postavkama ili odaberite fotografiju iz galerije.';
+
+  @override
+  String get photoAccessRequired =>
+      'Za odabir fotografije potreban je pristup. Dopustite ga u Postavkama ili uslikajte.';
+
+  @override
+  String get noCameraAvailable =>
+      'Kamera nije dostupna. Odaberite fotografiju iz galerije.';
+
+  @override
+  String get invalidImage =>
+      'Ova se slika ne može koristiti. Odaberite drugu fotografiju.';
+
+  @override
+  String get couldNotGetPhoto => 'Stashly nije mogao dohvatiti fotografiju.';
+
+  @override
+  String get invalidPhotoFile =>
+      'Ova se fotografija ne može koristiti. Odaberite drugu.';
+
+  @override
+  String get microphonePermissionMessage =>
+      'Za glasovni unos potrebno je dopuštenje za mikrofon.';
+
+  @override
+  String get speechUnavailableMessage =>
+      'Glasovni unos nije dostupan na ovom uređaju. I dalje možete tipkati.';
+
+  @override
+  String get speechFailedMessage =>
+      'Stashly to nije čuo. Pokušajte ponovno ili upišite.';
+
+  @override
+  String get remindersUnavailable =>
+      'Podsjetnici trenutačno nisu dostupni na ovom uređaju.';
+
+  @override
+  String get couldNotUpdateReminderNotification =>
+      'Stashly nije mogao ažurirati obavijest podsjetnika. Pokušajte ponovno.';
+
+  @override
+  String get couldNotSaveItem => 'Stashly nije mogao spremiti stavku.';
+
+  @override
+  String get couldNotLoadItem => 'Stashly nije mogao učitati stavku.';
+
+  @override
+  String get couldNotLoadItemsGeneric => 'Stashly nije mogao učitati stavke.';
+
+  @override
+  String get couldNotSearchItems =>
+      'Stashly nije mogao pretražiti vaše stavke.';
+
+  @override
+  String get couldNotMoveItem => 'Stashly nije mogao premjestiti stavku.';
+
+  @override
+  String get couldNotDeleteItem => 'Stashly nije mogao izbrisati stavku.';
+
+  @override
+  String get couldNotSavePhoto => 'Stashly nije mogao spremiti fotografiju.';
+
+  @override
+  String get couldNotLoadPhoto => 'Stashly nije mogao učitati fotografiju.';
+
+  @override
+  String get couldNotSaveLocation => 'Stashly nije mogao spremiti lokaciju.';
+
+  @override
+  String get couldNotLoadLocation => 'Stashly nije mogao učitati lokaciju.';
+
+  @override
+  String get couldNotLoadLocationsGeneric =>
+      'Stashly nije mogao učitati lokacije.';
+
+  @override
+  String get couldNotDeleteLocation => 'Stashly nije mogao izbrisati lokaciju.';
+
+  @override
+  String get couldNotCheckLocationContents =>
+      'Stashly nije mogao provjeriti što je u ovoj lokaciji.';
+
+  @override
+  String get couldNotSaveTag => 'Stashly nije mogao spremiti oznaku.';
+
+  @override
+  String get couldNotLoadTagsGeneric =>
+      'Stashly nije mogao učitati vaše oznake.';
+
+  @override
+  String get couldNotLoadItemTags => 'Stashly nije mogao učitati oznake.';
+
+  @override
+  String get couldNotSaveTags => 'Stashly nije mogao spremiti oznake.';
+
+  @override
+  String get couldNotRemoveTag => 'Stashly nije mogao ukloniti oznaku.';
+
+  @override
+  String get couldNotSaveReminder => 'Stashly nije mogao spremiti podsjetnik.';
+
+  @override
+  String get couldNotLoadReminderGeneric =>
+      'Stashly nije mogao učitati podsjetnik.';
+
+  @override
+  String get couldNotLoadReminders =>
+      'Stashly nije mogao učitati vaše podsjetnike.';
+
+  @override
+  String get couldNotRemoveReminder =>
+      'Stashly nije mogao ukloniti podsjetnik.';
+
+  @override
+  String onboardingProgress(int step, int total) {
+    return 'Uvod, korak $step od $total';
+  }
+
+  @override
+  String deleteNamed(String name) {
+    return 'Izbrisati “$name”?';
+  }
+
+  @override
+  String cannotDeleteNamed(String name) {
+    return 'Nije moguće izbrisati “$name”';
+  }
+
+  @override
+  String deletedNamed(String name) {
+    return 'Izbrisano “$name”.';
+  }
+
+  @override
+  String movedToNamed(String name) {
+    return 'Premješteno u “$name”.';
+  }
+
+  @override
+  String newLocationIn(String name) {
+    return 'Nova lokacija u $name';
+  }
+
+  @override
+  String nothingInsideNamed(String name) {
+    return 'U “$name” još nema ničega';
+  }
+
+  @override
+  String noLocationsInsideNamed(String name) {
+    return 'Nema lokacija unutar “$name”';
+  }
+
+  @override
+  String storeInNamed(String name) {
+    return 'Spremi u “$name”';
+  }
+
+  @override
+  String goUpToNamed(String name) {
+    return 'Natrag na $name';
+  }
+
+  @override
+  String openNamed(String name) {
+    return 'Otvori $name';
+  }
+
+  @override
+  String optionsForNamed(String name) {
+    return 'Opcije za $name';
+  }
+
+  @override
+  String renameNamed(String name) {
+    return 'Preimenuj $name';
+  }
+
+  @override
+  String deleteNamedAction(String name) {
+    return 'Izbriši $name';
+  }
+
+  @override
+  String get deleteItem => 'Izbriši stavku';
+
+  @override
+  String shareNamed(String name) {
+    return 'Podijeli $name';
+  }
+
+  @override
+  String editNamed(String name) {
+    return 'Uredi $name';
+  }
+
+  @override
+  String moveNamed(String name) {
+    return 'Premjesti $name';
+  }
+
+  @override
+  String addPhotoOf(String name) {
+    return 'Dodaj fotografiju za $name';
+  }
+
+  @override
+  String photoOf(String name) {
+    return 'Fotografija stavke $name';
+  }
+
+  @override
+  String photoOfIn(String name, String location) {
+    return 'Fotografija stavke $name u $location';
+  }
+
+  @override
+  String removeTagNamed(String name) {
+    return 'Ukloni oznaku $name';
+  }
+
+  @override
+  String rememberItem(String name) {
+    return 'Sjeti se: $name';
+  }
+
+  @override
+  String notificationItem(String name) {
+    return 'Stavka: $name';
+  }
+
+  @override
+  String notificationLocation(String path) {
+    return 'Lokacija: $path';
+  }
+
+  @override
+  String reminderSetFor(String time) {
+    return 'Podsjetnik postavljen za $time.';
+  }
+
+  @override
+  String reminderPassed(String time) {
+    return '$time (prošlo)';
+  }
+
+  @override
+  String reminderSemantics(String value) {
+    return 'Podsjetnik. $value';
+  }
+
+  @override
+  String reminderSemanticsWithMessage(String value, String message) {
+    return 'Podsjetnik. $value. $message';
+  }
+
+  @override
+  String listeningWithText(String text) {
+    return 'Slušam, $text';
+  }
+
+  @override
+  String locationChoiceLabel(String label, String value) {
+    return '$label, $value';
+  }
+
+  @override
+  String detailLabelValue(String label, String value) {
+    return '$label: $value';
+  }
+
+  @override
+  String statCardLabel(String value, String label) {
+    return '$value $label';
+  }
+
+  @override
+  String itemSemanticsLocation(String path) {
+    return 'Lokacija: $path';
+  }
+
+  @override
+  String itemSemanticsNotes(String notes) {
+    return 'Bilješke: $notes';
+  }
+
+  @override
+  String itemSemanticsTags(String tags) {
+    return 'Oznake: $tags';
+  }
+
+  @override
+  String itemSemanticsAdded(String date) {
+    return 'Dodano $date';
+  }
+
+  @override
+  String contentsAnd(String first, String second) {
+    return '$first i $second';
+  }
+
+  @override
+  String locationNotEmptyBody(String contents) {
+    return 'Još sadrži $contents. Prvo ih premjestite ili izbrišite, zatim pokušajte ponovno.';
+  }
+
+  @override
+  String itemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stavki',
+      few: '$count stavke',
+      one: '$count stavka',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String locationCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lokacija',
+      few: '$count lokacije',
+      one: '$count lokacija',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reminderCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count podsjetnika',
+      few: '$count podsjetnika',
+      one: '$count podsjetnik',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Stavki',
+      few: 'Stavke',
+      one: 'Stavka',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statLocations(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Lokacija',
+      few: 'Lokacije',
+      one: 'Lokacija',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statReminders(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Podsjetnika',
+      few: 'Podsjetnika',
+      one: 'Podsjetnik',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String placeCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mjesta',
+      few: '$count mjesta',
+      one: '$count mjesto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String locationsPlaces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Lokacije, $count mjesta',
+      few: 'Lokacije, $count mjesta',
+      one: 'Lokacije, 1 mjesto',
+      zero: 'Lokacije',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String searchResultsFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Pronađeno $count rezultata',
+      few: 'Pronađena $count rezultata',
+      one: 'Pronađen 1 rezultat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get remindMeOn => 'Podsjeti me na dan';
+
+  @override
+  String get remindMeAt => 'Podsjeti me u';
+
+  @override
+  String namedSelected(String name) {
+    return '$name odabrano.';
+  }
+
+  @override
+  String get scanLabel => 'Skeniraj naljepnicu';
+
+  @override
+  String get scanHint => 'Usmjeri kameru prema Stashly QR naljepnici';
+
+  @override
+  String get scanChecking => 'Provjeravam naljepnicu…';
+
+  @override
+  String get scanNotStashlyTitle => 'Ovo nije Stashly naljepnica';
+
+  @override
+  String get scanNotStashlyMessage =>
+      'Lokaciju otvaraju samo QR naljepnice napravljene u Stashlyju. Pokušaj s drugom.';
+
+  @override
+  String get scanLocationMissingTitle => 'Ova lokacija više ne postoji';
+
+  @override
+  String get scanLocationMissingMessage =>
+      'Vjerojatno je obrisana nakon što je naljepnica ispisana.';
+
+  @override
+  String get scanErrorTitle => 'Naljepnicu nije moguće otvoriti';
+
+  @override
+  String get cameraPermissionTitle => 'Potreban je pristup kameri';
+
+  @override
+  String get cameraPermissionBody =>
+      'Dopusti pristup kameri u Postavkama za skeniranje QR naljepnica.';
+
+  @override
+  String get cameraUnavailableTitle => 'Kamera nije dostupna';
+
+  @override
+  String get cameraUnavailableBody =>
+      'Stvari i dalje možeš naći pretragom ili pregledom lokacija.';
+
+  @override
+  String get flashlight => 'Svjetiljka';
+
+  @override
+  String get qrLabel => 'QR naljepnica';
+
+  @override
+  String get qrLabelHint =>
+      'Ispiši je i zalijepi na kutiju ili policu. Skeniranjem se otvara ova lokacija.';
+
+  @override
+  String get printLabel => 'Ispiši';
+
+  @override
+  String get shareLabelPdf => 'Podijeli PDF';
+
+  @override
+  String get labelCaption => 'Skeniraj u Stashlyju';
+
+  @override
+  String get labelFailed => 'Naljepnicu nije moguće izraditi. Pokušaj ponovno.';
+
+  @override
+  String get scanAgain => 'Skeniraj ponovno';
+}

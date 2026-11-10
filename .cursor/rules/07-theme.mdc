@@ -1,0 +1,29 @@
+---
+description: Theme and design system rules for Stashly
+globs:
+  - "lib/**/*.dart"
+alwaysApply: true
+---
+
+# Theme
+
+* Centralize application colors, typography, spacing, radii, and component styles.
+* Prefer ThemeData and centralized design-system classes.
+* Do not scatter hard-coded colors throughout the application.
+* Do not duplicate typography definitions unnecessarily.
+* Use semantic names such as:
+
+  * primary
+  * secondary
+  * background
+  * surface
+  * textPrimary
+  * textSecondary
+  * error
+  * success
+  * warning
+  * divider
+* Reuse existing spacing and sizing constants.
+* Avoid unnecessary magic numbers.
+* Follow Figma specifications when implementing provided designs.
+* Do not change visual specifications simply to fit a generic design system.

@@ -1,0 +1,61 @@
+import 'package:flutter/foundation.dart';
+
+import '../../../../core/error/failures.dart';
+import '../../../tags/domain/entities/tag.dart';
+import '../../../tags/domain/repositories/tag_repository.dart';
+import '../../domain/entities/item.dart';
+import '../../domain/repositories/item_repository.dart';
+
+enum ItemListStatus { loading, ready, error }
+
+/// Items stored directly in one location.
+class ItemListProvider extends ChangeNotifier {
+  ItemListProvider(this._repository, this._tags, {required this.locationId});
+
+  final ItemRepository _repository;
+  final TagRepository _tags;
+  final String locationId;
+
+  ItemListStatus _status = ItemListStatus.loading;
+  String? _errorMessage;
+  List<Item> _items = const [];
+  Map<String, List<Tag>> _tagsByItem = const {};
+  bool _isDisposed = false;
+
+  ItemListStatus get status => _status;
+  String? get errorMessage => _errorMessage;
+  List<Item> get items => _items;
+  List<Tag> tagsFor(String itemId) => _tagsByItem[itemId] ?? const [];
+
+  /// Shows the loading state only when nothing has been loaded yet, so
+  /// refreshing after returning from another screen does not flash.
+  Future<void> load() async {
+    if (_status != ItemListStatus.ready) {
+      _status = ItemListStatus.loading;
+      _errorMessage = null;
+      _notify();
+    }
+
+    try {
+      _items = await _repository.getItemsByLocation(locationId);
+      _tagsByItem = await _tags.getTagsForItems({
+        for (final item in _items) item.id,
+      });
+      _status = ItemListStatus.ready;
+    } on Failure catch (failure) {
+      _status = ItemListStatus.error;
+      _errorMessage = failure.message;
+    }
+    _notify();
+  }
+
+  void _notify() {
+    if (!_isDisposed) notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _isDisposed = true;
+    super.dispose();
+  }
+}

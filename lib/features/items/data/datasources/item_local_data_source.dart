@@ -1,0 +1,214 @@
+import '../../../../core/database/app_database.dart';
+import '../../domain/entities/item.dart';
+
+/// SQLite access for the `items` table. Throws sqflite exceptions;
+/// the repository translates them into failures.
+class ItemLocalDataSource {
+  ItemLocalDataSource(this._appDatabase);
+
+  final AppDatabase _appDatabase;
+
+  static const String _table = 'items';
+  static const String _orderBy = 'name, created_at';
+
+  Future<void> insert(Item item) async {
+    final db = await _appDatabase.database;
+    await db.insert(_table, _toRow(item));
+  }
+
+  Future<Item?> findById(String id) async {
+    final db = await _appDatabase.database;
+    final rows = await db.query(
+      _table,
+      where: 'id = ?',
+      whereArgs: [id],
+      limit: 1,
+    );
+    return rows.isEmpty ? null : _fromRow(rows.first);
+  }
+
+  Future<List<Item>> findByLocation(String locationId) async {
+    final db = await _appDatabase.database;
+    final rows = await db.query(
+      _table,
+      where: 'location_id = ?',
+      whereArgs: [locationId],
+      orderBy: _orderBy,
+    );
+    return rows.map(_fromRow).toList();
+  }
+
+  Future<List<Item>> findAll() async {
+    final db = await _appDatabase.database;
+    final rows = await db.query(_table, orderBy: _orderBy);
+    return rows.map(_fromRow).toList();
+  }
+
+  Future<int> count() async {
+    final db = await _appDatabase.database;
+    final rows = await db.rawQuery('SELECT COUNT(*) AS c FROM $_table');
+    return rows.single['c']! as int;
+  }
+
+  /// Newest first.
+  Future<List<Item>> findRecent({required int limit}) async {
+    final db = await _appDatabase.database;
+    final rows = await db.query(
+      _table,
+      orderBy: 'created_at DESC, id DESC',
+      limit: limit,
+    );
+    return rows.map(_fromRow).toList();
+  }
+
+  Future<List<Item>> findByTag(String tagId) async {
+    final db = await _appDatabase.database;
+    final rows = await db.rawQuery(
+      '''
+      SELECT items.* FROM items
+      INNER JOIN item_tags ON item_tags.item_id = items.id
+      WHERE item_tags.tag_id = ?
+      ORDER BY $_orderBy
+      ''',
+      [tagId],
+    );
+    return rows.map(_fromRow).toList();
+  }
+
+  /// Case-insensitive partial match on item names and tag names. Exact item
+  /// names come first, then names starting with [query], then exact tag
+  /// names, then other matches.
+  ///
+  /// [query] is bound as a parameter and its LIKE wildcards are escaped, so
+  /// characters such as `%`, `_` or quotes are matched literally.
+  /// When [tagId] is set, only items with that tag are returned.
+  Future<List<Item>> search(
+    String query, {
+    required int limit,
+    String? tagId,
+  }) async {
+    if (query.isEmpty) {
+      return tagId == null ? const [] : findByTag(tagId);
+    }
+
+    final db = await _appDatabase.database;
+    final escaped = _escapeLikePattern(query);
+    final tagFilter = tagId == null
+        ? ''
+        : 'AND items.id IN (SELECT item_id FROM item_tags WHERE tag_id = ?)';
+    final rows = await db.rawQuery(
+      '''
+      SELECT * FROM items
+      WHERE (
+        name LIKE ? ESCAPE '\\'
+        OR id IN (
+          SELECT item_tags.item_id FROM item_tags
+          INNER JOIN tags ON tags.id = item_tags.tag_id
+          WHERE tags.name LIKE ? ESCAPE '\\'
+        )
+      )
+      $tagFilter
+      ORDER BY
+        CASE
+          WHEN name = ? THEN 0
+          WHEN name LIKE ? ESCAPE '\\' THEN 1
+          WHEN id IN (
+            SELECT item_tags.item_id FROM item_tags
+            INNER JOIN tags ON tags.id = item_tags.tag_id
+            WHERE tags.name = ?
+          ) THEN 2
+          ELSE 3
+        END,
+        name,
+        created_at
+      LIMIT ?
+      ''',
+      ['%$escaped%', '%$escaped%', ?tagId, query, '$escaped%', query, limit],
+    );
+    return rows.map(_fromRow).toList();
+  }
+
+  static String _escapeLikePattern(String value) => value
+      .replaceAll(r'\', r'\\')
+      .replaceAll('%', r'\%')
+      .replaceAll('_', r'\_');
+
+  /// Returns the number of updated rows.
+  Future<int> update(Item item) async {
+    final db = await _appDatabase.database;
+    return db.update(
+      _table,
+      {
+        'name': item.name,
+        'notes': item.notes,
+        'location_id': item.locationId,
+        'updated_at': item.updatedAt.millisecondsSinceEpoch,
+      },
+      where: 'id = ?',
+      whereArgs: [item.id],
+    );
+  }
+
+  /// Returns the number of updated rows.
+  Future<int> updateLocation(
+    String id, {
+    required String locationId,
+    required DateTime updatedAt,
+  }) async {
+    final db = await _appDatabase.database;
+    return db.update(
+      _table,
+      {
+        'location_id': locationId,
+        'updated_at': updatedAt.millisecondsSinceEpoch,
+      },
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+  }
+
+  /// Sets or clears (null) the photo reference. Returns the number of
+  /// updated rows.
+  Future<int> updatePhotoPath(
+    String id, {
+    required String? photoPath,
+    required DateTime updatedAt,
+  }) async {
+    final db = await _appDatabase.database;
+    return db.update(
+      _table,
+      {'photo_path': photoPath, 'updated_at': updatedAt.millisecondsSinceEpoch},
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+  }
+
+  /// Returns the number of deleted rows.
+  Future<int> delete(String id) async {
+    final db = await _appDatabase.database;
+    return db.delete(_table, where: 'id = ?', whereArgs: [id]);
+  }
+
+  static Map<String, Object?> _toRow(Item item) => {
+    'id': item.id,
+    'name': item.name,
+    'notes': item.notes,
+    'location_id': item.locationId,
+    'photo_path': item.photoPath,
+    'created_at': item.createdAt.millisecondsSinceEpoch,
+    'updated_at': item.updatedAt.millisecondsSinceEpoch,
+  };
+
+  static Item _fromRow(Map<String, Object?> row) => Item(
+    id: row['id']! as String,
+    name: row['name']! as String,
+    notes: row['notes'] as String?,
+    locationId: row['location_id']! as String,
+    photoPath: row['photo_path'] as String?,
+    createdAt: _readTimestamp(row['created_at']),
+    updatedAt: _readTimestamp(row['updated_at']),
+  );
+
+  static DateTime _readTimestamp(Object? value) =>
+      DateTime.fromMillisecondsSinceEpoch(value! as int, isUtc: true);
+}

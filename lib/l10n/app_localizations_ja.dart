@@ -1,0 +1,999 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Japanese (`ja`).
+class AppLocalizationsJa extends AppLocalizations {
+  AppLocalizationsJa([String locale = 'ja']) : super(locale);
+
+  @override
+  String get appTitle => 'Stashly';
+
+  @override
+  String get settings => '設定';
+
+  @override
+  String get appearance => '外観';
+
+  @override
+  String get language => '言語';
+
+  @override
+  String get search => '検索';
+
+  @override
+  String get locations => '場所';
+
+  @override
+  String get items => 'アイテム';
+
+  @override
+  String get item => 'アイテム';
+
+  @override
+  String get yourSpace => 'あなたのスペース';
+
+  @override
+  String get recentlyAdded => '最近追加';
+
+  @override
+  String get themeSystem => 'システム';
+
+  @override
+  String get themeLight => 'ライト';
+
+  @override
+  String get themeDark => 'ダーク';
+
+  @override
+  String get themeSystemSubtitle => '端末の外観に合わせる';
+
+  @override
+  String get themeLightSubtitle => 'やわらかい明るい画面';
+
+  @override
+  String get themeDarkSubtitle => '深いチャコールの画面';
+
+  @override
+  String get resetOnboarding => 'オンボーディングをリセット';
+
+  @override
+  String get developmentOnly => '開発専用';
+
+  @override
+  String get skip => 'スキップ';
+
+  @override
+  String get next => '次へ';
+
+  @override
+  String get getStarted => '始める';
+
+  @override
+  String get skipOnboarding => 'オンボーディングをスキップ';
+
+  @override
+  String get nextPage => '次のページ';
+
+  @override
+  String get getStartedLabel => '始める';
+
+  @override
+  String get onboardingRememberTitle => 'すべての置き場所を覚えておきましょう。';
+
+  @override
+  String get onboardingRememberDescription => '持ち物と、置いた場所を正確に記録します。';
+
+  @override
+  String get onboardingRememberImageLabel =>
+      '引き出しや収納ボックスに整理されたヘッドホン、鍵、カメラ、ケーブル、本';
+
+  @override
+  String get onboardingFindTitle => '必要なときにすぐ見つけられます。';
+
+  @override
+  String get onboardingFindDescription => 'アイテムを検索し、場所をたどって保管場所へすぐ移動します。';
+
+  @override
+  String get onboardingFindImageLabel =>
+      'HDMIアダプターを検索し、自宅、オフィス、デスク、引き出し2の場所を表示';
+
+  @override
+  String get onboardingSpaceTitle => 'あなたのもの。あなたの空間。';
+
+  @override
+  String get onboardingSpaceDescription => 'すべてを整理し、すぐ見つけられ、いつでも手の届く場所に。';
+
+  @override
+  String get onboardingSpaceImageLabel =>
+      'スペース：24件、8か所、5件のお気に入り。最近追加したカメラ、HDMIアダプター、鍵';
+
+  @override
+  String get cancel => 'キャンセル';
+
+  @override
+  String get delete => '削除';
+
+  @override
+  String get save => '保存';
+
+  @override
+  String get add => '追加';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get remove => '削除';
+
+  @override
+  String get tryAgain => '再試行';
+
+  @override
+  String get loading => '読み込み中';
+
+  @override
+  String get loadingEllipsis => '読み込み中…';
+
+  @override
+  String get notNow => '後で';
+
+  @override
+  String get openSettings => '設定を開く';
+
+  @override
+  String get share => '共有';
+
+  @override
+  String get edit => '編集';
+
+  @override
+  String get move => '移動';
+
+  @override
+  String get rename => '名前を変更';
+
+  @override
+  String get name => '名前';
+
+  @override
+  String get notes => 'メモ';
+
+  @override
+  String get location => '場所';
+
+  @override
+  String get tags => 'タグ';
+
+  @override
+  String get reminder => 'リマインダー';
+
+  @override
+  String get today => '今日';
+
+  @override
+  String get tomorrow => '明日';
+
+  @override
+  String get searchItems => 'アイテムを検索';
+
+  @override
+  String get searchHint => 'アイテム名、場所、またはタグを入力';
+
+  @override
+  String get clearSearch => '検索をクリア';
+
+  @override
+  String get searchYourItems => 'アイテムを検索';
+
+  @override
+  String get searchYourItemsMessage => 'アイテムやタグを検索して保管場所を見つけます。';
+
+  @override
+  String get noItemsFound => 'アイテムが見つかりません';
+
+  @override
+  String get tryAnotherTagOrSearch => '別のタグまたは検索語を試してください。';
+
+  @override
+  String get tryDifferentSearchTerm => '別の検索語を試してください。';
+
+  @override
+  String get searchDidNotWork => '検索できませんでした';
+
+  @override
+  String get searching => '検索中';
+
+  @override
+  String get allTags => 'すべて';
+
+  @override
+  String get noLocationsYet => '場所はまだありません';
+
+  @override
+  String get noLocationsYetMessage => '「自宅」や「オフィス」などの場所を追加して整理を始めましょう。';
+
+  @override
+  String get addLocation => '場所を追加';
+
+  @override
+  String get addItem => 'アイテムを追加';
+
+  @override
+  String get activeRemindersOnly => '有効なリマインダーのみ';
+
+  @override
+  String get nothingAddedYet => 'まだ何も追加されていません';
+
+  @override
+  String get startByAddingFirstItem => '最初のアイテムを追加して始めましょう。';
+
+  @override
+  String get couldNotLoadLocations => '場所を読み込めませんでした';
+
+  @override
+  String get couldNotLoadItems => 'アイテムを読み込めませんでした';
+
+  @override
+  String get couldNotLoadYourSpace => 'スペースを読み込めませんでした';
+
+  @override
+  String get couldNotLoadThisItem => 'このアイテムを読み込めませんでした';
+
+  @override
+  String get couldNotOpenThisItem => 'このアイテムを開けませんでした';
+
+  @override
+  String get couldNotStartNewItem => '新しいアイテムを開始できませんでした';
+
+  @override
+  String get nothingInsideYetMessage => 'ここに保管するアイテムか、棚・引き出し・箱などの内側の場所を追加します。';
+
+  @override
+  String get noSmallerSpots => '内側の細かい場所はまだありません。';
+
+  @override
+  String get noItemsHereYet => 'ここにはまだアイテムがありません。最初のアイテムを追加してください。';
+
+  @override
+  String get newLocation => '新しい場所';
+
+  @override
+  String get renameLocation => '場所名を変更';
+
+  @override
+  String get locationNameHint => '例: 寝室、クローゼット、上段';
+
+  @override
+  String get deleteLocationMessage => 'この場所は空です。元に戻せません。';
+
+  @override
+  String get chooseALocation => '場所を選ぶ';
+
+  @override
+  String get opensLocationPicker => '場所ピッカーを開きます';
+
+  @override
+  String get goUpToAllLocations => 'すべての場所に戻る';
+
+  @override
+  String get upOneLevel => '一つ上の階層';
+
+  @override
+  String get showAllLocations => 'すべての場所を表示';
+
+  @override
+  String get openLocationToChoose => '場所を開いて選択します';
+
+  @override
+  String get createLocationFirst => '先に「場所」画面で場所を作成してください。';
+
+  @override
+  String get youCanStoreHere => 'アイテムをここに保管できます。';
+
+  @override
+  String get searchThisLevel => 'この階層を検索';
+
+  @override
+  String get searchThisLevelHint => 'オフィスやデスク';
+
+  @override
+  String get noMatchingLocations => '一致する場所がありません';
+
+  @override
+  String get noMatchingLocationsMessage => '別の名前を試してから場所をタップしてください。';
+
+  @override
+  String get opensThisLocation => 'この場所を開きます';
+
+  @override
+  String get newItem => '新しいアイテム';
+
+  @override
+  String get editItem => 'アイテムを編集';
+
+  @override
+  String get saveItem => 'アイテムを保存';
+
+  @override
+  String get saveChanges => '変更を保存';
+
+  @override
+  String get itemName => 'アイテム名';
+
+  @override
+  String get itemNameHint => '例: HDMIアダプター';
+
+  @override
+  String get notesOptional => 'メモ（任意）';
+
+  @override
+  String get notesHint => '例: USB-C → HDMI';
+
+  @override
+  String get whatIsIt => 'これは何ですか？';
+
+  @override
+  String get whereIsIt => 'どこにありますか？';
+
+  @override
+  String get shareItem => 'アイテムを共有';
+
+  @override
+  String get deleteItemMessage => 'このアイテムは Stashly から削除され、元に戻せません。';
+
+  @override
+  String get couldNotShareItem => 'Stashly はこのアイテムを共有できませんでした。';
+
+  @override
+  String get added => '追加日';
+
+  @override
+  String get lastUpdated => '最終更新';
+
+  @override
+  String get locationUnavailable => '場所を利用できません';
+
+  @override
+  String get addPhoto => '写真を追加';
+
+  @override
+  String get changePhoto => '写真を変更';
+
+  @override
+  String get removePhoto => '写真を削除';
+
+  @override
+  String get takePhoto => '写真を撮る';
+
+  @override
+  String get chooseFromGallery => 'ギャラリーから選ぶ';
+
+  @override
+  String get photoNotFound => '写真が見つかりません';
+
+  @override
+  String get updatingPhoto => '写真を更新中';
+
+  @override
+  String get photoCannotBeShown => 'この写真は表示できません';
+
+  @override
+  String get removePhotoTitle => '写真を削除しますか？';
+
+  @override
+  String get removePhotoMessage => '写真は Stashly から削除されます。アイテムは残ります。';
+
+  @override
+  String get photoRemoved => '写真を削除しました。';
+
+  @override
+  String get photoAdded => '写真を追加しました';
+
+  @override
+  String get addReminder => 'リマインダーを追加';
+
+  @override
+  String get editReminder => 'リマインダーを編集';
+
+  @override
+  String get deleteReminder => 'リマインダーを削除';
+
+  @override
+  String get removeReminder => 'リマインダーを削除';
+
+  @override
+  String get noReminder => 'リマインダーなし';
+
+  @override
+  String get couldNotLoadReminder => 'リマインダーを読み込めませんでした。';
+
+  @override
+  String get removeReminderTitle => 'リマインダーを削除しますか？';
+
+  @override
+  String get removeReminderMessage => 'このアイテムの通知は届かなくなります。';
+
+  @override
+  String get reminderRemoved => 'リマインダーを削除しました。';
+
+  @override
+  String get chooseTimeInFuture => '未来の日時を選んでください。';
+
+  @override
+  String get messageOptional => 'メッセージ（任意）';
+
+  @override
+  String get reminderMessageHint => '例: オフィスへ持っていく';
+
+  @override
+  String get saveReminder => 'リマインダーを保存';
+
+  @override
+  String get stashlyReminder => 'Stashly リマインダー';
+
+  @override
+  String get shareLocationLabel => '場所:';
+
+  @override
+  String get shareNotesLabel => 'メモ:';
+
+  @override
+  String get remindersChannel => 'リマインダー';
+
+  @override
+  String get remindersChannelDescription => 'アイテムに設定したリマインダー。';
+
+  @override
+  String get startVoiceInput => '音声入力を開始';
+
+  @override
+  String get stopVoiceInput => '音声入力を停止';
+
+  @override
+  String get processingVoiceInput => '音声を処理中';
+
+  @override
+  String get voiceInputUnavailable => '音声入力は利用できません';
+
+  @override
+  String get microphonePermissionNeeded => 'マイクの許可が必要です';
+
+  @override
+  String get voiceInputFailed => '音声入力に失敗しました';
+
+  @override
+  String get microphonePermissionTitle => 'マイクの許可が必要です';
+
+  @override
+  String get microphonePermissionBody => '音声入力にはマイクが必要です。キーボード入力もできます。';
+
+  @override
+  String get listening => '聞き取り中';
+
+  @override
+  String get listeningEllipsis => '聞き取り中…';
+
+  @override
+  String get addTag => 'タグを追加';
+
+  @override
+  String get addTagHint => '例: ケーブル';
+
+  @override
+  String get noTagsYet => 'タグはまだありません';
+
+  @override
+  String get couldNotLoadTags => 'タグを読み込めませんでした。';
+
+  @override
+  String get somethingWentWrong => '問題が発生しました。';
+
+  @override
+  String get couldNotOpenStorage => 'Stashly はローカルストレージを開けませんでした。';
+
+  @override
+  String get couldNotStartUp => 'Stashly を起動できませんでした。';
+
+  @override
+  String get itemNoLongerExists => 'このアイテムはもう存在しません。';
+
+  @override
+  String get locationNoLongerExists => 'この場所はもう存在しません。';
+
+  @override
+  String get reminderNoLongerExists => 'このリマインダーはもう存在しません。';
+
+  @override
+  String get enterItemName => 'アイテム名を入力してください。';
+
+  @override
+  String get enterLocationName => '場所名を入力してください。';
+
+  @override
+  String get enterTagName => 'タグ名を入力してください。';
+
+  @override
+  String get tagNameTooLong => 'タグ名は32文字以内です。';
+
+  @override
+  String get tagAlreadyExists => '同じ名前のタグが既にあります。';
+
+  @override
+  String get selectedLocationGone => '選択した場所はもう存在しません。';
+
+  @override
+  String get cannotMoveLocationInsideItself => '場所を自分自身の中には移動できません。';
+
+  @override
+  String get moveOrDeleteInsideFirst => '先に中身を移動または削除してください。';
+
+  @override
+  String get locationNameExistsHere => '同じ名前の場所がここに既にあります。';
+
+  @override
+  String get parentLocationGone => '選択した親の場所はもう存在しません。';
+
+  @override
+  String get notificationsDisabled => '通知がオフです。リマインダーを受け取るには設定で通知をオンにしてください。';
+
+  @override
+  String get cameraAccessRequired =>
+      '写真を撮るにはカメラへのアクセスが必要です。設定で許可するか、ギャラリーから選んでください。';
+
+  @override
+  String get photoAccessRequired => '写真を選ぶにはアクセス許可が必要です。設定で許可するか、撮影してください。';
+
+  @override
+  String get noCameraAvailable => 'カメラを利用できません。ギャラリーから写真を選んでください。';
+
+  @override
+  String get invalidImage => 'この画像は使えません。別の写真を選んでください。';
+
+  @override
+  String get couldNotGetPhoto => 'Stashly は写真を取得できませんでした。';
+
+  @override
+  String get invalidPhotoFile => 'この写真は使えません。別の写真を選んでください。';
+
+  @override
+  String get microphonePermissionMessage => '音声入力にはマイクの許可が必要です。';
+
+  @override
+  String get speechUnavailableMessage => 'この端末では音声入力を利用できません。キーボードでも入力できます。';
+
+  @override
+  String get speechFailedMessage => '聞き取れませんでした。再試行するか入力してください。';
+
+  @override
+  String get remindersUnavailable => 'この端末では今リマインダーを利用できません。';
+
+  @override
+  String get couldNotUpdateReminderNotification =>
+      'リマインダー通知を更新できませんでした。再試行してください。';
+
+  @override
+  String get couldNotSaveItem => 'アイテムを保存できませんでした。';
+
+  @override
+  String get couldNotLoadItem => 'アイテムを読み込めませんでした。';
+
+  @override
+  String get couldNotLoadItemsGeneric => 'アイテムを読み込めませんでした。';
+
+  @override
+  String get couldNotSearchItems => 'アイテムを検索できませんでした。';
+
+  @override
+  String get couldNotMoveItem => 'アイテムを移動できませんでした。';
+
+  @override
+  String get couldNotDeleteItem => 'アイテムを削除できませんでした。';
+
+  @override
+  String get couldNotSavePhoto => '写真を保存できませんでした。';
+
+  @override
+  String get couldNotLoadPhoto => '写真を読み込めませんでした。';
+
+  @override
+  String get couldNotSaveLocation => '場所を保存できませんでした。';
+
+  @override
+  String get couldNotLoadLocation => '場所を読み込めませんでした。';
+
+  @override
+  String get couldNotLoadLocationsGeneric => '場所を読み込めませんでした。';
+
+  @override
+  String get couldNotDeleteLocation => '場所を削除できませんでした。';
+
+  @override
+  String get couldNotCheckLocationContents => 'この場所の中身を確認できませんでした。';
+
+  @override
+  String get couldNotSaveTag => 'タグを保存できませんでした。';
+
+  @override
+  String get couldNotLoadTagsGeneric => 'タグを読み込めませんでした。';
+
+  @override
+  String get couldNotLoadItemTags => 'タグを読み込めませんでした。';
+
+  @override
+  String get couldNotSaveTags => 'タグを保存できませんでした。';
+
+  @override
+  String get couldNotRemoveTag => 'タグを削除できませんでした。';
+
+  @override
+  String get couldNotSaveReminder => 'リマインダーを保存できませんでした。';
+
+  @override
+  String get couldNotLoadReminderGeneric => 'リマインダーを読み込めませんでした。';
+
+  @override
+  String get couldNotLoadReminders => 'リマインダーを読み込めませんでした。';
+
+  @override
+  String get couldNotRemoveReminder => 'リマインダーを削除できませんでした。';
+
+  @override
+  String onboardingProgress(int step, int total) {
+    return 'オンボーディング進行状況: $step / $total';
+  }
+
+  @override
+  String deleteNamed(String name) {
+    return '「$name」を削除しますか？';
+  }
+
+  @override
+  String cannotDeleteNamed(String name) {
+    return '「$name」を削除できません';
+  }
+
+  @override
+  String deletedNamed(String name) {
+    return '「$name」を削除しました。';
+  }
+
+  @override
+  String movedToNamed(String name) {
+    return '「$name」に移動しました。';
+  }
+
+  @override
+  String newLocationIn(String name) {
+    return '$name の中に新しい場所';
+  }
+
+  @override
+  String nothingInsideNamed(String name) {
+    return '「$name」の中はまだ空です';
+  }
+
+  @override
+  String noLocationsInsideNamed(String name) {
+    return '「$name」の中に場所はありません';
+  }
+
+  @override
+  String storeInNamed(String name) {
+    return '「$name」に保管';
+  }
+
+  @override
+  String goUpToNamed(String name) {
+    return '$name に戻る';
+  }
+
+  @override
+  String openNamed(String name) {
+    return '$name を開く';
+  }
+
+  @override
+  String optionsForNamed(String name) {
+    return '$name のオプション';
+  }
+
+  @override
+  String renameNamed(String name) {
+    return '$name の名前を変更';
+  }
+
+  @override
+  String deleteNamedAction(String name) {
+    return '$name を削除';
+  }
+
+  @override
+  String get deleteItem => 'アイテムを削除';
+
+  @override
+  String shareNamed(String name) {
+    return '$name を共有';
+  }
+
+  @override
+  String editNamed(String name) {
+    return '$name を編集';
+  }
+
+  @override
+  String moveNamed(String name) {
+    return '$name を移動';
+  }
+
+  @override
+  String addPhotoOf(String name) {
+    return '$name の写真を追加';
+  }
+
+  @override
+  String photoOf(String name) {
+    return '$name の写真';
+  }
+
+  @override
+  String photoOfIn(String name, String location) {
+    return '$name の写真（保管場所: $location）';
+  }
+
+  @override
+  String removeTagNamed(String name) {
+    return 'タグ $name を削除';
+  }
+
+  @override
+  String rememberItem(String name) {
+    return '忘れずに: $name';
+  }
+
+  @override
+  String notificationItem(String name) {
+    return 'アイテム: $name';
+  }
+
+  @override
+  String notificationLocation(String path) {
+    return '場所: $path';
+  }
+
+  @override
+  String reminderSetFor(String time) {
+    return '$time のリマインダーを設定しました。';
+  }
+
+  @override
+  String reminderPassed(String time) {
+    return '$time（過ぎています）';
+  }
+
+  @override
+  String reminderSemantics(String value) {
+    return 'リマインダー。$value';
+  }
+
+  @override
+  String reminderSemanticsWithMessage(String value, String message) {
+    return 'リマインダー。$value。$message';
+  }
+
+  @override
+  String listeningWithText(String text) {
+    return '聞き取り中、$text';
+  }
+
+  @override
+  String locationChoiceLabel(String label, String value) {
+    return '$label、$value';
+  }
+
+  @override
+  String detailLabelValue(String label, String value) {
+    return '$label: $value';
+  }
+
+  @override
+  String statCardLabel(String value, String label) {
+    return '$value $label';
+  }
+
+  @override
+  String itemSemanticsLocation(String path) {
+    return '場所: $path';
+  }
+
+  @override
+  String itemSemanticsNotes(String notes) {
+    return 'メモ: $notes';
+  }
+
+  @override
+  String itemSemanticsTags(String tags) {
+    return 'タグ: $tags';
+  }
+
+  @override
+  String itemSemanticsAdded(String date) {
+    return '$date に追加';
+  }
+
+  @override
+  String contentsAnd(String first, String second) {
+    return '$firstと$second';
+  }
+
+  @override
+  String locationNotEmptyBody(String contents) {
+    return 'まだ $contents があります。先に移動または削除してください。';
+  }
+
+  @override
+  String itemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 件',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String locationCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count か所',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reminderCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 件のリマインダー',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'アイテム',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statLocations(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '場所',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statReminders(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'リマインダー',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String placeCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count か所',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String locationsPlaces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '場所、$count か所',
+      zero: '場所',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String searchResultsFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 件見つかりました',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get remindMeOn => 'この日にリマインド';
+
+  @override
+  String get remindMeAt => 'この時刻にリマインド';
+
+  @override
+  String namedSelected(String name) {
+    return '$name を選択しました。';
+  }
+
+  @override
+  String get scanLabel => 'ラベルをスキャン';
+
+  @override
+  String get scanHint => 'StashlyのQRラベルにカメラを向けてください';
+
+  @override
+  String get scanChecking => 'ラベルを確認中…';
+
+  @override
+  String get scanNotStashlyTitle => 'Stashlyのラベルではありません';
+
+  @override
+  String get scanNotStashlyMessage =>
+      '場所を開けるのはStashlyで作成したQRラベルだけです。別のラベルをお試しください。';
+
+  @override
+  String get scanLocationMissingTitle => 'この場所はもう存在しません';
+
+  @override
+  String get scanLocationMissingMessage => 'ラベルを印刷した後に削除された可能性があります。';
+
+  @override
+  String get scanErrorTitle => 'このラベルを開けませんでした';
+
+  @override
+  String get cameraPermissionTitle => 'カメラへのアクセスが必要です';
+
+  @override
+  String get cameraPermissionBody => 'QRラベルをスキャンするには、設定でカメラへのアクセスを許可してください。';
+
+  @override
+  String get cameraUnavailableTitle => 'カメラを使用できません';
+
+  @override
+  String get cameraUnavailableBody => '検索や場所の一覧から引き続き探せます。';
+
+  @override
+  String get flashlight => 'ライト';
+
+  @override
+  String get qrLabel => 'QRラベル';
+
+  @override
+  String get qrLabelHint => '印刷して箱や棚に貼ってください。スキャンするとこの場所が開きます。';
+
+  @override
+  String get printLabel => '印刷';
+
+  @override
+  String get shareLabelPdf => 'PDFを共有';
+
+  @override
+  String get labelCaption => 'Stashlyでスキャン';
+
+  @override
+  String get labelFailed => 'ラベルを作成できませんでした。もう一度お試しください。';
+
+  @override
+  String get scanAgain => 'もう一度スキャン';
+}

@@ -1,0 +1,88 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
+
+import '../../../../app/router/app_routes.dart';
+import '../../../../core/layout/insets.dart';
+import '../../../../core/l10n/app_l10n.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/widgets/glass_card.dart';
+import '../../../onboarding/presentation/providers/onboarding_provider.dart';
+import '../providers/locale_settings_provider.dart';
+import '../widgets/appearance_picker.dart';
+
+/// Appearance and language. Debug builds also expose onboarding reset.
+class SettingsPage extends StatelessWidget {
+  const SettingsPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final language = context.select(
+      (LocaleSettingsProvider p) =>
+          p.activeLanguage(View.of(context).platformDispatcher.locales),
+    );
+    final textTheme = Theme.of(context).textTheme;
+    final colors = Theme.of(context).colorScheme;
+
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.settings)),
+      body: ListView(
+        padding: pageScrollPadding(context),
+        children: [
+          Semantics(
+            header: true,
+            child: Text(
+              l10n.appearance,
+              style: textTheme.labelLarge?.copyWith(
+                color: colors.onSurfaceVariant,
+              ),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          const AppearancePicker(),
+          const SizedBox(height: AppSpacing.lg),
+          Semantics(
+            header: true,
+            child: Text(
+              l10n.language,
+              style: textTheme.labelLarge?.copyWith(
+                color: colors.onSurfaceVariant,
+              ),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          GlassCard(
+            child: ListTile(
+              title: Text(
+                l10n.language,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+              subtitle: Text(
+                language.nativeName,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push(AppRoutes.language),
+            ),
+          ),
+          if (kDebugMode) ...[
+            const SizedBox(height: AppSpacing.lg),
+            GlassCard(
+              child: ListTile(
+                title: Text(l10n.resetOnboarding),
+                subtitle: Text(l10n.developmentOnly),
+                onTap: () {
+                  context.read<OnboardingProvider>().resetOnboarding();
+                },
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}

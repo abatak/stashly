@@ -1,0 +1,184 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+
+import '../../../../core/error/failures.dart';
+import '../../../items/domain/entities/item.dart';
+import '../../../items/domain/repositories/item_repository.dart';
+import '../../../locations/domain/entities/location.dart';
+import '../../../locations/domain/repositories/location_repository.dart';
+import '../../../tags/domain/entities/tag.dart';
+import '../../../tags/domain/repositories/tag_repository.dart';
+
+/// A matching item, where it is stored, and its tags.
+class ItemSearchResult {
+  const ItemSearchResult({
+    required this.item,
+    required this.locationPath,
+    this.tags = const [],
+  });
+
+  final Item item;
+
+  /// From the root down to the item's location; empty when the location
+  /// could not be found.
+  final List<Location> locationPath;
+  final List<Tag> tags;
+}
+
+enum SearchStatus { idle, loading, ready, error }
+
+/// Searches items by name or tag while the user types, with an optional
+/// tag filter.
+class SearchProvider extends ChangeNotifier {
+  SearchProvider(
+    this._itemRepository,
+    this._locationRepository,
+    this._tagRepository, {
+    this.debounce = defaultDebounce,
+  });
+
+  /// Waiting this long after the last keystroke avoids one query per letter.
+  static const Duration defaultDebounce = Duration(milliseconds: 300);
+
+  final ItemRepository _itemRepository;
+  final LocationRepository _locationRepository;
+  final TagRepository _tagRepository;
+  final Duration debounce;
+
+  SearchStatus _status = SearchStatus.idle;
+  String _query = '';
+  String? _selectedTagId;
+  List<Tag> _availableTags = const [];
+  List<ItemSearchResult> _results = const [];
+  String? _errorMessage;
+  Timer? _debounceTimer;
+  int _latestSearchId = 0;
+  bool _isDisposed = false;
+
+  SearchStatus get status => _status;
+
+  /// The trimmed query of the latest search.
+  String get query => _query;
+  String? get selectedTagId => _selectedTagId;
+  List<Tag> get availableTags => _availableTags;
+  List<ItemSearchResult> get results => _results;
+  String? get errorMessage => _errorMessage;
+
+  bool get hasActiveFilter => _selectedTagId != null;
+
+  Future<void> loadTags() async {
+    try {
+      _availableTags = await _tagRepository.getAllTags();
+      _notify();
+    } on Failure {
+      _availableTags = const [];
+    }
+  }
+
+  /// Searches [text] once the user stops typing for [debounce].
+  void updateQuery(String text) {
+    _debounceTimer?.cancel();
+    final query = text.trim();
+    if (query.isEmpty && _selectedTagId == null) {
+      _resetQuery();
+      return;
+    }
+    if (query == _query && _status != SearchStatus.error) return;
+    _debounceTimer = Timer(debounce, () => _search(query));
+  }
+
+  /// Searches [text] right away, e.g. when the keyboard's search key is used.
+  Future<void> searchNow(String text) {
+    _debounceTimer?.cancel();
+    final query = text.trim();
+    if (query.isEmpty && _selectedTagId == null) {
+      _resetQuery();
+      return Future.value();
+    }
+    return _search(query);
+  }
+
+  Future<void> selectTag(String? tagId) {
+    if (tagId == _selectedTagId) return Future.value();
+    _selectedTagId = tagId;
+    if (_query.isEmpty && tagId == null) {
+      _resetQuery();
+      return Future.value();
+    }
+    return _search(_query);
+  }
+
+  /// Runs the current query again, e.g. after items were changed elsewhere.
+  Future<void> refresh() async {
+    await loadTags();
+    if (_query.isNotEmpty || _selectedTagId != null) await _search(_query);
+  }
+
+  void clear() {
+    _debounceTimer?.cancel();
+    _latestSearchId++;
+    _query = '';
+    _selectedTagId = null;
+    _results = const [];
+    _errorMessage = null;
+    _status = SearchStatus.idle;
+    _notify();
+  }
+
+  void _resetQuery() {
+    _debounceTimer?.cancel();
+    _latestSearchId++;
+    _query = '';
+    _results = const [];
+    _errorMessage = null;
+    _status = SearchStatus.idle;
+    _notify();
+  }
+
+  Future<void> _search(String query) async {
+    final searchId = ++_latestSearchId;
+    _query = query;
+    _errorMessage = null;
+    _status = SearchStatus.loading;
+    _notify();
+
+    try {
+      final items = await _itemRepository.searchItems(
+        query,
+        tagId: _selectedTagId,
+      );
+      final ids = {for (final item in items) item.id};
+      final locationIds = {for (final item in items) item.locationId};
+      final paths = await _locationRepository.getLocationPaths(locationIds);
+      final tags = await _tagRepository.getTagsForItems(ids);
+      if (searchId != _latestSearchId) return;
+
+      _results = [
+        for (final item in items)
+          ItemSearchResult(
+            item: item,
+            locationPath: paths[item.locationId] ?? const [],
+            tags: tags[item.id] ?? const [],
+          ),
+      ];
+      _status = SearchStatus.ready;
+    } on Failure catch (failure) {
+      if (searchId != _latestSearchId) return;
+      _status = SearchStatus.error;
+      _errorMessage = failure.message;
+    }
+    _notify();
+  }
+
+  void _notify() {
+    if (!_isDisposed) notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _isDisposed = true;
+    _debounceTimer?.cancel();
+    super.dispose();
+  }
+}

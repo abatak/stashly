@@ -1,0 +1,25 @@
+---
+description: Flutter widget and UI rules for Stashly
+globs:
+  - "lib/**/*.dart"
+alwaysApply: true
+---
+
+# Widgets and UI
+
+* Keep widgets focused on presentation.
+* Do not put database, API, Firebase, or repository implementation logic inside widgets.
+* Prefer small composable widgets over very large widgets.
+* Extract widgets when they are reused, have a clear responsibility, or improve readability.
+* Do not extract meaningless tiny widgets only to reduce line count.
+* Reuse existing shared widgets before creating new ones.
+* Use ListView.builder or other lazy builders for large lists.
+* Avoid expensive operations inside build().
+* Avoid unnecessary setState calls.
+* Handle loading, success, empty, and error states where appropriate.
+* Empty states should clearly explain what the user can do next.
+* Buttons and interactive elements must provide appropriate feedback.
+* Keep navigation logic centralized through the application's router.
+* Do not hard-code repeated colors, typography, spacing, or dimensions when an existing design system value exists.
+* Follow the existing Figma/design specifications when implementing UI.
+* Preserve responsive behavior across supported screen sizes.

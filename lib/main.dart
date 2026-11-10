@@ -1,0 +1,71 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+
+import 'app/app.dart';
+import 'core/database/app_database.dart';
+import 'features/items/data/datasources/device_photo_picker.dart';
+import 'features/items/data/datasources/item_local_data_source.dart';
+import 'features/items/data/datasources/item_photo_local_data_source.dart';
+import 'features/items/data/repositories/item_repository_impl.dart';
+import 'features/items/data/services/platform_item_share.dart';
+import 'features/labels/data/pdf_label_printer.dart';
+import 'features/labels/presentation/scanner/camera_code_scanner.dart';
+import 'features/locations/data/datasources/location_local_data_source.dart';
+import 'features/locations/data/repositories/location_repository_impl.dart';
+import 'features/onboarding/data/onboarding_repository_impl.dart';
+import 'features/reminders/data/datasources/local_notification_service.dart';
+import 'features/reminders/data/datasources/reminder_local_data_source.dart';
+import 'features/reminders/data/repositories/reminder_repository_impl.dart';
+import 'features/reminders/domain/services/reminder_service.dart';
+import 'features/settings/data/locale_settings_repository_impl.dart';
+import 'features/settings/data/theme_settings_repository_impl.dart';
+import 'features/startup/data/repositories/app_startup_repository_impl.dart';
+import 'features/tags/data/datasources/tag_local_data_source.dart';
+import 'features/tags/data/repositories/tag_repository_impl.dart';
+import 'features/voice/data/device_speech_service.dart';
+
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  final appDatabase = AppDatabase();
+  final locationRepository = LocationRepositoryImpl(
+    LocationLocalDataSource(appDatabase),
+  );
+  final itemRepository = ItemRepositoryImpl(
+    ItemLocalDataSource(appDatabase),
+    photoDataSource: ItemPhotoLocalDataSource(),
+  );
+  final reminderRepository = ReminderRepositoryImpl(
+    ReminderLocalDataSource(appDatabase),
+  );
+  final tagRepository = TagRepositoryImpl(TagLocalDataSource(appDatabase));
+  final notificationService = LocalNotificationService();
+  // Not awaited: the app starts without waiting, and works if this fails.
+  unawaited(notificationService.initialize());
+
+  runApp(
+    StashlyApp(
+      startupRepository: AppStartupRepositoryImpl(appDatabase),
+      locationRepository: locationRepository,
+      itemRepository: itemRepository,
+      photoPicker: DevicePhotoPicker(),
+      reminderService: ReminderService(
+        reminderRepository,
+        itemRepository,
+        locationRepository,
+        notificationService,
+      ),
+      reminderRepository: reminderRepository,
+      tagRepository: tagRepository,
+      itemShare: PlatformItemShare(),
+      notificationService: notificationService,
+      themeSettingsRepository: ThemeSettingsRepositoryImpl(),
+      localeSettingsRepository: LocaleSettingsRepositoryImpl(),
+      onboardingRepository: OnboardingRepositoryImpl(),
+      speechService: DeviceSpeechService(),
+      codeScanner: CameraCodeScanner(),
+      labelPrinter: PdfLabelPrinter(),
+    ),
+  );
+}

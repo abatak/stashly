@@ -1,0 +1,649 @@
+{
+  "@@locale": "en",
+  "appTitle": "Stashly",
+  "settings": "Settings",
+  "appearance": "Appearance",
+  "language": "Language",
+  "search": "Search",
+  "locations": "Locations",
+  "items": "Items",
+  "item": "Item",
+  "yourSpace": "Your Space",
+  "recentlyAdded": "Recently added",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "themeSystemSubtitle": "Match the device appearance",
+  "themeLightSubtitle": "Soft light surfaces",
+  "themeDarkSubtitle": "Deep charcoal surfaces",
+  "resetOnboarding": "Reset onboarding",
+  "developmentOnly": "Development only",
+  "skip": "Skip",
+  "next": "Next",
+  "getStarted": "Get Started",
+  "skipOnboarding": "Skip onboarding",
+  "nextPage": "Next page",
+  "getStartedLabel": "Get started",
+  "onboardingRememberTitle": "Remember where everything is.",
+  "onboardingRememberDescription": "Keep track of your belongings and exactly where you put them.",
+  "onboardingRememberImageLabel": "Organized headphones, keys, camera, cables, and books in drawers and storage boxes",
+  "onboardingFindTitle": "Find it when you need it.",
+  "onboardingFindDescription": "Search your items, browse locations, and get straight to where they are stored.",
+  "onboardingFindImageLabel": "Search for HDMI Adapter with a location path through Home, Office, Desk, and Drawer 2",
+  "onboardingSpaceTitle": "Your things. Your space.",
+  "onboardingSpaceDescription": "Keep everything organized, easy to find, and always within reach.",
+  "onboardingSpaceImageLabel": "Your Space with 24 items, 8 locations, 5 favorites, and recently added camera, HDMI adapter, and keys",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "save": "Save",
+  "add": "Add",
+  "ok": "OK",
+  "remove": "Remove",
+  "tryAgain": "Try again",
+  "loading": "Loading",
+  "loadingEllipsis": "Loading…",
+  "notNow": "Not now",
+  "openSettings": "Open Settings",
+  "share": "Share",
+  "edit": "Edit",
+  "move": "Move",
+  "rename": "Rename",
+  "name": "Name",
+  "notes": "Notes",
+  "location": "Location",
+  "tags": "Tags",
+  "reminder": "Reminder",
+  "today": "Today",
+  "tomorrow": "Tomorrow",
+  "searchItems": "Search items",
+  "searchHint": "Enter an item name, location, or tag",
+  "clearSearch": "Clear search",
+  "searchYourItems": "Search your items",
+  "searchYourItemsMessage": "Search for an item or tag to find where you stored it.",
+  "noItemsFound": "No items found",
+  "tryAnotherTagOrSearch": "Try another tag or search.",
+  "tryDifferentSearchTerm": "Try a different search term.",
+  "searchDidNotWork": "Search didn’t work",
+  "searching": "Searching",
+  "allTags": "All",
+  "noLocationsYet": "No locations yet",
+  "noLocationsYetMessage": "Add a place like Home or Office to start organizing.",
+  "addLocation": "Add location",
+  "addItem": "Add item",
+  "activeRemindersOnly": "Active reminders only",
+  "nothingAddedYet": "Nothing added yet",
+  "startByAddingFirstItem": "Start by adding your first item.",
+  "couldNotLoadLocations": "Couldn’t load locations",
+  "couldNotLoadItems": "Couldn’t load items",
+  "couldNotLoadYourSpace": "Couldn’t load your space",
+  "couldNotLoadThisItem": "Couldn’t load this item",
+  "couldNotOpenThisItem": "Couldn’t open this item",
+  "couldNotStartNewItem": "Couldn’t start a new item",
+  "nothingInsideYetMessage": "Add an item stored here, or a smaller spot inside it like a shelf, drawer or box.",
+  "noSmallerSpots": "No smaller spots inside yet.",
+  "noItemsHereYet": "No items here yet. Add your first item to this location.",
+  "newLocation": "New location",
+  "renameLocation": "Rename location",
+  "locationNameHint": "e.g. Bedroom, Wardrobe, Top shelf",
+  "deleteLocationMessage": "This location is empty. This cannot be undone.",
+  "chooseALocation": "Choose a location",
+  "opensLocationPicker": "Opens the location picker",
+  "goUpToAllLocations": "Go up to all locations",
+  "upOneLevel": "Up one level",
+  "showAllLocations": "Show all locations",
+  "openLocationToChoose": "Open a location to choose it",
+  "createLocationFirst": "Create a location from the Locations screen first.",
+  "youCanStoreHere": "You can store the item right here.",
+  "searchThisLevel": "Search this level",
+  "searchThisLevelHint": "Office or Desk",
+  "noMatchingLocations": "No matching locations",
+  "noMatchingLocationsMessage": "Try another name, then tap a location to choose it.",
+  "opensThisLocation": "Opens this location",
+  "newItem": "New item",
+  "editItem": "Edit item",
+  "saveItem": "Save item",
+  "saveChanges": "Save changes",
+  "itemName": "Item name",
+  "itemNameHint": "e.g. HDMI adapter",
+  "notesOptional": "Notes (optional)",
+  "notesHint": "e.g. USB-C to HDMI",
+  "whatIsIt": "What is it?",
+  "whereIsIt": "Where is it?",
+  "shareItem": "Share item",
+  "deleteItemMessage": "This item will be removed from Stashly. This cannot be undone.",
+  "couldNotShareItem": "Stashly could not share this item.",
+  "added": "Added",
+  "lastUpdated": "Last updated",
+  "locationUnavailable": "Location unavailable",
+  "addPhoto": "Add photo",
+  "changePhoto": "Change photo",
+  "removePhoto": "Remove photo",
+  "takePhoto": "Take photo",
+  "chooseFromGallery": "Choose from gallery",
+  "photoNotFound": "Photo not found",
+  "updatingPhoto": "Updating photo",
+  "photoCannotBeShown": "This photo can’t be shown",
+  "removePhotoTitle": "Remove photo?",
+  "removePhotoMessage": "The photo will be deleted from Stashly. The item stays.",
+  "photoRemoved": "Photo removed.",
+  "photoAdded": "Photo added",
+  "addReminder": "Add reminder",
+  "editReminder": "Edit reminder",
+  "deleteReminder": "Delete reminder",
+  "removeReminder": "Remove reminder",
+  "noReminder": "No reminder",
+  "couldNotLoadReminder": "Couldn’t load the reminder.",
+  "removeReminderTitle": "Remove reminder?",
+  "removeReminderMessage": "You won’t be notified about this item.",
+  "reminderRemoved": "Reminder removed.",
+  "chooseTimeInFuture": "Choose a time in the future.",
+  "messageOptional": "Message (optional)",
+  "reminderMessageHint": "For example: Take it to the office",
+  "saveReminder": "Save reminder",
+  "stashlyReminder": "Stashly Reminder",
+  "shareLocationLabel": "Location:",
+  "shareNotesLabel": "Notes:",
+  "remindersChannel": "Reminders",
+  "remindersChannelDescription": "Reminders you set for your items.",
+  "startVoiceInput": "Start voice input",
+  "stopVoiceInput": "Stop voice input",
+  "processingVoiceInput": "Processing voice input",
+  "voiceInputUnavailable": "Voice input unavailable",
+  "microphonePermissionNeeded": "Microphone permission needed",
+  "voiceInputFailed": "Voice input failed",
+  "microphonePermissionTitle": "Microphone permission is required",
+  "microphonePermissionBody": "Voice input needs the microphone. You can keep typing instead.",
+  "listening": "Listening",
+  "listeningEllipsis": "Listening…",
+  "addTag": "Add tag",
+  "addTagHint": "e.g. cables",
+  "noTagsYet": "No tags yet",
+  "couldNotLoadTags": "Couldn’t load the tags.",
+  "somethingWentWrong": "Something went wrong.",
+  "couldNotOpenStorage": "Stashly could not open its local storage.",
+  "couldNotStartUp": "Stashly could not start up.",
+  "itemNoLongerExists": "This item no longer exists.",
+  "locationNoLongerExists": "This location no longer exists.",
+  "reminderNoLongerExists": "This reminder no longer exists.",
+  "enterItemName": "Enter a name for the item.",
+  "enterLocationName": "Enter a name for the location.",
+  "enterTagName": "Enter a tag name.",
+  "tagNameTooLong": "Tag names can be at most 32 characters.",
+  "tagAlreadyExists": "A tag with this name already exists.",
+  "selectedLocationGone": "The selected location no longer exists.",
+  "cannotMoveLocationInsideItself": "A location cannot be moved inside itself.",
+  "moveOrDeleteInsideFirst": "Move or delete everything inside this location first.",
+  "locationNameExistsHere": "A location with this name already exists here.",
+  "parentLocationGone": "The selected parent location no longer exists.",
+  "notificationsDisabled": "Notifications are disabled. Enable notifications in Settings to receive reminders.",
+  "cameraAccessRequired": "Camera access is required to take a photo. You can allow access in Settings or choose a photo from your gallery.",
+  "photoAccessRequired": "Photo access is required to choose a photo. You can allow access in Settings or take a photo instead.",
+  "noCameraAvailable": "No camera is available. Choose a photo from your gallery instead.",
+  "invalidImage": "This image can’t be used. Choose a different photo.",
+  "couldNotGetPhoto": "Stashly could not get the photo.",
+  "invalidPhotoFile": "This photo can’t be used. Choose a different one.",
+  "microphonePermissionMessage": "Microphone permission is required for voice input.",
+  "speechUnavailableMessage": "Voice input isn’t available on this device. You can still type.",
+  "speechFailedMessage": "Stashly couldn’t hear that. Try again or type instead.",
+  "remindersUnavailable": "Reminders aren’t available on this device right now.",
+  "couldNotUpdateReminderNotification": "Stashly could not update the reminder notification. Try again.",
+  "couldNotSaveItem": "Stashly could not save the item.",
+  "couldNotLoadItem": "Stashly could not load the item.",
+  "couldNotLoadItemsGeneric": "Stashly could not load the items.",
+  "couldNotSearchItems": "Stashly could not search your items.",
+  "couldNotMoveItem": "Stashly could not move the item.",
+  "couldNotDeleteItem": "Stashly could not delete the item.",
+  "couldNotSavePhoto": "Stashly could not save the photo.",
+  "couldNotLoadPhoto": "Stashly could not load the photo.",
+  "couldNotSaveLocation": "Stashly could not save the location.",
+  "couldNotLoadLocation": "Stashly could not load the location.",
+  "couldNotLoadLocationsGeneric": "Stashly could not load the locations.",
+  "couldNotDeleteLocation": "Stashly could not delete the location.",
+  "couldNotCheckLocationContents": "Stashly could not check what is in this location.",
+  "couldNotSaveTag": "Stashly could not save the tag.",
+  "couldNotLoadTagsGeneric": "Stashly could not load your tags.",
+  "couldNotLoadItemTags": "Stashly could not load the tags.",
+  "couldNotSaveTags": "Stashly could not save the tags.",
+  "couldNotRemoveTag": "Stashly could not remove the tag.",
+  "couldNotSaveReminder": "Stashly could not save the reminder.",
+  "couldNotLoadReminderGeneric": "Stashly could not load the reminder.",
+  "couldNotLoadReminders": "Stashly could not load your reminders.",
+  "couldNotRemoveReminder": "Stashly could not remove the reminder.",
+  "onboardingProgress": "Onboarding progress, step {step} of {total}",
+  "@onboardingProgress": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteNamed": "Delete “{name}”?",
+  "@deleteNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cannotDeleteNamed": "Can’t delete “{name}”",
+  "@cannotDeleteNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deletedNamed": "Deleted “{name}”.",
+  "@deletedNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "movedToNamed": "Moved to “{name}”.",
+  "@movedToNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "newLocationIn": "New location in {name}",
+  "@newLocationIn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingInsideNamed": "Nothing inside “{name}” yet",
+  "@nothingInsideNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noLocationsInsideNamed": "No locations inside “{name}”",
+  "@noLocationsInsideNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "storeInNamed": "Store in “{name}”",
+  "@storeInNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "goUpToNamed": "Go up to {name}",
+  "@goUpToNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "openNamed": "Open {name}",
+  "@openNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "optionsForNamed": "Options for {name}",
+  "@optionsForNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "renameNamed": "Rename {name}",
+  "@renameNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteNamedAction": "Delete {name}",
+  "@deleteNamedAction": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteItem": "Delete item",
+  "shareNamed": "Share {name}",
+  "@shareNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editNamed": "Edit {name}",
+  "@editNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "moveNamed": "Move {name}",
+  "@moveNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addPhotoOf": "Add photo of {name}",
+  "@addPhotoOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "photoOf": "Photo of {name}",
+  "@photoOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "photoOfIn": "Photo of {name} stored in {location}",
+  "@photoOfIn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "removeTagNamed": "Remove {name} tag",
+  "@removeTagNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rememberItem": "Remember: {name}",
+  "@rememberItem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationItem": "Item: {name}",
+  "@notificationItem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationLocation": "Location: {path}",
+  "@notificationLocation": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderSetFor": "Reminder set for {time}.",
+  "@reminderSetFor": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderPassed": "{time} (passed)",
+  "@reminderPassed": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderSemantics": "Reminder. {value}",
+  "@reminderSemantics": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderSemanticsWithMessage": "Reminder. {value}. {message}",
+  "@reminderSemanticsWithMessage": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "listeningWithText": "Listening, {text}",
+  "@listeningWithText": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "locationChoiceLabel": "{label}, {value}",
+  "@locationChoiceLabel": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "detailLabelValue": "{label}: {value}",
+  "@detailLabelValue": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "statCardLabel": "{value} {label}",
+  "@statCardLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "itemSemanticsLocation": "Location: {path}",
+  "@itemSemanticsLocation": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "itemSemanticsNotes": "Notes: {notes}",
+  "@itemSemanticsNotes": {
+    "placeholders": {
+      "notes": {
+        "type": "String"
+      }
+    }
+  },
+  "itemSemanticsTags": "Tags: {tags}",
+  "@itemSemanticsTags": {
+    "placeholders": {
+      "tags": {
+        "type": "String"
+      }
+    }
+  },
+  "itemSemanticsAdded": "Added {date}",
+  "@itemSemanticsAdded": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "contentsAnd": "{first} and {second}",
+  "@contentsAnd": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "locationNotEmptyBody": "It still contains {contents}. Move or delete them first, then try again.",
+  "@locationNotEmptyBody": {
+    "placeholders": {
+      "contents": {
+        "type": "String"
+      }
+    }
+  },
+  "itemCount": "{count, plural, one{1 item} other{{count} items}}",
+  "@itemCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "locationCount": "{count, plural, one{1 location} other{{count} locations}}",
+  "@locationCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reminderCount": "{count, plural, one{1 reminder} other{{count} reminders}}",
+  "@reminderCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statItems": "{count, plural, one{Item} other{Items}}",
+  "@statItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statLocations": "{count, plural, one{Location} other{Locations}}",
+  "@statLocations": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statReminders": "{count, plural, one{Reminder} other{Reminders}}",
+  "@statReminders": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "placeCount": "{count, plural, one{1 place} other{{count} places}}",
+  "@placeCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "locationsPlaces": "{count, plural, =0{Locations} one{Locations, 1 place} other{Locations, {count} places}}",
+  "@locationsPlaces": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchResultsFound": "{count, plural, one{1 result found} other{{count} results found}}",
+  "@searchResultsFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remindMeOn": "Remind me on",
+  "remindMeAt": "Remind me at",
+  "namedSelected": "{name} selected.",
+  "@namedSelected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "scanLabel": "Scan label",
+  "@scanLabel": {
+    "description": "Opens the QR scanner that finds a location from a printed label."
+  },
+  "scanHint": "Point the camera at a Stashly QR label",
+  "scanChecking": "Checking label…",
+  "scanNotStashlyTitle": "Not a Stashly label",
+  "scanNotStashlyMessage": "Only QR labels made in Stashly open a location. Try another label.",
+  "scanLocationMissingTitle": "This location no longer exists",
+  "scanLocationMissingMessage": "It was probably deleted after the label was printed.",
+  "scanErrorTitle": "Couldn’t open this label",
+  "cameraPermissionTitle": "Camera access needed",
+  "cameraPermissionBody": "Allow camera access in Settings to scan QR labels.",
+  "cameraUnavailableTitle": "Camera isn’t available",
+  "cameraUnavailableBody": "You can still find things with search or by browsing locations.",
+  "flashlight": "Flashlight",
+  "qrLabel": "QR label",
+  "@qrLabel": {
+    "description": "Action that shows the printable QR label for a location."
+  },
+  "qrLabelHint": "Print it and stick it on the box or shelf. Scanning it opens this location.",
+  "printLabel": "Print",
+  "shareLabelPdf": "Share PDF",
+  "labelCaption": "Scan with Stashly",
+  "@labelCaption": {
+    "description": "Short text printed under the QR code on a paper label."
+  },
+  "labelFailed": "Couldn’t create the label. Try again.",
+  "scanAgain": "Scan again"
+}

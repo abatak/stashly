@@ -1,0 +1,297 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
+
+import '../../../../core/accessibility/app_accessibility.dart';
+import '../../../../core/l10n/app_l10n.dart';
+import '../../../../core/l10n/localize_failure.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/widgets/status_message.dart';
+import '../../../voice/domain/services/speech_service.dart';
+import '../../../voice/presentation/widgets/voice_text_field.dart';
+import '../../domain/entities/location.dart';
+import '../../domain/repositories/location_repository.dart';
+import '../../domain/location_path_format.dart';
+import '../providers/location_list_provider.dart';
+
+/// Lets the user browse the location hierarchy and choose a location,
+/// starting at [initialLocationId] or at the root level.
+///
+/// Resolves to the path from the root down to the chosen location, or null
+/// when the sheet is dismissed.
+Future<List<Location>?> showLocationPicker(
+  BuildContext context, {
+  String? initialLocationId,
+}) {
+  return showModalBottomSheet<List<Location>>(
+    context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    builder: (context) => Padding(
+      // Keeps the confirm button above the keyboard while filtering.
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      child: FractionallySizedBox(
+        heightFactor: 0.85,
+        child: _LocationPicker(initialLocationId: initialLocationId),
+      ),
+    ),
+  );
+}
+
+class _LocationPicker extends StatefulWidget {
+  const _LocationPicker({required this.initialLocationId});
+
+  final String? initialLocationId;
+
+  @override
+  State<_LocationPicker> createState() => _LocationPickerState();
+}
+
+class _LocationPickerState extends State<_LocationPicker> {
+  late String? _currentId = widget.initialLocationId;
+
+  void _show(String? locationId) => setState(() => _currentId = locationId);
+
+  @override
+  Widget build(BuildContext context) {
+    return ChangeNotifierProvider(
+      key: ValueKey(_currentId),
+      create: (context) => LocationListProvider(
+        context.read<LocationRepository>(),
+        locationId: _currentId,
+      )..load(),
+      child: _PickerLevel(onShow: _show),
+    );
+  }
+}
+
+class _PickerLevel extends StatelessWidget {
+  const _PickerLevel({required this.onShow});
+
+  final ValueChanged<String?> onShow;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final status = context.select((LocationListProvider p) => p.status);
+    final path = context.select((LocationListProvider p) => p.path);
+    final textTheme = Theme.of(context).textTheme;
+    final current = path.isEmpty ? null : path.last;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(
+          child: CustomScrollView(
+            slivers: [
+              SliverToBoxAdapter(
+                child: ListTile(
+                  leading: current == null
+                      ? null
+                      : Semantics(
+                          button: true,
+                          label: path.length > 1
+                              ? l10n.goUpToNamed(path[path.length - 2].name)
+                              : l10n.goUpToAllLocations,
+                          excludeSemantics: true,
+                          child: IconButton(
+                            tooltip: l10n.upOneLevel,
+                            icon: const Icon(Icons.arrow_back),
+                            onPressed: () => onShow(current.parentId),
+                          ),
+                        ),
+                  title: Semantics(
+                    header: true,
+                    label: current == null
+                        ? l10n.chooseALocation
+                        : spokenPath(path.map((location) => location.name)),
+                    child: Text(
+                      current?.name ?? l10n.chooseALocation,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: textTheme.titleMedium,
+                    ),
+                  ),
+                  subtitle: path.length > 1
+                      ? ExcludeSemantics(
+                          child: Text(
+                            formatLocationPath(path),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: textTheme.bodySmall?.copyWith(
+                              color: AppColors.of(context).textSecondary,
+                            ),
+                          ),
+                        )
+                      : null,
+                ),
+              ),
+              const SliverToBoxAdapter(child: Divider(height: 1)),
+              switch (status) {
+                LocationListStatus.loading => SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.all(AppSpacing.lg),
+                    child: AccessibleProgress(label: l10n.loading),
+                  ),
+                ),
+                LocationListStatus.error => SliverToBoxAdapter(
+                  child: StatusMessage(
+                    icon: Icons.error_outline,
+                    title: l10n.couldNotLoadLocations,
+                    message: localizeMessage(
+                      l10n,
+                      context.read<LocationListProvider>().errorMessage,
+                    ),
+                    actionLabel: l10n.showAllLocations,
+                    onAction: () => onShow(null),
+                    isError: true,
+                  ),
+                ),
+                LocationListStatus.ready => _PickerChildren(
+                  key: ValueKey(
+                    context.read<LocationListProvider>().locationId,
+                  ),
+                  onOpen: onShow,
+                ),
+              },
+            ],
+          ),
+        ),
+        Padding(
+          padding: EdgeInsets.fromLTRB(
+            AppSpacing.md,
+            AppSpacing.sm,
+            AppSpacing.md,
+            AppSpacing.md + MediaQuery.paddingOf(context).bottom,
+          ),
+          child: FilledButton(
+            onPressed: current == null || status != LocationListStatus.ready
+                ? null
+                : () {
+                    unawaited(HapticFeedback.selectionClick());
+                    announceAction(context, l10n.namedSelected(current.name));
+                    Navigator.of(context).pop(path);
+                  },
+            child: Text(
+              current == null
+                  ? l10n.openLocationToChoose
+                  : l10n.storeInNamed(current.name),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _PickerChildren extends StatefulWidget {
+  const _PickerChildren({required this.onOpen, super.key});
+
+  final ValueChanged<String> onOpen;
+
+  @override
+  State<_PickerChildren> createState() => _PickerChildrenState();
+}
+
+class _PickerChildrenState extends State<_PickerChildren> {
+  final TextEditingController _filter = TextEditingController();
+
+  @override
+  void dispose() {
+    _filter.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final children = context.select((LocationListProvider p) => p.children);
+    final query = _filter.text.trim().toLowerCase();
+    final matches = query.isEmpty
+        ? children
+        : [
+            for (final location in children)
+              if (location.name.toLowerCase().contains(query)) location,
+          ];
+
+    if (children.isEmpty) {
+      final current = context.read<LocationListProvider>().currentLocation;
+      return SliverToBoxAdapter(
+        child: StatusMessage(
+          icon: Icons.place_outlined,
+          title: current == null
+              ? l10n.noLocationsYet
+              : l10n.noLocationsInsideNamed(current.name),
+          message: current == null
+              ? l10n.createLocationFirst
+              : l10n.youCanStoreHere,
+        ),
+      );
+    }
+
+    return SliverMainAxisGroup(
+      slivers: [
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.md,
+              AppSpacing.sm,
+              AppSpacing.md,
+              AppSpacing.sm,
+            ),
+            child: VoiceTextField(
+              controller: _filter,
+              listenKind: SpeechListenKind.search,
+              labelText: l10n.searchThisLevel,
+              hintText: l10n.searchThisLevelHint,
+              floatingLabelBehavior: FloatingLabelBehavior.never,
+              prefixIcon: const Icon(Icons.search),
+              textInputAction: TextInputAction.search,
+              onChanged: (_) => setState(() {}),
+            ),
+          ),
+        ),
+        if (matches.isEmpty)
+          SliverToBoxAdapter(
+            child: StatusMessage(
+              icon: Icons.search_off,
+              title: l10n.noMatchingLocations,
+              message: l10n.noMatchingLocationsMessage,
+            ),
+          )
+        else
+          SliverList.builder(
+            itemCount: matches.length,
+            itemBuilder: (context, index) {
+              final location = matches[index];
+              return Semantics(
+                button: true,
+                label: l10n.openNamed(location.name),
+                excludeSemantics: true,
+                child: ListTile(
+                  key: ValueKey(location.id),
+                  leading: const ExcludeSemantics(
+                    child: Icon(Icons.place_outlined),
+                  ),
+                  title: Text(
+                    location.name,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  trailing: const ExcludeSemantics(
+                    child: Icon(Icons.chevron_right),
+                  ),
+                  onTap: () => widget.onOpen(location.id),
+                ),
+              );
+            },
+          ),
+      ],
+    );
+  }
+}
