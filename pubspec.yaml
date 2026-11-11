@@ -64,6 +64,22 @@ dev_dependencies:
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
   sqflite_common_ffi: ^2.4.3
+  flutter_launcher_icons: ^0.14.4
+
+# App icon. Sources are drawn by tool/generate_app_icon.py; regenerate with
+# `dart run flutter_launcher_icons`.
+flutter_launcher_icons:
+  image_path: assets/icon/stashly_icon.png
+  android: true
+  min_sdk_android: 21
+  adaptive_icon_background: assets/icon/stashly_background.png
+  adaptive_icon_foreground: assets/icon/stashly_foreground.png
+  adaptive_icon_foreground_inset: 0
+  adaptive_icon_monochrome: assets/icon/stashly_monochrome.png
+  ios: true
+  remove_alpha_ios: true
+  image_path_ios_dark_transparent: assets/icon/stashly_ios_dark.png
+  image_path_ios_tinted_grayscale: assets/icon/stashly_ios_tinted.png
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
