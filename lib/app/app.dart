@@ -175,6 +175,7 @@ class _ThemedApp extends StatelessWidget {
     return ThemeTransition(
       builder: (context, revealing) => MaterialApp.router(
         title: 'Stashly',
+        debugShowCheckedModeBanner: false,
         theme: AppTheme.light,
         darkTheme: AppTheme.dark,
         themeMode: themeMode,
