@@ -1,6 +1,7 @@
 import '../../../../core/database/app_database.dart';
 import '../../domain/entities/location.dart';
 import '../../domain/entities/location_contents.dart';
+import '../../domain/entities/location_summary.dart';
 
 /// SQLite access for the `locations` table. Throws sqflite exceptions;
 /// the repository translates them into failures.
@@ -100,6 +101,41 @@ class LocationLocalDataSource {
       nextId = location.parentId;
     }
     return path.reversed.toList();
+  }
+
+  /// The children of [parentId] (root locations when null) with the items
+  /// anywhere inside each and their direct sub-locations, in one query.
+  Future<List<LocationSummary>> findChildSummaries(String? parentId) async {
+    final db = await _appDatabase.database;
+    final parentFilter = parentId == null
+        ? 'parent_id IS NULL'
+        : 'parent_id = ?';
+    final args = [?parentId, ?parentId];
+    final rows = await db.rawQuery('''
+      WITH RECURSIVE tree (top_id, id, depth) AS (
+        SELECT id, id, 0 FROM locations WHERE $parentFilter
+        UNION ALL
+        SELECT t.top_id, l.id, t.depth + 1
+        FROM locations l JOIN tree t ON l.parent_id = t.id
+        WHERE t.depth < $_maxPathDepth
+      )
+      SELECT l.id, l.name, l.parent_id, l.created_at, l.updated_at,
+        (SELECT COUNT(*) FROM locations c WHERE c.parent_id = l.id)
+          AS child_count,
+        (SELECT COUNT(*) FROM items i JOIN tree t ON i.location_id = t.id
+          WHERE t.top_id = l.id AND i.deleted_at IS NULL) AS item_count
+      FROM locations l
+      WHERE $parentFilter
+      ORDER BY $_orderBy
+      ''', args);
+    return [
+      for (final row in rows)
+        LocationSummary(
+          location: _fromRow(row),
+          itemCount: row['item_count']! as int,
+          childCount: row['child_count']! as int,
+        ),
+    ];
   }
 
   Future<LocationContents> countContents(String id) async {

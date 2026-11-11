@@ -1,4 +1,5 @@
 import '../entities/tag.dart';
+import '../entities/tag_usage.dart';
 
 /// Persistence contract for tags and their item assignments.
 abstract interface class TagRepository {
@@ -7,6 +8,9 @@ abstract interface class TagRepository {
 
   /// Every tag currently assigned to at least one item, by name.
   Future<List<Tag>> getAllTags();
+
+  /// The [limit] most used tags with their item counts.
+  Future<List<TagUsage>> getTagUsage({int limit = 12});
 
   Future<List<Tag>> getTagsForItem(String itemId);
 

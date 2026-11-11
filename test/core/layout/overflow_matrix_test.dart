@@ -52,6 +52,8 @@ final _lastErrors = <FlutterErrorDetails>[];
 const _locales = [
   LocalePreference.en,
   LocalePreference.de,
+  LocalePreference.fr,
+  LocalePreference.hr,
   LocalePreference.ru,
   LocalePreference.ja,
 ];
@@ -61,6 +63,7 @@ void main() {
   late String shelfId;
   late String itemId;
   late String ladderId;
+  late String garageId;
 
   setUp(() async {
     appDatabase = createInMemoryAppDatabase();
@@ -109,6 +112,7 @@ void main() {
       locationId: shelf.id,
     )).id;
     shelfId = shelf.id;
+    garageId = garage.id;
     itemId = item.id;
   });
 
@@ -214,17 +218,18 @@ void main() {
           final tag = '${locale.name} ${device.name} ${scale}x';
           expectNoOverflow(tester, '$tag home');
 
-          // Side menu over the home tab.
-          await tester.tap(find.byIcon(Icons.menu_rounded));
+          // Home scrolled to its end: places and recent items.
+          await tester.drag(
+            find.byType(Scrollable).first,
+            const Offset(0, -2000),
+          );
           await tester.pumpAndSettle();
-          expectNoOverflow(tester, '$tag side menu');
-          tester
-              .state<ScaffoldState>(find.byType(Scaffold).first)
-              .closeDrawer();
-          await tester.pumpAndSettle();
+          expectNoOverflow(tester, '$tag home scrolled');
 
           final routes = <String, String>{
             'location': AppRoutes.locationPath(shelfId),
+            'garage with sub-locations': AppRoutes.locationPath(garageId),
+            'photo search': AppRoutes.search,
             'item details': AppRoutes.itemPath(itemId),
             'edit item': AppRoutes.editItemPath(itemId),
             'new item': AppRoutes.newItemPath(locationId: shelfId),
@@ -305,5 +310,47 @@ void main() {
         }
       });
     }
+  }
+
+  for (final device in _devices) {
+    testWidgets('no overflow in empty states on ${device.name}', (
+      tester,
+    ) async {
+      final empty = createInMemoryAppDatabase();
+      addTearDown(empty.close);
+      for (final scale in _textScales) {
+        await configure(tester, device, scale);
+        for (final locale in _locales) {
+          await tester.pumpWidget(
+            buildTestApp(
+              empty,
+              localeSettingsRepository: InMemoryLocaleSettingsRepository(
+                locale,
+              ),
+              key: UniqueKey(),
+            ),
+          );
+          await tester.pumpAndSettle();
+          final tag = '${locale.name} ${device.name} ${scale}x empty';
+          expectNoOverflow(tester, '$tag home');
+          for (final entry in {
+            'places': AppRoutes.locations,
+            'search': AppRoutes.search,
+            'history': AppRoutes.history,
+          }.entries) {
+            await go(tester, entry.value);
+            expectNoOverflow(tester, '$tag ${entry.key}');
+          }
+          // The Places tab scrolled down to the room templates.
+          await go(tester, AppRoutes.locations);
+          await tester.drag(
+            find.byType(Scrollable).last,
+            const Offset(0, -2000),
+          );
+          await tester.pumpAndSettle();
+          expectNoOverflow(tester, '$tag room templates');
+        }
+      }
+    });
   }
 }

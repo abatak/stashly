@@ -63,3 +63,38 @@ String formatTime(DateTime date, {Locale? locale}) {
     return DateFormat.jm('en').format(local);
   }
 }
+
+/// Weekday, day and month, for example "Wednesday, 11 November".
+String formatWeekdayDate(DateTime date, {Locale? locale}) {
+  final local = date.toLocal();
+  final name = locale == null ? 'en' : _localeName(locale);
+  _ensureDateSymbols(name);
+  try {
+    return DateFormat.MMMMEEEEd(name).format(local);
+  } on Object {
+    _ensureDateSymbols('en');
+    return DateFormat.MMMMEEEEd('en').format(local);
+  }
+}
+
+/// How long ago [date] was, as short as a list row needs: "now", "5m",
+/// "2h", "3d", then the date.
+String formatAge(
+  DateTime date, {
+  required DateTime now,
+  required AppLocalizations l10n,
+  Locale? locale,
+}) {
+  final age = now.difference(date.toLocal());
+  if (age.inMinutes < 1) return l10n.ageNow;
+  if (age.inHours < 1) return l10n.ageMinutes(age.inMinutes);
+  if (age.inDays < 1) return l10n.ageHours(age.inHours);
+  if (age.inDays < 7) return l10n.ageDays(age.inDays);
+  final name = locale == null ? 'en' : _localeName(locale);
+  _ensureDateSymbols(name);
+  try {
+    return DateFormat.MMMd(name).format(date.toLocal());
+  } on Object {
+    return formatDate(date, locale: locale);
+  }
+}

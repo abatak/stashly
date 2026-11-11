@@ -5,6 +5,7 @@ import '../../../../core/database/record_metadata.dart';
 import '../../../../core/error/failures.dart';
 import '../../domain/entities/tag.dart';
 import '../../domain/repositories/tag_repository.dart';
+import '../../domain/entities/tag_usage.dart';
 import '../datasources/tag_local_data_source.dart';
 
 class TagRepositoryImpl implements TagRepository {
@@ -36,6 +37,13 @@ class TagRepositoryImpl implements TagRepository {
   @override
   Future<List<Tag>> getAllTags() => guardDatabaseCall(
     _dataSource.findAll,
+    logName: _logName,
+    failureMessage: 'Stashly could not load your tags.',
+  );
+
+  @override
+  Future<List<TagUsage>> getTagUsage({int limit = 12}) => guardDatabaseCall(
+    () => _dataSource.findUsage(limit: limit),
     logName: _logName,
     failureMessage: 'Stashly could not load your tags.',
   );

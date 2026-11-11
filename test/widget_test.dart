@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stashly/core/database/app_database.dart';
 import 'package:stashly/core/error/failures.dart';
+import 'package:stashly/app/shell/app_navigation_bar.dart';
+import 'package:stashly/features/home/presentation/pages/home_page.dart';
 
 import 'helpers/test_app.dart';
 import 'helpers/test_database.dart';
@@ -16,12 +18,12 @@ void main() {
     await tester.pumpWidget(buildTestApp(appDatabase));
     await tester.pumpAndSettle();
 
-    expect(find.text('Stashly'), findsOneWidget);
-    expect(find.text('Quick actions'), findsOneWidget);
-    expect(find.byType(NavigationDestination), findsNWidgets(3));
+    expect(find.byType(HomePage), findsOneWidget);
+    expect(find.text('Your spaces'), findsOneWidget);
+    expect(find.byType(AppNavigationBar), findsOneWidget);
 
     await openLocationsTab(tester);
-    expect(find.text('No locations yet'), findsOneWidget);
+    expect(find.text('Map out your home'), findsOneWidget);
   });
 
   testWidgets('shows a retry action when startup fails', (tester) async {

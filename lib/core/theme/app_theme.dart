@@ -5,10 +5,14 @@ import 'package:flutter/services.dart';
 
 import 'app_colors.dart';
 import 'app_spacing.dart';
+import 'app_text_theme.dart';
 
 /// Central [ThemeData] for Stashly. Widgets should read colors and type
 /// from the theme rather than branching on light or dark mode.
 abstract final class AppTheme {
+  /// Bundled heading font, see pubspec.yaml.
+  static const String displayFont = 'PlusJakartaSans';
+
   static ThemeData get light => _cached(Brightness.light);
 
   static ThemeData get dark => _cached(Brightness.dark);
@@ -28,15 +32,16 @@ abstract final class AppTheme {
       brightness: brightness,
       primary: colors.primary,
       onPrimary: colors.onPrimary,
-      secondary: colors.secondary,
-      onSecondary: colors.onSecondary,
+      secondary: colors.violet,
+      onSecondary: colors.onPrimary,
       surface: colors.surface,
       onSurface: colors.textPrimary,
       onSurfaceVariant: colors.textSecondary,
       error: colors.error,
       onError: colors.onError,
-      outline: colors.divider,
-      outlineVariant: colors.glassBorder,
+      outline: colors.line,
+      outlineVariant: colors.line,
+      surfaceContainerHighest: colors.raised,
     );
 
     // San Francisco on iOS, Roboto on Android.
@@ -48,13 +53,15 @@ abstract final class AppTheme {
         ? typography.black
         : typography.white;
 
-    final textTheme = _refine(
+    final textTheme = refineTextTheme(
       baseText,
       cupertino: isCupertino,
     ).apply(bodyColor: colors.textPrimary, displayColor: colors.textPrimary);
 
-    final radius = BorderRadius.circular(AppSpacing.radiusLg);
-    final controlShape = RoundedRectangleBorder(borderRadius: radius);
+    final fieldRadius = BorderRadius.circular(AppSpacing.radiusField);
+    final controlShape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(AppSpacing.radiusTile),
+    );
 
     return ThemeData(
       useMaterial3: true,
@@ -75,9 +82,9 @@ abstract final class AppTheme {
       highlightColor: isCupertino
           ? colors.primary.withValues(alpha: 0.10)
           : null,
-      scaffoldBackgroundColor: Colors.transparent,
+      scaffoldBackgroundColor: colors.background,
       canvasColor: colors.background,
-      dividerColor: colors.divider,
+      dividerColor: colors.line,
       textTheme: textTheme,
       iconTheme: IconThemeData(color: colors.textSecondary),
       iconButtonTheme: IconButtonThemeData(
@@ -119,7 +126,7 @@ abstract final class AppTheme {
         style: OutlinedButton.styleFrom(
           minimumSize: const Size(0, 44),
           foregroundColor: colors.textPrimary,
-          side: BorderSide(color: colors.glassBorder),
+          side: BorderSide(color: colors.line),
           shape: controlShape,
         ),
       ),
@@ -140,7 +147,7 @@ abstract final class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: colors.glassFill,
+        fillColor: colors.surface,
         hintStyle: textTheme.bodyLarge?.copyWith(color: colors.textSecondary),
         labelStyle: textTheme.bodyMedium?.copyWith(color: colors.textSecondary),
         contentPadding: const EdgeInsets.symmetric(
@@ -148,23 +155,23 @@ abstract final class AppTheme {
           vertical: AppSpacing.md,
         ),
         border: OutlineInputBorder(
-          borderRadius: radius,
-          borderSide: BorderSide(color: colors.glassBorder),
+          borderRadius: fieldRadius,
+          borderSide: BorderSide(color: colors.line),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: radius,
-          borderSide: BorderSide(color: colors.glassBorder),
+          borderRadius: fieldRadius,
+          borderSide: BorderSide(color: colors.line),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: radius,
+          borderRadius: fieldRadius,
           borderSide: BorderSide(color: colors.primary, width: 1.5),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: radius,
+          borderRadius: fieldRadius,
           borderSide: BorderSide(color: colors.error),
         ),
         focusedErrorBorder: OutlineInputBorder(
-          borderRadius: radius,
+          borderRadius: fieldRadius,
           borderSide: BorderSide(color: colors.error, width: 1.5),
         ),
       ),
@@ -199,7 +206,7 @@ abstract final class AppTheme {
           borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
         ),
       ),
-      dividerTheme: DividerThemeData(color: colors.divider, space: 1),
+      dividerTheme: DividerThemeData(color: colors.line, space: 1),
       progressIndicatorTheme: ProgressIndicatorThemeData(color: colors.primary),
       // The glass fill and top edge come from AppNavigationBar.
       navigationBarTheme: NavigationBarThemeData(
@@ -239,54 +246,6 @@ abstract final class AppTheme {
           ),
         ),
       ),
-    );
-  }
-
-  /// Slightly heavier titles and tighter large type for a calmer hierarchy.
-  ///
-  /// On iOS the Material letter spacing (tuned for Roboto) makes San
-  /// Francisco look loose, so it is reset to the system default.
-  static TextTheme _refine(TextTheme textTheme, {required bool cupertino}) {
-    const normal = TextStyle(letterSpacing: 0);
-    final base = cupertino
-        ? textTheme.merge(
-            const TextTheme(
-              displayLarge: normal,
-              displayMedium: normal,
-              displaySmall: normal,
-              headlineLarge: normal,
-              headlineMedium: normal,
-              headlineSmall: normal,
-              titleLarge: normal,
-              titleMedium: normal,
-              titleSmall: normal,
-              bodyLarge: normal,
-              bodyMedium: normal,
-              bodySmall: normal,
-              labelLarge: normal,
-              labelMedium: normal,
-              labelSmall: normal,
-            ),
-          )
-        : textTheme;
-    return base.copyWith(
-      headlineMedium: base.headlineMedium?.copyWith(
-        fontWeight: FontWeight.w700,
-        letterSpacing: -0.4,
-      ),
-      headlineSmall: base.headlineSmall?.copyWith(
-        fontWeight: FontWeight.w700,
-        letterSpacing: -0.2,
-      ),
-      titleLarge: base.titleLarge?.copyWith(
-        fontWeight: FontWeight.w600,
-        letterSpacing: -0.2,
-      ),
-      titleMedium: base.titleMedium?.copyWith(fontWeight: FontWeight.w600),
-      titleSmall: base.titleSmall?.copyWith(fontWeight: FontWeight.w600),
-      labelLarge: base.labelLarge?.copyWith(fontWeight: FontWeight.w600),
-      bodyLarge: base.bodyLarge?.copyWith(height: 1.4),
-      bodyMedium: base.bodyMedium?.copyWith(height: 1.4),
     );
   }
 }

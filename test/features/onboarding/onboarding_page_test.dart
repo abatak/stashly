@@ -3,6 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:stashly/core/database/app_database.dart';
 import 'package:stashly/features/onboarding/presentation/pages/onboarding_page.dart';
 import 'package:stashly/features/settings/domain/theme_preference.dart';
+import 'package:stashly/features/home/presentation/pages/home_page.dart';
+import 'package:stashly/features/onboarding/presentation/widgets/onboarding_scenes.dart';
 
 import '../../helpers/test_app.dart';
 import '../../helpers/test_database.dart';
@@ -56,7 +58,7 @@ void main() {
     expect(find.text('Skip'), findsOneWidget);
     expect(find.text('Next'), findsOneWidget);
     expect(progressOf(tester), closeTo(1 / 3, 0.02));
-    expect(find.text('Stashly'), findsNothing);
+    expect(find.byType(HomePage), findsNothing);
   });
 
   testWidgets('completed onboarding opens the main app', (tester) async {
@@ -64,7 +66,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(OnboardingPage), findsNothing);
-    expect(find.text('Stashly'), findsOneWidget);
+    expect(find.byType(HomePage), findsOneWidget);
   });
 
   testWidgets('Next walks through all three screens', (tester) async {
@@ -130,7 +132,7 @@ void main() {
 
     expect(onboarding.completed, isTrue);
     expect(find.byType(OnboardingPage), findsNothing);
-    expect(find.text('Stashly'), findsOneWidget);
+    expect(find.byType(HomePage), findsOneWidget);
 
     await tester.pumpWidget(
       buildTestApp(
@@ -141,7 +143,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.byType(OnboardingPage), findsNothing);
-    expect(find.text('Stashly'), findsOneWidget);
+    expect(find.byType(HomePage), findsOneWidget);
   });
 
   testWidgets('Get Started marks onboarding complete and opens the app', (
@@ -159,7 +161,7 @@ void main() {
 
     expect(onboarding.completed, isTrue);
     expect(find.byType(OnboardingPage), findsNothing);
-    expect(find.text('Stashly'), findsOneWidget);
+    expect(find.byType(HomePage), findsOneWidget);
 
     await tester.pumpWidget(
       buildTestApp(
@@ -233,14 +235,12 @@ void main() {
   testWidgets('illustrations keep their aspect ratio', (tester) async {
     await pumpOnboarding(tester);
 
-    // The frame has the artwork's own 4:3 shape, so filling it neither
-    // distorts the picture nor leaves empty bands around it.
-    final image = tester.widget<Image>(find.byType(Image).first);
-    expect(image.fit, BoxFit.cover);
+    // The frame has the scene's own 4:3 shape, so the scene fills it
+    // without empty bands around it.
     final frame = tester.getSize(
       find
           .ancestor(
-            of: find.byType(Image).first,
+            of: find.byType(OnboardingSceneView).first,
             matching: find.byType(ClipRRect),
           )
           .first,

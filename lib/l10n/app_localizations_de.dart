@@ -37,9 +37,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get yourSpace => 'Ihr Bereich';
 
   @override
-  String get recentlyAdded => 'Zuletzt hinzugefügt';
-
-  @override
   String get themeSystem => 'System';
 
   @override
@@ -84,7 +81,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get onboardingRememberImageLabel =>
-      'Kopfhörer, Schlüssel, Kamera, Kabel und Bücher in Schubladen und Boxen';
+      'Eine Winterjacke zu Hause, im Schlafzimmerschrank im oberen Fach';
 
   @override
   String get onboardingFindTitle => 'Finden Sie es, wenn Sie es brauchen.';
@@ -95,7 +92,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get onboardingFindImageLabel =>
-      'Suche nach HDMI-Adapter über Zuhause, Büro, Schreibtisch und Schublade 2';
+      'Die Suche nach dem Reisepass zeigt: Büro, Schreibtisch, obere Schublade';
 
   @override
   String get onboardingSpaceTitle => 'Ihre Dinge. Ihr Bereich.';
@@ -106,7 +103,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get onboardingSpaceImageLabel =>
-      'Ihr Bereich mit 24 Gegenständen, 8 Orten, 5 Favoriten sowie Kamera, HDMI-Adapter und Schlüssel';
+      'Eine Übersicht mit Sachen, Orten, verliehenen und vermissten Dingen sowie Karten für Schlafzimmer und Garage';
 
   @override
   String get cancel => 'Abbrechen';
@@ -207,23 +204,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get searching => 'Suche läuft';
 
   @override
-  String get allTags => 'Alle';
-
-  @override
   String get noLocationsYet => 'Noch keine Orte';
-
-  @override
-  String get noLocationsYetMessage =>
-      'Fügen Sie einen Ort wie Zuhause oder Büro hinzu.';
 
   @override
   String get addLocation => 'Ort hinzufügen';
 
   @override
   String get addItem => 'Gegenstand hinzufügen';
-
-  @override
-  String get activeRemindersOnly => 'Nur aktive Erinnerungen';
 
   @override
   String get nothingAddedYet => 'Noch nichts hinzugefügt';
@@ -919,28 +906,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String statLocations(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Orte',
-      one: 'Ort',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String statReminders(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Erinnerungen',
-      one: 'Erinnerung',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String placeCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1444,9 +1409,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get home => 'Start';
 
   @override
-  String get openMenu => 'Menü öffnen';
-
-  @override
   String get greetingMorning => 'Guten Morgen';
 
   @override
@@ -1454,22 +1416,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get greetingEvening => 'Guten Abend';
-
-  @override
-  String get homeTagline =>
-      'Alles, was dir gehört – genau dort, wo du es gelassen hast.';
-
-  @override
-  String get quickActions => 'Schnellaktionen';
-
-  @override
-  String get quickAddHint => 'Foto, Name und Ort';
-
-  @override
-  String get scanLabelHint => 'Box über ihr QR-Etikett öffnen';
-
-  @override
-  String get historyHint => 'Jede Bewegung und Ausleihe';
 
   @override
   String get noActivityYet => 'Noch nichts passiert';
@@ -1483,4 +1429,185 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get activityInTrash => 'Im Papierkorb';
+
+  @override
+  String get navHome => 'Start';
+
+  @override
+  String get navSearch => 'Suche';
+
+  @override
+  String get navPlaces => 'Orte';
+
+  @override
+  String get navHistory => 'Verlauf';
+
+  @override
+  String get stashAnItem => 'Etwas verstauen';
+
+  @override
+  String get ageNow => 'jetzt';
+
+  @override
+  String ageMinutes(int count) {
+    return '$count Min.';
+  }
+
+  @override
+  String ageHours(int count) {
+    return '$count Std.';
+  }
+
+  @override
+  String ageDays(int count) {
+    return '$count T.';
+  }
+
+  @override
+  String get homeSearchHint => 'Schlüssel, Kabel, Pass finden …';
+
+  @override
+  String get stashAnItemHint => 'Foto, Name, Ort';
+
+  @override
+  String get scanLabelShort => 'Box öffnen';
+
+  @override
+  String get statItemsShort => 'Sachen';
+
+  @override
+  String get statPlacesShort => 'Orte';
+
+  @override
+  String get statLentShort => 'Verliehen';
+
+  @override
+  String get statMissingShort => 'Vermisst';
+
+  @override
+  String get yourSpaces => 'Deine Bereiche';
+
+  @override
+  String get seeAll => 'Alle';
+
+  @override
+  String spaceSummary(String items, String spots) {
+    return '$items · $spots';
+  }
+
+  @override
+  String spotCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Plätze',
+      one: '1 Platz',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recentlyStashed => 'Zuletzt verstaut';
+
+  @override
+  String get addFirstPlace => 'Ersten Ort anlegen';
+
+  @override
+  String get addFirstPlaceHint =>
+      'Räume, Schränke und Kisten werden zu Adressen für deine Sachen.';
+
+  @override
+  String get roomBedroom => 'Schlafzimmer';
+
+  @override
+  String get roomLivingRoom => 'Wohnzimmer';
+
+  @override
+  String get roomKitchen => 'Küche';
+
+  @override
+  String get roomGarage => 'Garage';
+
+  @override
+  String get roomOffice => 'Büro';
+
+  @override
+  String get roomStorage => 'Abstellraum';
+
+  @override
+  String get settingsTooltip => 'Einstellungen';
+
+  @override
+  String get filterAll => 'Alle';
+
+  @override
+  String get filterHasPhoto => 'Mit Foto';
+
+  @override
+  String get recentSearches => 'Zuletzt gesucht';
+
+  @override
+  String get clearRecentSearches => 'Löschen';
+
+  @override
+  String removeRecentSearch(String query) {
+    return '„$query“ aus dem Verlauf entfernen';
+  }
+
+  @override
+  String get browseByTag => 'Nach Schlagwort';
+
+  @override
+  String get needsAttention => 'Braucht Aufmerksamkeit';
+
+  @override
+  String lentToUntil(String person, String date) {
+    return 'Verliehen an $person · bis $date';
+  }
+
+  @override
+  String missingLastIn(String place) {
+    return 'Vermisst · zuletzt in $place';
+  }
+
+  @override
+  String get placesSubtitle => 'Wo deine Sachen wohnen';
+
+  @override
+  String get exampleSpot => 'Kleiderschrank · Oberes Fach';
+
+  @override
+  String get mapOutYourHome => 'Plane dein Zuhause';
+
+  @override
+  String get mapOutYourHomeMessage =>
+      'Orte enthalten Räume, Räume enthalten Plätze – so bekommt jede Sache eine genaue Adresse, unter der du sie wiederfindest.';
+
+  @override
+  String get startWithARoom => 'Mit einem Raum beginnen';
+
+  @override
+  String get addARoom => 'Raum hinzufügen';
+
+  @override
+  String addRoomNamed(String name) {
+    return '$name hinzufügen';
+  }
+
+  @override
+  String get customLocation => 'Eigener Ort';
+
+  @override
+  String addedNamed(String name) {
+    return '„$name“ hinzugefügt.';
+  }
+
+  @override
+  String get exampleItemJacket => 'Winterjacke';
+
+  @override
+  String get exampleItemPassport => 'Reisepass';
+
+  @override
+  String get exampleFindPath => 'Büro → Schreibtisch → Obere Schublade';
 }

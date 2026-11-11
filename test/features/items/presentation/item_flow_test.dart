@@ -139,8 +139,8 @@ void main() {
 
     await tapAndSettle(tester, findLocationNamed('Office'));
 
-    // The section header, plus the label of the Locations tab.
-    expect(find.text('Locations'), findsNWidgets(2));
+    // The section header; the tab itself is called Places.
+    expect(find.text('Locations'), findsOneWidget);
     expect(find.text('Desk'), findsOneWidget);
     expect(find.text('Items'), findsOneWidget);
     expect(find.text('Printer Cable'), findsOneWidget);

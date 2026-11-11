@@ -26,8 +26,14 @@ void main() {
     await openLocationsTab(tester);
   }
 
+  /// The header button on the Places tab, or the section button inside a
+  /// location.
   Future<void> addLocation(WidgetTester tester, String name) async {
-    await tapAndSettle(tester, find.text('Add location'));
+    final header = find.byTooltip('Add location');
+    await tapAndSettle(
+      tester,
+      header.evaluate().isNotEmpty ? header : find.text('Add location'),
+    );
     await tester.enterText(find.byType(TextField), name);
     await tapAndSettle(tester, find.widgetWithText(FilledButton, 'Add'));
   }
@@ -48,9 +54,34 @@ void main() {
   testWidgets('shows an empty root level with an add action', (tester) async {
     await pumpApp(tester);
 
-    expect(find.byTooltip('Open menu'), findsOneWidget);
-    expect(find.text('No locations yet'), findsOneWidget);
-    expect(find.text('Add location'), findsOneWidget);
+    expect(find.text('Map out your home'), findsOneWidget);
+    expect(find.text('Start with a room'), findsOneWidget);
+    expect(find.byTooltip('Add location'), findsOneWidget);
+    expect(find.text('Custom location'), findsOneWidget);
+  });
+
+  testWidgets('a room template adds that room in one tap', (tester) async {
+    await pumpApp(tester);
+
+    await tapAndSettle(tester, find.bySemanticsLabel('Add Bedroom'));
+
+    expect(find.text('Added “Bedroom”.'), findsOneWidget);
+    expect(findLocationNamed('Bedroom'), findsOneWidget);
+    expect(find.text('Add a room'), findsOneWidget);
+    expect(find.bySemanticsLabel('Add Bedroom'), findsNothing);
+    expect((await repository.getChildLocations(null)).map((l) => l.name), [
+      'Bedroom',
+    ]);
+  });
+
+  testWidgets('custom location asks for a name', (tester) async {
+    await pumpApp(tester);
+
+    await tapAndSettle(tester, find.text('Custom location'));
+    await tester.enterText(find.byType(TextField), 'Attic');
+    await tapAndSettle(tester, find.widgetWithText(FilledButton, 'Add'));
+
+    expect(findLocationNamed('Attic'), findsOneWidget);
   });
 
   testWidgets('builds and navigates a nested hierarchy', (tester) async {
@@ -81,7 +112,7 @@ void main() {
     expect(find.text('Bedroom'), findsOneWidget);
 
     await goBack(tester);
-    expect(find.byTooltip('Open menu'), findsOneWidget);
+    expect(find.byType(BackButton), findsNothing);
     expect(findLocationNamed('Home'), findsOneWidget);
   });
 
@@ -131,7 +162,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Deleted “Garage”.'), findsOneWidget);
-    expect(find.text('No locations yet'), findsOneWidget);
+    expect(find.text('Map out your home'), findsOneWidget);
   });
 
   testWidgets('explains why a location with sub-locations stays', (
@@ -144,7 +175,13 @@ void main() {
     await openMenuAction(tester, 'Home', 'Delete');
 
     expect(find.text('Can’t delete “Home”'), findsOneWidget);
-    expect(find.textContaining('1 location'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(Dialog),
+        matching: find.textContaining('1 location'),
+      ),
+      findsOneWidget,
+    );
 
     await tester.tap(find.text('OK'));
     await tester.pumpAndSettle();
@@ -160,6 +197,12 @@ void main() {
     await openMenuAction(tester, 'Drawer', 'Delete');
 
     expect(find.text('Can’t delete “Drawer”'), findsOneWidget);
-    expect(find.textContaining('1 item'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(Dialog),
+        matching: find.textContaining('1 item'),
+      ),
+      findsOneWidget,
+    );
   });
 }

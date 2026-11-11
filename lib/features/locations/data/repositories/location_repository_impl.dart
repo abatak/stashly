@@ -6,6 +6,7 @@ import '../../../../core/error/failures.dart';
 import '../../domain/entities/location.dart';
 import '../../domain/entities/location_contents.dart';
 import '../../domain/repositories/location_repository.dart';
+import '../../domain/entities/location_summary.dart';
 import '../datasources/location_local_data_source.dart';
 
 class LocationRepositoryImpl implements LocationRepository {
@@ -57,6 +58,14 @@ class LocationRepositoryImpl implements LocationRepository {
   Future<List<Location>> getChildLocations(String? parentId) =>
       guardDatabaseCall(
         () => _dataSource.findChildren(parentId),
+        logName: _logName,
+        failureMessage: 'Stashly could not load the locations.',
+      );
+
+  @override
+  Future<List<LocationSummary>> getChildSummaries(String? parentId) =>
+      guardDatabaseCall(
+        () => _dataSource.findChildSummaries(parentId),
         logName: _logName,
         failureMessage: 'Stashly could not load the locations.',
       );

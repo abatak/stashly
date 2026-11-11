@@ -2,28 +2,33 @@ import 'package:flutter/material.dart';
 
 /// Semantic colors for the current theme. Widgets should read these through
 /// [AppColors.of] or [ThemeData.colorScheme], never by checking light/dark.
+///
+/// Every accent has a soft tint for the rounded icon tiles behind it.
 class AppColors extends ThemeExtension<AppColors> {
   const AppColors({
     required this.primary,
     required this.onPrimary,
-    required this.secondary,
-    required this.onSecondary,
+    required this.primarySoft,
     required this.background,
     required this.surface,
+    required this.raised,
+    required this.line,
     required this.textPrimary,
     required this.textSecondary,
     required this.error,
     required this.onError,
+    required this.errorSoft,
     required this.success,
+    required this.successSoft,
     required this.warning,
-    required this.divider,
+    required this.warningSoft,
+    required this.violet,
+    required this.violetSoft,
     required this.scrim,
-    required this.glassFill,
-    required this.glassBorder,
-    required this.gradientBegin,
-    required this.gradientEnd,
-    required this.shadowColor,
-    required this.canvasGlow,
+    required this.navFill,
+    required this.cardShadowColor,
+    required this.navShadowColor,
+    required this.fabShadowColor,
   });
 
   static AppColors of(BuildContext context) {
@@ -32,168 +37,207 @@ class AppColors extends ThemeExtension<AppColors> {
     return colors!;
   }
 
+  /// Teal accent: the main action, the selected tab, links.
   final Color primary;
   final Color onPrimary;
-  final Color secondary;
-  final Color onSecondary;
+  final Color primarySoft;
+
+  /// The page behind everything.
   final Color background;
+
+  /// Cards, sheets, fields.
   final Color surface;
+
+  /// A step above [surface]: icon tiles and thumbnails inside cards.
+  final Color raised;
+
+  /// Card edges and dividers.
+  final Color line;
   final Color textPrimary;
   final Color textSecondary;
+
+  /// Errors and missing items (coral).
   final Color error;
   final Color onError;
+  final Color errorSoft;
   final Color success;
+  final Color successSoft;
+
+  /// Lent items (amber).
   final Color warning;
-  final Color divider;
+  final Color warningSoft;
+
+  /// A fourth accent for room tiles.
+  final Color violet;
+  final Color violetSoft;
   final Color scrim;
-  final Color glassFill;
-  final Color glassBorder;
-  final Color gradientBegin;
-  final Color gradientEnd;
-  final Color shadowColor;
 
-  /// Soft accent light in the top corner of the canvas.
-  final Color canvasGlow;
+  /// The floating navigation bar.
+  final Color navFill;
+  final Color cardShadowColor;
+  final Color navShadowColor;
+  final Color fabShadowColor;
 
-  LinearGradient get canvasGradient => LinearGradient(
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-    colors: [gradientBegin, gradientEnd],
-  );
-
-  /// Accent glow layered over [canvasGradient]; it fades out well before
-  /// the content area so text contrast is unaffected.
-  RadialGradient get canvasGlowGradient => RadialGradient(
-    center: const Alignment(0.9, -1.05),
-    radius: 1.1,
-    colors: [canvasGlow, canvasGlow.withValues(alpha: 0)],
-  );
-
-  List<BoxShadow> get glassShadow => [
-    BoxShadow(color: shadowColor, blurRadius: 20, offset: const Offset(0, 8)),
+  /// A hairline lift for cards in light mode; dark cards sit flat.
+  List<BoxShadow> get cardShadow => [
+    BoxShadow(
+      color: cardShadowColor,
+      blurRadius: 2,
+      offset: const Offset(0, 1),
+    ),
   ];
 
-  /// Airy morning light: cool off-white canvas, deep teal accent (AA on
-  /// white), bright white glass with a fine edge.
+  List<BoxShadow> get navShadow => [
+    BoxShadow(
+      color: navShadowColor,
+      blurRadius: 30,
+      offset: const Offset(0, 10),
+    ),
+  ];
+
+  List<BoxShadow> get fabShadow => [
+    BoxShadow(
+      color: fabShadowColor,
+      blurRadius: 16,
+      offset: const Offset(0, 6),
+    ),
+  ];
+
+  /// Cool off-white page, white cards, deep teal accent (AA on white).
   static const light = AppColors(
-    primary: Color(0xFF0E7483),
+    primary: Color(0xFF087680),
     onPrimary: Color(0xFFFFFFFF),
-    secondary: Color(0xFF566373),
-    onSecondary: Color(0xFFFFFFFF),
-    background: Color(0xFFF3F6F9),
+    primarySoft: Color(0xFFDDF1F2),
+    background: Color(0xFFF3F6F6),
     surface: Color(0xFFFFFFFF),
-    textPrimary: Color(0xFF0F1B26),
-    textSecondary: Color(0xFF566373),
-    error: Color(0xFFB42318),
+    raised: Color(0xFFEAF0F1),
+    line: Color(0xFFDCE5E7),
+    textPrimary: Color(0xFF0E1A1C),
+    textSecondary: Color(0xFF55676C),
+    error: Color(0xFFB23A2C),
     onError: Color(0xFFFFFFFF),
-    success: Color(0xFF2B7A46),
-    warning: Color(0xFFA3540A),
-    divider: Color(0xFFD9E1E8),
+    errorSoft: Color(0xFFFBE4E0),
+    success: Color(0xFF1D7546),
+    successSoft: Color(0xFFDDF2E5),
+    warning: Color(0xFF8F5208),
+    warningSoft: Color(0xFFFBEFD9),
+    violet: Color(0xFF5B48C2),
+    violetSoft: Color(0xFFECE8FD),
     scrim: Color(0x52000000),
-    glassFill: Color(0xEBFFFFFF),
-    glassBorder: Color(0x140F1B26),
-    gradientBegin: Color(0xFFF8FAFC),
-    gradientEnd: Color(0xFFE5EDF2),
-    shadowColor: Color(0x120C1A27),
-    canvasGlow: Color(0x2E3CC7D6),
+    navFill: Color(0xF5FFFFFF),
+    cardShadowColor: Color(0x0D0E1A1C),
+    navShadowColor: Color(0x1F0E1A1C),
+    fabShadowColor: Color(0x4D087680),
   );
 
-  /// Calm midnight: deep blue-black canvas, luminous teal accent, smoky
-  /// translucent glass.
+  /// Deep green-black page, luminous teal accent.
   static const dark = AppColors(
-    primary: Color(0xFF52D4E3),
-    onPrimary: Color(0xFF04232A),
-    secondary: Color(0xFF97A5B4),
-    onSecondary: Color(0xFF0A1016),
-    background: Color(0xFF0A1016),
-    surface: Color(0xFF151E28),
-    textPrimary: Color(0xFFEDF2F7),
-    textSecondary: Color(0xFF97A5B4),
-    error: Color(0xFFFF8A80),
+    primary: Color(0xFF5ED3DB),
+    onPrimary: Color(0xFF05292C),
+    primarySoft: Color(0x245ED3DB),
+    background: Color(0xFF0D1416),
+    surface: Color(0xFF151E21),
+    raised: Color(0xFF1E2A2E),
+    line: Color(0xFF25333A),
+    textPrimary: Color(0xFFEAF1F2),
+    textSecondary: Color(0xFF97A8AD),
+    error: Color(0xFFFF8E7E),
     onError: Color(0xFF3B0A0A),
-    success: Color(0xFF7DCEA0),
-    warning: Color(0xFFFFC46B),
-    divider: Color(0xFF24303D),
+    errorSoft: Color(0x26FF8E7E),
+    success: Color(0xFF72D49B),
+    successSoft: Color(0x2672D49B),
+    warning: Color(0xFFF2B85B),
+    warningSoft: Color(0x26F2B85B),
+    violet: Color(0xFFB4A7FF),
+    violetSoft: Color(0x26B4A7FF),
     scrim: Color(0x80000000),
-    glassFill: Color(0x17FFFFFF),
-    glassBorder: Color(0x1FFFFFFF),
-    gradientBegin: Color(0xFF111B26),
-    gradientEnd: Color(0xFF070B10),
-    shadowColor: Color(0x73000000),
-    canvasGlow: Color(0x2952D4E3),
+    navFill: Color(0xF0151E21),
+    cardShadowColor: Color(0x00000000),
+    navShadowColor: Color(0x73000000),
+    fabShadowColor: Color(0x475ED3DB),
   );
 
   @override
   AppColors copyWith({
     Color? primary,
     Color? onPrimary,
-    Color? secondary,
-    Color? onSecondary,
+    Color? primarySoft,
     Color? background,
     Color? surface,
+    Color? raised,
+    Color? line,
     Color? textPrimary,
     Color? textSecondary,
     Color? error,
     Color? onError,
+    Color? errorSoft,
     Color? success,
+    Color? successSoft,
     Color? warning,
-    Color? divider,
+    Color? warningSoft,
+    Color? violet,
+    Color? violetSoft,
     Color? scrim,
-    Color? glassFill,
-    Color? glassBorder,
-    Color? gradientBegin,
-    Color? gradientEnd,
-    Color? shadowColor,
-    Color? canvasGlow,
+    Color? navFill,
+    Color? cardShadowColor,
+    Color? navShadowColor,
+    Color? fabShadowColor,
   }) {
     return AppColors(
       primary: primary ?? this.primary,
       onPrimary: onPrimary ?? this.onPrimary,
-      secondary: secondary ?? this.secondary,
-      onSecondary: onSecondary ?? this.onSecondary,
+      primarySoft: primarySoft ?? this.primarySoft,
       background: background ?? this.background,
       surface: surface ?? this.surface,
+      raised: raised ?? this.raised,
+      line: line ?? this.line,
       textPrimary: textPrimary ?? this.textPrimary,
       textSecondary: textSecondary ?? this.textSecondary,
       error: error ?? this.error,
       onError: onError ?? this.onError,
+      errorSoft: errorSoft ?? this.errorSoft,
       success: success ?? this.success,
+      successSoft: successSoft ?? this.successSoft,
       warning: warning ?? this.warning,
-      divider: divider ?? this.divider,
+      warningSoft: warningSoft ?? this.warningSoft,
+      violet: violet ?? this.violet,
+      violetSoft: violetSoft ?? this.violetSoft,
       scrim: scrim ?? this.scrim,
-      glassFill: glassFill ?? this.glassFill,
-      glassBorder: glassBorder ?? this.glassBorder,
-      gradientBegin: gradientBegin ?? this.gradientBegin,
-      gradientEnd: gradientEnd ?? this.gradientEnd,
-      shadowColor: shadowColor ?? this.shadowColor,
-      canvasGlow: canvasGlow ?? this.canvasGlow,
+      navFill: navFill ?? this.navFill,
+      cardShadowColor: cardShadowColor ?? this.cardShadowColor,
+      navShadowColor: navShadowColor ?? this.navShadowColor,
+      fabShadowColor: fabShadowColor ?? this.fabShadowColor,
     );
   }
 
   @override
   AppColors lerp(ThemeExtension<AppColors>? other, double t) {
     if (other is! AppColors) return this;
+    Color mix(Color a, Color b) => Color.lerp(a, b, t)!;
     return AppColors(
-      primary: Color.lerp(primary, other.primary, t)!,
-      onPrimary: Color.lerp(onPrimary, other.onPrimary, t)!,
-      secondary: Color.lerp(secondary, other.secondary, t)!,
-      onSecondary: Color.lerp(onSecondary, other.onSecondary, t)!,
-      background: Color.lerp(background, other.background, t)!,
-      surface: Color.lerp(surface, other.surface, t)!,
-      textPrimary: Color.lerp(textPrimary, other.textPrimary, t)!,
-      textSecondary: Color.lerp(textSecondary, other.textSecondary, t)!,
-      error: Color.lerp(error, other.error, t)!,
-      onError: Color.lerp(onError, other.onError, t)!,
-      success: Color.lerp(success, other.success, t)!,
-      warning: Color.lerp(warning, other.warning, t)!,
-      divider: Color.lerp(divider, other.divider, t)!,
-      scrim: Color.lerp(scrim, other.scrim, t)!,
-      glassFill: Color.lerp(glassFill, other.glassFill, t)!,
-      glassBorder: Color.lerp(glassBorder, other.glassBorder, t)!,
-      gradientBegin: Color.lerp(gradientBegin, other.gradientBegin, t)!,
-      gradientEnd: Color.lerp(gradientEnd, other.gradientEnd, t)!,
-      shadowColor: Color.lerp(shadowColor, other.shadowColor, t)!,
-      canvasGlow: Color.lerp(canvasGlow, other.canvasGlow, t)!,
+      primary: mix(primary, other.primary),
+      onPrimary: mix(onPrimary, other.onPrimary),
+      primarySoft: mix(primarySoft, other.primarySoft),
+      background: mix(background, other.background),
+      surface: mix(surface, other.surface),
+      raised: mix(raised, other.raised),
+      line: mix(line, other.line),
+      textPrimary: mix(textPrimary, other.textPrimary),
+      textSecondary: mix(textSecondary, other.textSecondary),
+      error: mix(error, other.error),
+      onError: mix(onError, other.onError),
+      errorSoft: mix(errorSoft, other.errorSoft),
+      success: mix(success, other.success),
+      successSoft: mix(successSoft, other.successSoft),
+      warning: mix(warning, other.warning),
+      warningSoft: mix(warningSoft, other.warningSoft),
+      violet: mix(violet, other.violet),
+      violetSoft: mix(violetSoft, other.violetSoft),
+      scrim: mix(scrim, other.scrim),
+      navFill: mix(navFill, other.navFill),
+      cardShadowColor: mix(cardShadowColor, other.cardShadowColor),
+      navShadowColor: mix(navShadowColor, other.navShadowColor),
+      fabShadowColor: mix(fabShadowColor, other.fabShadowColor),
     );
   }
 }

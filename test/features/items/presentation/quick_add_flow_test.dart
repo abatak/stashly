@@ -33,7 +33,7 @@ void main() {
     await tester.pumpWidget(buildTestApp(appDatabase));
     await tester.pumpAndSettle();
 
-    expect(find.text('Your Space'), findsOneWidget);
+    expect(find.text('Your spaces'), findsOneWidget);
     expect(find.text('Nothing added yet'), findsOneWidget);
 
     await openQuickAdd(tester);
@@ -61,10 +61,11 @@ void main() {
     await tapAndSettle(tester, find.text('Save item'));
 
     expect(find.text('HDMI Adapter'), findsOneWidget);
-    // Back on Home, the new item leads "Recently added" with its place.
-    expect(find.text('Office'), findsOneWidget);
-    expect(find.textContaining('#electronics'), findsWidgets);
-    expect(find.text('1'), findsWidgets);
+    // Back on Home, the new item leads "Recently stashed" with its place,
+    // and the Office card counts it.
+    expect(find.text('Office'), findsWidgets);
+    expect(find.text('1 item'), findsOneWidget);
+    expect(find.bySemanticsLabel('1 item'), findsOneWidget);
 
     final saved = (await items.getAllItems()).single;
     expect(saved.notes, 'USB-C to HDMI');

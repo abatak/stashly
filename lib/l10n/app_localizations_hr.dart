@@ -37,9 +37,6 @@ class AppLocalizationsHr extends AppLocalizations {
   String get yourSpace => 'Vaš prostor';
 
   @override
-  String get recentlyAdded => 'Nedavno dodano';
-
-  @override
   String get themeSystem => 'Sustav';
 
   @override
@@ -84,7 +81,7 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get onboardingRememberImageLabel =>
-      'Složene slušalice, ključevi, kamera, kabeli i knjige u ladicama i kutijama';
+      'Zimska jakna spremljena kod kuće, u ormaru spavaće sobe na gornjoj polici';
 
   @override
   String get onboardingFindTitle => 'Pronađite to kad zatreba.';
@@ -95,7 +92,7 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get onboardingFindImageLabel =>
-      'Pretraživanje HDMI adaptera uz putanju Dom, Ured, Stol i Ladica 2';
+      'Pretraga putovnice pokazuje da je u uredu, u stolu, u gornjoj ladici';
 
   @override
   String get onboardingSpaceTitle => 'Vaše stvari. Vaš prostor.';
@@ -106,7 +103,7 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get onboardingSpaceImageLabel =>
-      'Vaš prostor: 24 stavke, 8 lokacija, 5 favorita te nedavno dodani kamera, HDMI adapter i ključevi';
+      'Pregled s brojem stvari, mjesta, posuđenih i nestalih stvari te karticama za spavaću sobu i garažu';
 
   @override
   String get cancel => 'Odustani';
@@ -207,23 +204,13 @@ class AppLocalizationsHr extends AppLocalizations {
   String get searching => 'Pretraživanje';
 
   @override
-  String get allTags => 'Sve';
-
-  @override
   String get noLocationsYet => 'Još nema lokacija';
-
-  @override
-  String get noLocationsYetMessage =>
-      'Dodajte mjesto poput Doma ili Ureda da biste počeli slagati.';
 
   @override
   String get addLocation => 'Dodaj lokaciju';
 
   @override
   String get addItem => 'Dodaj stavku';
-
-  @override
-  String get activeRemindersOnly => 'Samo aktivni podsjetnici';
 
   @override
   String get nothingAddedYet => 'Još ništa nije dodano';
@@ -913,30 +900,6 @@ class AppLocalizationsHr extends AppLocalizations {
   }
 
   @override
-  String statLocations(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Lokacija',
-      few: 'Lokacije',
-      one: 'Lokacija',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String statReminders(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Podsjetnika',
-      few: 'Podsjetnika',
-      one: 'Podsjetnik',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String placeCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1441,9 +1404,6 @@ class AppLocalizationsHr extends AppLocalizations {
   String get home => 'Početna';
 
   @override
-  String get openMenu => 'Otvori izbornik';
-
-  @override
   String get greetingMorning => 'Dobro jutro';
 
   @override
@@ -1451,21 +1411,6 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get greetingEvening => 'Dobra večer';
-
-  @override
-  String get homeTagline => 'Sve tvoje stvari, točno gdje si ih ostavio.';
-
-  @override
-  String get quickActions => 'Brze radnje';
-
-  @override
-  String get quickAddHint => 'Fotografija, naziv i mjesto';
-
-  @override
-  String get scanLabelHint => 'Otvori kutiju preko QR oznake';
-
-  @override
-  String get historyHint => 'Sva premještanja i posudbe';
 
   @override
   String get noActivityYet => 'Još se ništa nije dogodilo';
@@ -1479,4 +1424,186 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get activityInTrash => 'U košu';
+
+  @override
+  String get navHome => 'Početna';
+
+  @override
+  String get navSearch => 'Traži';
+
+  @override
+  String get navPlaces => 'Mjesta';
+
+  @override
+  String get navHistory => 'Povijest';
+
+  @override
+  String get stashAnItem => 'Spremi stvar';
+
+  @override
+  String get ageNow => 'sad';
+
+  @override
+  String ageMinutes(int count) {
+    return '$count min';
+  }
+
+  @override
+  String ageHours(int count) {
+    return '$count h';
+  }
+
+  @override
+  String ageDays(int count) {
+    return '$count d';
+  }
+
+  @override
+  String get homeSearchHint => 'Ključevi, kabeli, putovnica…';
+
+  @override
+  String get stashAnItemHint => 'Slikaj, nazovi, spremi';
+
+  @override
+  String get scanLabelShort => 'Otvori kutiju';
+
+  @override
+  String get statItemsShort => 'Stvari';
+
+  @override
+  String get statPlacesShort => 'Mjesta';
+
+  @override
+  String get statLentShort => 'Posuđeno';
+
+  @override
+  String get statMissingShort => 'Nestalo';
+
+  @override
+  String get yourSpaces => 'Tvoji prostori';
+
+  @override
+  String get seeAll => 'Sve';
+
+  @override
+  String spaceSummary(String items, String spots) {
+    return '$items · $spots';
+  }
+
+  @override
+  String spotCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mjesta',
+      few: '$count mjesta',
+      one: '1 mjesto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recentlyStashed => 'Nedavno spremljeno';
+
+  @override
+  String get addFirstPlace => 'Dodaj prvo mjesto';
+
+  @override
+  String get addFirstPlaceHint =>
+      'Sobe, ormari i kutije postaju adrese tvojih stvari.';
+
+  @override
+  String get roomBedroom => 'Spavaća soba';
+
+  @override
+  String get roomLivingRoom => 'Dnevni boravak';
+
+  @override
+  String get roomKitchen => 'Kuhinja';
+
+  @override
+  String get roomGarage => 'Garaža';
+
+  @override
+  String get roomOffice => 'Ured';
+
+  @override
+  String get roomStorage => 'Spremište';
+
+  @override
+  String get settingsTooltip => 'Postavke';
+
+  @override
+  String get filterAll => 'Sve';
+
+  @override
+  String get filterHasPhoto => 'Ima fotografiju';
+
+  @override
+  String get recentSearches => 'Nedavno';
+
+  @override
+  String get clearRecentSearches => 'Očisti';
+
+  @override
+  String removeRecentSearch(String query) {
+    return 'Ukloni „$query” iz nedavnih';
+  }
+
+  @override
+  String get browseByTag => 'Pregled po oznaci';
+
+  @override
+  String get needsAttention => 'Treba pažnju';
+
+  @override
+  String lentToUntil(String person, String date) {
+    return 'Posuđeno: $person · do $date';
+  }
+
+  @override
+  String missingLastIn(String place) {
+    return 'Nestalo · zadnje u: $place';
+  }
+
+  @override
+  String get placesSubtitle => 'Gdje žive tvoje stvari';
+
+  @override
+  String get exampleSpot => 'Ormar · Gornja polica';
+
+  @override
+  String get mapOutYourHome => 'Složi kartu svog doma';
+
+  @override
+  String get mapOutYourHomeMessage =>
+      'Mjesta sadrže sobe, sobe sadrže kutke – pa svaka stvar dobije točnu adresu na kojoj je opet nađeš.';
+
+  @override
+  String get startWithARoom => 'Počni sa sobom';
+
+  @override
+  String get addARoom => 'Dodaj sobu';
+
+  @override
+  String addRoomNamed(String name) {
+    return 'Dodaj: $name';
+  }
+
+  @override
+  String get customLocation => 'Vlastito mjesto';
+
+  @override
+  String addedNamed(String name) {
+    return 'Dodano: „$name”.';
+  }
+
+  @override
+  String get exampleItemJacket => 'Zimska jakna';
+
+  @override
+  String get exampleItemPassport => 'Putovnica';
+
+  @override
+  String get exampleFindPath => 'Ured → Stol → Gornja ladica';
 }

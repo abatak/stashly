@@ -1,27 +1,32 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../app/router/app_routes.dart';
-import '../../../../app/shell/app_shell.dart';
 import '../../../../core/accessibility/app_accessibility.dart';
 import '../../../../core/l10n/app_l10n.dart';
 import '../../../../core/l10n/localize_failure.dart';
 import '../../../../core/state/reload_on_data_changes.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/widgets/glass_input.dart';
+import '../../../../core/widgets/page_sections.dart';
 import '../../../../core/widgets/status_message.dart';
 import '../../../items/domain/entities/item.dart';
 import '../../../items/domain/repositories/item_photo_repository.dart';
 import '../../../items/domain/repositories/item_repository.dart';
 import '../../../locations/domain/repositories/location_repository.dart';
 import '../../../tags/domain/repositories/tag_repository.dart';
-import '../../../tags/presentation/widgets/tag_chips.dart';
 import '../../../voice/domain/services/speech_service.dart';
 import '../../../voice/presentation/providers/voice_input_controller.dart';
 import '../../../voice/presentation/widgets/voice_input_button.dart';
 import '../../../voice/presentation/widgets/voice_text_field.dart';
+import '../../domain/recent_searches.dart';
+import '../providers/search_discover_provider.dart';
 import '../providers/search_provider.dart';
+import '../widgets/search_discover_view.dart';
+import '../widgets/search_field.dart';
+import '../widgets/search_filter_bar.dart';
 import '../widgets/search_result_tile.dart';
 
 class SearchPage extends StatefulWidget {
@@ -35,8 +40,22 @@ class SearchPage extends StatefulWidget {
 }
 
 class _SearchPageState extends State<SearchPage> {
+  /// Below this much height (a short screen with the keyboard up) the large
+  /// title and the filters are left out.
+  static const double _roomyHeight = 420;
+
   final TextEditingController _query = TextEditingController();
   final FocusNode _focusNode = FocusNode();
+
+  /// Puts a recent search back in the field and runs it.
+  void _searchAgain(BuildContext context, String query) {
+    _query.value = TextEditingValue(
+      text: query,
+      selection: TextSelection.collapsed(offset: query.length),
+    );
+    context.read<SearchProvider>().searchNow(query);
+    context.read<SearchDiscoverProvider>().remember(query);
+  }
 
   @override
   void dispose() {
@@ -61,6 +80,14 @@ class _SearchPageState extends State<SearchPage> {
                 ..selectStatus(widget.initialStatus),
         ),
         ChangeNotifierProvider(
+          create: (context) => SearchDiscoverProvider(
+            context.read<RecentSearchRepository>(),
+            context.read<ItemRepository>(),
+            context.read<LocationRepository>(),
+            context.read<TagRepository>(),
+          )..load(),
+        ),
+        ChangeNotifierProvider(
           create: (context) {
             final search = context.read<SearchProvider>();
             return VoiceInputController(
@@ -80,103 +107,68 @@ class _SearchPageState extends State<SearchPage> {
       ],
       // Undo after deleting from a result, or a restored backup.
       child: ReloadOnDataChanges(
-        onChanged: (context) => context.read<SearchProvider>().refresh(),
-        child: Scaffold(
-          appBar: AppBar(
-            leading: const AppDrawerButton(),
-            title: Text(context.l10n.search),
-          ),
-          body: Column(
-            children: [
-              // The field lives in the body, not in a fixed-height app bar,
-              // so it can grow with large text.
-              // A status shortcut from home shows its results first, so the
-              // keyboard stays down.
-              _SearchField(
-                controller: _query,
-                focusNode: _focusNode,
-                autofocus: widget.initialStatus == null,
-              ),
-              const Expanded(child: _SearchBody()),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _SearchField extends StatelessWidget {
-  const _SearchField({
-    required this.controller,
-    required this.focusNode,
-    required this.autofocus,
-  });
-
-  final TextEditingController controller;
-  final FocusNode focusNode;
-  final bool autofocus;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final provider = context.read<SearchProvider>();
-    final voice = context.read<VoiceInputController>();
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.md,
-        0,
-        AppSpacing.md,
-        AppSpacing.sm,
-      ),
-      child: GlassInput(
-        controller: controller,
-        focusNode: focusNode,
-        autofocus: autofocus,
-        textInputAction: TextInputAction.search,
-        labelText: l10n.searchItems,
-        hintText: l10n.searchHint,
-        floatingLabelBehavior: FloatingLabelBehavior.never,
-        prefixIcon: const ExcludeSemantics(child: Icon(Icons.search)),
-        suffixIconConstraints: const BoxConstraints(
-          minHeight: 48,
-          minWidth: 48,
-        ),
-        suffixIcon: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            VoiceInputButton(controller: voice),
-            ValueListenableBuilder<TextEditingValue>(
-              valueListenable: controller,
-              builder: (context, value, _) => value.text.isEmpty
-                  ? const SizedBox.shrink()
-                  : IconButton(
-                      tooltip: l10n.clearSearch,
-                      icon: const Icon(Icons.clear),
-                      onPressed: () {
-                        controller.clear();
-                        provider.clear();
-                        focusNode.requestFocus();
-                      },
+        onChanged: (context) {
+          context.read<SearchProvider>().refresh();
+          context.read<SearchDiscoverProvider>().load();
+        },
+        child: Builder(
+          builder: (context) => Scaffold(
+            body: LayoutBuilder(
+              builder: (context, constraints) {
+                final roomy = constraints.maxHeight >= _roomyHeight;
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    // On short screens with the keyboard up the tab bar already
+                    // says where we are, and filters can wait until typing is
+                    // done; the space goes to the results.
+                    if (roomy) ...[
+                      TabHeader(title: context.l10n.search),
+                      const SizedBox(height: AppSpacing.md),
+                    ] else
+                      SizedBox(
+                        height:
+                            MediaQuery.paddingOf(context).top + AppSpacing.sm,
+                      ),
+                    // In the body so it grows with large text; a status shortcut
+                    // from home keeps the keyboard down.
+                    SearchField(
+                      controller: _query,
+                      focusNode: _focusNode,
+                      autofocus: widget.initialStatus == null,
                     ),
+                    if (roomy) ...[
+                      const SizedBox(height: AppSpacing.md - 2),
+                      const SearchFilterBar(),
+                    ],
+                    const SizedBox(height: AppSpacing.sm),
+                    Expanded(
+                      child: _SearchBody(
+                        onSearchAgain: (query) => _searchAgain(context, query),
+                      ),
+                    ),
+                  ],
+                );
+              },
             ),
-          ],
+          ),
         ),
-        onChanged: provider.updateQuery,
-        onSubmitted: provider.searchNow,
       ),
     );
   }
 }
 
 class _SearchBody extends StatelessWidget {
-  const _SearchBody();
+  const _SearchBody({required this.onSearchAgain});
+
+  final ValueChanged<String> onSearchAgain;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final status = context.select((SearchProvider p) => p.status);
     final results = context.select((SearchProvider p) => p.results);
+    final hasFilter = context.select((SearchProvider p) => p.hasActiveFilter);
 
     return Column(
       children: [
@@ -205,8 +197,13 @@ class _SearchBody extends StatelessWidget {
           child: AnimatedSwitcher(
             duration: motionAware(context, AppSpacing.fade),
             child: KeyedSubtree(
-              key: ValueKey(_switchKey(status, results)),
-              child: _body(context, status, results),
+              key: ValueKey(_switchKey(status, results, hasFilter)),
+              child: status == SearchStatus.idle && !hasFilter
+                  ? SearchDiscoverView(
+                      onSearchAgain: onSearchAgain,
+                      onOpenItem: (item) => _openItem(context, item.id),
+                    )
+                  : _body(context, status, results),
             ),
           ),
         ),
@@ -219,9 +216,10 @@ class _SearchBody extends StatelessWidget {
   static String _switchKey(
     SearchStatus status,
     List<ItemSearchResult> results,
+    bool hasFilter,
   ) {
     if (results.isNotEmpty) return 'results-${results.length}';
-    return '${status.name}-empty';
+    return '${status.name}-empty-$hasFilter';
   }
 
   Widget _body(
@@ -230,12 +228,7 @@ class _SearchBody extends StatelessWidget {
     List<ItemSearchResult> results,
   ) {
     final l10n = context.l10n;
-    final tags = context.select((SearchProvider p) => p.availableTags);
-    final selectedTagId = context.select((SearchProvider p) => p.selectedTagId);
-    final selectedStatus = context.select(
-      (SearchProvider p) => p.selectedStatus,
-    );
-    final hasFilter = selectedTagId != null || selectedStatus != null;
+    final hasFilter = context.select((SearchProvider p) => p.hasActiveFilter);
 
     final content = switch (status) {
       SearchStatus.idle => StatusMessage(
@@ -291,63 +284,17 @@ class _SearchBody extends StatelessWidget {
       ),
     };
 
-    final search = context.read<SearchProvider>();
-    return Column(
-      children: [
-        // Sized by its chips, so large text is never clipped.
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.md,
-            vertical: AppSpacing.xs,
-          ),
-          child: Row(
-            children: [
-              for (final status in const [ItemStatus.lent, ItemStatus.missing])
-                Padding(
-                  padding: const EdgeInsets.only(right: AppSpacing.sm),
-                  child: TagNameChip(
-                    l10n.itemStatus(status.storageValue),
-                    hashed: false,
-                    selected: selectedStatus == status,
-                    onTap: () => search.selectStatus(
-                      selectedStatus == status ? null : status,
-                    ),
-                  ),
-                ),
-              if (tags.isNotEmpty)
-                Padding(
-                  padding: const EdgeInsets.only(right: AppSpacing.sm),
-                  child: TagNameChip(
-                    l10n.allTags,
-                    hashed: false,
-                    selected: selectedTagId == null,
-                    onTap: () => context.read<SearchProvider>().selectTag(null),
-                  ),
-                ),
-              for (final tag in tags)
-                Padding(
-                  padding: const EdgeInsets.only(right: AppSpacing.sm),
-                  child: TagNameChip(
-                    tag.name,
-                    selected: selectedTagId == tag.id,
-                    onTap: () => context.read<SearchProvider>().selectTag(
-                      selectedTagId == tag.id ? null : tag.id,
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        ),
-        Expanded(child: content),
-      ],
-    );
+    return content;
   }
 }
 
 /// The item may be moved, renamed or deleted on its details screen, so the
 /// search runs again when the user comes back.
 Future<void> _openItem(BuildContext context, String itemId) async {
+  final query = context.read<SearchProvider>().query;
+  if (query.isNotEmpty) {
+    unawaited(context.read<SearchDiscoverProvider>().remember(query));
+  }
   await context.push(AppRoutes.itemPath(itemId));
   if (context.mounted) await context.read<SearchProvider>().refresh();
 }

@@ -21,8 +21,9 @@ import 'app_routes.dart';
 
 /// All navigation for Stashly is declared here.
 ///
-/// Home, Search and Locations are tabs of [AppShell]; each keeps its own
-/// navigation stack. Every other screen opens full screen above the tabs.
+/// Home, Search, Places and History are tabs of [AppShell]; each keeps its
+/// own navigation stack. Every other screen opens full screen above the
+/// tabs.
 GoRouter createAppRouter({required OnboardingProvider onboarding}) {
   return GoRouter(
     initialLocation: AppRoutes.home,
@@ -100,6 +101,14 @@ GoRouter createAppRouter({required OnboardingProvider onboarding}) {
               ),
             ],
           ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.history,
+                builder: (context, state) => const HistoryPage(),
+              ),
+            ],
+          ),
         ],
       ),
       // Must stay before AppRoutes.item so "new" is not read as an item id.
@@ -132,10 +141,6 @@ GoRouter createAppRouter({required OnboardingProvider onboarding}) {
       GoRoute(
         path: AppRoutes.scan,
         builder: (context, state) => const ScanPage(),
-      ),
-      GoRoute(
-        path: AppRoutes.history,
-        builder: (context, state) => const HistoryPage(),
       ),
       GoRoute(
         path: AppRoutes.settings,

@@ -2,33 +2,23 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
-import '../../core/l10n/app_l10n.dart';
 import '../../core/state/data_changes.dart';
 import '../../features/startup/presentation/widgets/startup_gate.dart';
-import 'app_drawer.dart';
+import '../router/app_routes.dart';
 import 'app_navigation_bar.dart';
 
-/// Home, Search and Locations tabs with the bottom navigation bar, and the
-/// side menu opened from [AppDrawerButton].
+/// Home, Search, Places and History tabs under the floating navigation bar,
+/// whose central button stashes a new item.
 class AppShell extends StatefulWidget {
   const AppShell({required this.navigationShell, super.key});
 
   final StatefulNavigationShell navigationShell;
-
-  /// Opens the side menu of the enclosing shell.
-  static void openDrawer(BuildContext context) {
-    context.findAncestorStateOfType<_AppShellState>()?._openDrawer();
-  }
 
   @override
   State<AppShell> createState() => _AppShellState();
 }
 
 class _AppShellState extends State<AppShell> {
-  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey();
-
-  void _openDrawer() => _scaffoldKey.currentState?.openDrawer();
-
   @override
   void didUpdateWidget(AppShell oldWidget) {
     super.didUpdateWidget(oldWidget);
@@ -41,6 +31,13 @@ class _AppShellState extends State<AppShell> {
     FocusManager.instance.primaryFocus?.unfocus();
     final changes = context.read<DataChanges>();
     WidgetsBinding.instance.addPostFrameCallback((_) => changes.changed());
+  }
+
+  /// Quick add from the central button; every tab may show the new item.
+  Future<void> _stash(BuildContext context) async {
+    final changes = context.read<DataChanges>();
+    await context.push(AppRoutes.quickAdd);
+    changes.changed();
   }
 
   void _select(int index) {
@@ -60,31 +57,16 @@ class _AppShellState extends State<AppShell> {
           if (!didPop) _select(0);
         },
         child: Scaffold(
-          key: _scaffoldKey,
-          drawer: const AppDrawer(),
-          // Edge swipes stay with the iOS back gesture of the tab stacks.
-          drawerEnableOpenDragGesture: false,
+          // The bar floats over the pages; their scroll padding includes it.
+          extendBody: true,
           body: shell,
           bottomNavigationBar: AppNavigationBar(
             selectedIndex: shell.currentIndex,
             onSelected: _select,
+            onStash: () => _stash(context),
           ),
         ),
       ),
-    );
-  }
-}
-
-/// The hamburger button that opens the side menu, for the tab screens.
-class AppDrawerButton extends StatelessWidget {
-  const AppDrawerButton({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return IconButton(
-      tooltip: context.l10n.openMenu,
-      icon: const Icon(Icons.menu_rounded),
-      onPressed: () => AppShell.openDrawer(context),
     );
   }
 }

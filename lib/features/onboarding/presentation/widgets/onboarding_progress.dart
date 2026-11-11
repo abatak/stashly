@@ -34,7 +34,7 @@ class OnboardingProgress extends StatelessWidget {
             child: LinearProgressIndicator(
               value: progress,
               minHeight: 4,
-              backgroundColor: colors.divider,
+              backgroundColor: colors.line,
               color: colors.primary,
             ),
           ),

@@ -3,11 +3,10 @@ import 'package:flutter/material.dart';
 import '../accessibility/app_accessibility.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
+import 'icon_tile.dart';
 
-/// Translucent surface with a light border.
-///
-/// Uses a tinted fill rather than [BackdropFilter] so scrolling lists stay
-/// smooth. List rows skip the drop shadow; larger surfaces can opt in.
+/// A card: solid surface, hairline border and, in light mode, a faint lift.
+/// List rows skip the lift; larger surfaces can opt in.
 /// Tappable cards shrink slightly while pressed so taps feel physical.
 class GlassCard extends StatefulWidget {
   const GlassCard({
@@ -74,10 +73,10 @@ class _GlassCardState extends State<GlassCard> {
         ),
         child: DecoratedBox(
           decoration: BoxDecoration(
-            color: colors.glassFill,
+            color: colors.surface,
             borderRadius: radius,
-            border: Border.all(color: colors.glassBorder),
-            boxShadow: widget.elevated ? colors.glassShadow : const [],
+            border: Border.all(color: colors.line),
+            boxShadow: widget.elevated ? colors.cardShadow : const [],
           ),
           child: Material(
             type: MaterialType.transparency,
@@ -111,24 +110,11 @@ class _GlassCardState extends State<GlassCard> {
 
 /// Accent glyph used on location, item and search rows.
 class GlassLeadingIcon extends StatelessWidget {
-  const GlassLeadingIcon(this.icon, {super.key});
+  const GlassLeadingIcon(this.icon, {this.tone = AppTone.primary, super.key});
 
   final IconData icon;
+  final AppTone tone;
 
   @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    return ExcludeSemantics(
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: colors.primary.withValues(alpha: 0.12),
-          borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.sm),
-          child: Icon(icon, color: colors.primary),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => IconTile(icon, tone: tone);
 }

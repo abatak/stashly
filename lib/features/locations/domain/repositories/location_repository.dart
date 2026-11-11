@@ -1,5 +1,6 @@
 import '../entities/location.dart';
 import '../entities/location_contents.dart';
+import '../entities/location_summary.dart';
 
 /// Persistence contract for locations, independent of any storage technology.
 ///
@@ -13,6 +14,9 @@ abstract interface class LocationRepository {
 
   /// Direct children of [parentId]; root locations when [parentId] is null.
   Future<List<Location>> getChildLocations(String? parentId);
+
+  /// [getChildLocations] with how much each one holds.
+  Future<List<LocationSummary>> getChildSummaries(String? parentId);
 
   Future<List<Location>> getAllLocations();
 

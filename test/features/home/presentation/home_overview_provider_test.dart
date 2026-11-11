@@ -5,8 +5,6 @@ import 'package:stashly/features/items/data/datasources/item_local_data_source.d
 import 'package:stashly/features/items/data/repositories/item_repository_impl.dart';
 import 'package:stashly/features/locations/data/datasources/location_local_data_source.dart';
 import 'package:stashly/features/locations/data/repositories/location_repository_impl.dart';
-import 'package:stashly/features/reminders/data/datasources/reminder_local_data_source.dart';
-import 'package:stashly/features/reminders/data/repositories/reminder_repository_impl.dart';
 import 'package:stashly/features/tags/data/datasources/tag_local_data_source.dart';
 import 'package:stashly/features/tags/data/repositories/tag_repository_impl.dart';
 
@@ -17,11 +15,10 @@ void main() {
   late AppDatabase appDatabase;
   late ItemRepositoryImpl items;
   late LocationRepositoryImpl locations;
-  late ReminderRepositoryImpl reminders;
   late TagRepositoryImpl tags;
 
   HomeOverviewProvider provider() =>
-      HomeOverviewProvider(items, locations, reminders, tags);
+      HomeOverviewProvider(items, locations, tags);
 
   setUp(() async {
     appDatabase = createInMemoryAppDatabase();
@@ -30,10 +27,6 @@ void main() {
     locations = LocationRepositoryImpl(
       LocationLocalDataSource(appDatabase),
       clock: clock,
-    );
-    reminders = ReminderRepositoryImpl(
-      ReminderLocalDataSource(appDatabase),
-      clock: () => DateTime.utc(2026, 1, 1, 12),
     );
     tags = TagRepositoryImpl(TagLocalDataSource(appDatabase), clock: clock);
   });
@@ -48,13 +41,13 @@ void main() {
     expect(overview.status, HomeOverviewStatus.ready);
     expect(overview.itemCount, 0);
     expect(overview.locationCount, 0);
-    expect(overview.reminderCount, 0);
+    expect(overview.spaces, isEmpty);
     expect(overview.recentItems, isEmpty);
     overview.dispose();
   });
 
   test(
-    'counts items, locations, upcoming reminders and recent items',
+    'counts items and locations, sums each place and lists recent items',
     () async {
       final office = await locations.createLocation(name: 'Office');
       final desk = await locations.createLocation(
@@ -70,21 +63,27 @@ void main() {
         locationId: desk.id,
       );
       await tags.setItemTags(newer.id, ['cables']);
-      await reminders.createReminder(
-        itemId: newer.id,
-        scheduledAt: DateTime.utc(2026, 1, 2),
+      final garage = await locations.createLocation(name: 'Garage');
+      final trashed = await items.createItem(
+        name: 'Broken lamp',
+        locationId: garage.id,
       );
-      await reminders.createReminder(
-        itemId: older.id,
-        scheduledAt: DateTime.utc(2026, 1, 1, 8),
-      );
+      await items.trashItem(trashed.id);
 
       final overview = provider();
       await overview.load();
 
       expect(overview.itemCount, 2);
-      expect(overview.locationCount, 2);
-      expect(overview.reminderCount, 1);
+      expect(overview.locationCount, 3);
+      // Office holds its own item and the one in Desk; trashed items and
+      // other places do not count.
+      expect(
+        overview.spaces.map(
+          (space) => (space.location.name, space.itemCount, space.childCount),
+        ),
+        [('Garage', 0, 0), ('Office', 2, 1)],
+      );
+      expect(older.locationId, office.id);
       expect(overview.recentItems.map((entry) => entry.item.name), [
         'HDMI Adapter',
         'USB-C Cable',
@@ -106,7 +105,6 @@ void main() {
     final overview = HomeOverviewProvider(
       FailingItemRepository(),
       locations,
-      reminders,
       tags,
     );
 

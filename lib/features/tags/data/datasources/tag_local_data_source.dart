@@ -2,6 +2,7 @@ import 'package:sqflite/sqflite.dart';
 
 import '../../../../core/database/app_database.dart';
 import '../../domain/entities/tag.dart';
+import '../../domain/entities/tag_usage.dart';
 
 /// SQLite access for `tags` and `item_tags`. Throws sqflite exceptions;
 /// the repository translates them into failures.
@@ -56,6 +57,28 @@ class TagLocalDataSource {
       ORDER BY name, created_at
     ''');
     return rows.map(_fromRow).toList();
+  }
+
+  /// Tags in use with their item counts, most used first.
+  Future<List<TagUsage>> findUsage({required int limit}) async {
+    final db = await _appDatabase.database;
+    final rows = await db.rawQuery(
+      '''
+      SELECT t.id, t.name, t.created_at, COUNT(*) AS item_count
+      FROM $_tags t
+      INNER JOIN item_tags it ON it.tag_id = t.id
+      INNER JOIN items i ON i.id = it.item_id
+      WHERE i.deleted_at IS NULL
+      GROUP BY t.id
+      ORDER BY item_count DESC, t.name
+      LIMIT ?
+      ''',
+      [limit],
+    );
+    return [
+      for (final row in rows)
+        TagUsage(tag: _fromRow(row), itemCount: row['item_count']! as int),
+    ];
   }
 
   Future<List<Tag>> findForItem(String itemId) async {

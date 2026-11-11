@@ -106,15 +106,19 @@ class ItemRepositoryImpl implements ItemRepository {
     String query, {
     String? tagId,
     ItemStatus? status,
+    bool hasPhoto = false,
   }) async {
     final trimmed = query.trim();
-    if (trimmed.isEmpty && tagId == null && status == null) return const [];
+    if (trimmed.isEmpty && tagId == null && status == null && !hasPhoto) {
+      return const [];
+    }
     return guardDatabaseCall(
       () => _dataSource.search(
         trimmed,
         limit: searchResultLimit,
         tagId: tagId,
         status: status,
+        hasPhoto: hasPhoto,
       ),
       logName: _logName,
       failureMessage: 'Stashly could not search your items.',

@@ -11,6 +11,7 @@ import '../../../../core/layout/insets.dart';
 import '../../../../core/state/reload_on_data_changes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/widgets/page_sections.dart';
 import '../../../../core/widgets/status_message.dart';
 import '../../../items/domain/entities/item_activity.dart';
 import '../../../items/domain/repositories/item_status_repository.dart';
@@ -45,29 +46,39 @@ class _HistoryView extends StatelessWidget {
     final provider = context.read<HistoryProvider>();
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.historyTitle)),
-      body: AnimatedSwitcher(
-        duration: motionAware(context, AppSpacing.fade),
-        child: KeyedSubtree(
-          key: ValueKey((status, entries.isEmpty)),
-          child: switch (status) {
-            HistoryStatus.loading => AccessibleProgress(label: l10n.loading),
-            HistoryStatus.error => StatusMessage(
-              icon: Icons.error_outline,
-              title: l10n.couldNotLoadActivity,
-              message: localizeMessage(l10n, provider.errorMessage),
-              actionLabel: l10n.tryAgain,
-              onAction: provider.load,
-              isError: true,
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          TabHeader(title: l10n.historyTitle),
+          const SizedBox(height: AppSpacing.sm),
+          Expanded(
+            child: AnimatedSwitcher(
+              duration: motionAware(context, AppSpacing.fade),
+              child: KeyedSubtree(
+                key: ValueKey((status, entries.isEmpty)),
+                child: switch (status) {
+                  HistoryStatus.loading => AccessibleProgress(
+                    label: l10n.loading,
+                  ),
+                  HistoryStatus.error => StatusMessage(
+                    icon: Icons.error_outline,
+                    title: l10n.couldNotLoadActivity,
+                    message: localizeMessage(l10n, provider.errorMessage),
+                    actionLabel: l10n.tryAgain,
+                    onAction: provider.load,
+                    isError: true,
+                  ),
+                  HistoryStatus.ready when entries.isEmpty => StatusMessage(
+                    icon: Icons.history,
+                    title: l10n.noActivityYet,
+                    message: l10n.noActivityYetMessage,
+                  ),
+                  HistoryStatus.ready => _ActivityList(entries: entries),
+                },
+              ),
             ),
-            HistoryStatus.ready when entries.isEmpty => StatusMessage(
-              icon: Icons.history,
-              title: l10n.noActivityYet,
-              message: l10n.noActivityYetMessage,
-            ),
-            HistoryStatus.ready => _ActivityList(entries: entries),
-          },
-        ),
+          ),
+        ],
       ),
     );
   }

@@ -34,6 +34,7 @@ import '../features/startup/domain/repositories/app_startup_repository.dart';
 import '../features/startup/presentation/providers/app_startup_provider.dart';
 import '../features/tags/domain/repositories/tag_repository.dart';
 import '../features/voice/domain/services/speech_service.dart';
+import '../features/search/domain/recent_searches.dart';
 import 'router/app_router.dart';
 import 'router/app_routes.dart';
 
@@ -57,6 +58,7 @@ class StashlyApp extends StatefulWidget {
     required this.codeScanner,
     required this.labelPrinter,
     required this.backupService,
+    required this.recentSearchRepository,
     super.key,
   });
 
@@ -78,6 +80,7 @@ class StashlyApp extends StatefulWidget {
   final CodeScanner codeScanner;
   final LabelPrinter labelPrinter;
   final BackupService backupService;
+  final RecentSearchRepository recentSearchRepository;
 
   @override
   State<StashlyApp> createState() => _StashlyAppState();
@@ -131,6 +134,9 @@ class _StashlyAppState extends State<StashlyApp> {
         Provider<CodeScanner>.value(value: widget.codeScanner),
         Provider<LabelPrinter>.value(value: widget.labelPrinter),
         Provider<BackupService>.value(value: widget.backupService),
+        Provider<RecentSearchRepository>.value(
+          value: widget.recentSearchRepository,
+        ),
         ChangeNotifierProvider(
           create: (_) =>
               AppStartupProvider(widget.startupRepository)..initialize(),
@@ -208,23 +214,12 @@ class _ThemedApp extends StatelessWidget {
           }
           // Large text stays supported up to 2x; beyond that layouts would
           // only show a few words per line. Side insets keep content clear of
-          // the notch in landscape while the gradient still fills the screen.
+          // the notch in landscape.
           return MediaQuery.withClampedTextScaling(
             maxScaleFactor: AppSpacing.maxTextScale,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: AppColors.of(context).canvasGradient,
-              ),
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: AppColors.of(context).canvasGlowGradient,
-                ),
-                // Pages repaint on every transition and scroll; the boundary
-                // keeps the gradients behind them from being repainted too.
-                child: RepaintBoundary(
-                  child: SafeArea(top: false, bottom: false, child: body),
-                ),
-              ),
+            child: ColoredBox(
+              color: AppColors.of(context).background,
+              child: SafeArea(top: false, bottom: false, child: body),
             ),
           );
         },

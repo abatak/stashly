@@ -27,7 +27,7 @@ class TagNameChip extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     final label = !hashed || name.startsWith('#') ? name : '#$name';
     final side = BorderSide(
-      color: selected ? colors.primary : AppColors.of(context).glassBorder,
+      color: selected ? colors.primary : AppColors.of(context).line,
     );
     final removeTooltip = onDeleted == null ? null : l10n.removeTagNamed(name);
 

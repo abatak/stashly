@@ -34,7 +34,7 @@ class OnboardingPageContent extends StatelessWidget {
         final textOpacity = reduceMotion ? 1.0 : (0.45 + (0.55 * focus));
 
         final illustration = OnboardingIllustration(
-          assetPath: slide.assetPath,
+          scene: slide.scene,
           semanticLabel: slide.imageLabel,
           focus: focus,
           offset: (page - index).clamp(-1.0, 1.0),

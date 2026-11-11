@@ -37,9 +37,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get yourSpace => 'あなたのスペース';
 
   @override
-  String get recentlyAdded => '最近追加';
-
-  @override
   String get themeSystem => 'システム';
 
   @override
@@ -82,8 +79,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get onboardingRememberDescription => '持ち物と、置いた場所を正確に記録します。';
 
   @override
-  String get onboardingRememberImageLabel =>
-      '引き出しや収納ボックスに整理されたヘッドホン、鍵、カメラ、ケーブル、本';
+  String get onboardingRememberImageLabel => '家の寝室のクローゼット、上の棚にしまった冬のジャケット';
 
   @override
   String get onboardingFindTitle => '必要なときにすぐ見つけられます。';
@@ -92,8 +88,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get onboardingFindDescription => 'アイテムを検索し、場所をたどって保管場所へすぐ移動します。';
 
   @override
-  String get onboardingFindImageLabel =>
-      'HDMIアダプターを検索し、自宅、オフィス、デスク、引き出し2の場所を表示';
+  String get onboardingFindImageLabel => 'パスポートを検索すると、書斎の机の上の引き出しにあると表示されます';
 
   @override
   String get onboardingSpaceTitle => 'あなたのもの。あなたの空間。';
@@ -103,7 +98,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get onboardingSpaceImageLabel =>
-      'スペース：24件、8か所、5件のお気に入り。最近追加したカメラ、HDMIアダプター、鍵';
+      'アイテム、場所、貸出中、行方不明の数と、寝室とガレージのカードを表示した概要';
 
   @override
   String get cancel => 'キャンセル';
@@ -202,22 +197,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get searching => '検索中';
 
   @override
-  String get allTags => 'すべて';
-
-  @override
   String get noLocationsYet => '場所はまだありません';
-
-  @override
-  String get noLocationsYetMessage => '「自宅」や「オフィス」などの場所を追加して整理を始めましょう。';
 
   @override
   String get addLocation => '場所を追加';
 
   @override
   String get addItem => 'アイテムを追加';
-
-  @override
-  String get activeRemindersOnly => '有効なリマインダーのみ';
 
   @override
   String get nothingAddedYet => 'まだ何も追加されていません';
@@ -869,26 +855,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String statLocations(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '場所',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String statReminders(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'リマインダー',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String placeCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1369,9 +1335,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get home => 'ホーム';
 
   @override
-  String get openMenu => 'メニューを開く';
-
-  @override
   String get greetingMorning => 'おはようございます';
 
   @override
@@ -1379,21 +1342,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get greetingEvening => 'こんばんは';
-
-  @override
-  String get homeTagline => '持ち物の置き場所が、すぐわかる。';
-
-  @override
-  String get quickActions => 'クイック操作';
-
-  @override
-  String get quickAddHint => '写真・名前・場所';
-
-  @override
-  String get scanLabelHint => 'QRラベルから箱を開く';
-
-  @override
-  String get historyHint => '移動と貸し出しの記録';
 
   @override
   String get noActivityYet => 'まだ履歴はありません';
@@ -1406,4 +1354,178 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get activityInTrash => 'ゴミ箱内';
+
+  @override
+  String get navHome => 'ホーム';
+
+  @override
+  String get navSearch => '検索';
+
+  @override
+  String get navPlaces => '場所';
+
+  @override
+  String get navHistory => '履歴';
+
+  @override
+  String get stashAnItem => 'しまう物を追加';
+
+  @override
+  String get ageNow => '今';
+
+  @override
+  String ageMinutes(int count) {
+    return '$count分';
+  }
+
+  @override
+  String ageHours(int count) {
+    return '$count時間';
+  }
+
+  @override
+  String ageDays(int count) {
+    return '$count日';
+  }
+
+  @override
+  String get homeSearchHint => '鍵、ケーブル、パスポート…';
+
+  @override
+  String get stashAnItemHint => '撮って、名前を付けて、しまう';
+
+  @override
+  String get scanLabelShort => '箱を開く';
+
+  @override
+  String get statItemsShort => 'アイテム';
+
+  @override
+  String get statPlacesShort => '場所';
+
+  @override
+  String get statLentShort => '貸出中';
+
+  @override
+  String get statMissingShort => '行方不明';
+
+  @override
+  String get yourSpaces => 'あなたのスペース';
+
+  @override
+  String get seeAll => 'すべて';
+
+  @override
+  String spaceSummary(String items, String spots) {
+    return '$items・$spots';
+  }
+
+  @override
+  String spotCount(int count) {
+    return '$countか所';
+  }
+
+  @override
+  String get recentlyStashed => '最近しまった物';
+
+  @override
+  String get addFirstPlace => '最初の場所を追加';
+
+  @override
+  String get addFirstPlaceHint => '部屋、棚、箱が持ち物の住所になります。';
+
+  @override
+  String get roomBedroom => '寝室';
+
+  @override
+  String get roomLivingRoom => 'リビング';
+
+  @override
+  String get roomKitchen => 'キッチン';
+
+  @override
+  String get roomGarage => 'ガレージ';
+
+  @override
+  String get roomOffice => '書斎';
+
+  @override
+  String get roomStorage => '物置';
+
+  @override
+  String get settingsTooltip => '設定';
+
+  @override
+  String get filterAll => 'すべて';
+
+  @override
+  String get filterHasPhoto => '写真あり';
+
+  @override
+  String get recentSearches => '最近の検索';
+
+  @override
+  String get clearRecentSearches => '消去';
+
+  @override
+  String removeRecentSearch(String query) {
+    return '「$query」を履歴から削除';
+  }
+
+  @override
+  String get browseByTag => 'タグで探す';
+
+  @override
+  String get needsAttention => '要確認';
+
+  @override
+  String lentToUntil(String person, String date) {
+    return '$personに貸出中・$dateまで';
+  }
+
+  @override
+  String missingLastIn(String place) {
+    return '行方不明・最後は$place';
+  }
+
+  @override
+  String get placesSubtitle => '持ち物の居場所';
+
+  @override
+  String get exampleSpot => 'クローゼット・上の棚';
+
+  @override
+  String get mapOutYourHome => '家の地図を作る';
+
+  @override
+  String get mapOutYourHomeMessage =>
+      '場所の中に部屋、部屋の中に置き場所。すべての持ち物に、また見つけられる正確な住所ができます。';
+
+  @override
+  String get startWithARoom => '部屋から始める';
+
+  @override
+  String get addARoom => '部屋を追加';
+
+  @override
+  String addRoomNamed(String name) {
+    return '$nameを追加';
+  }
+
+  @override
+  String get customLocation => 'カスタムの場所';
+
+  @override
+  String addedNamed(String name) {
+    return '「$name」を追加しました。';
+  }
+
+  @override
+  String get exampleItemJacket => '冬のジャケット';
+
+  @override
+  String get exampleItemPassport => 'パスポート';
+
+  @override
+  String get exampleFindPath => '書斎 → 机 → 上の引き出し';
 }

@@ -276,56 +276,53 @@ class _MiniScreen extends StatelessWidget {
           ),
         );
 
-    return DecoratedBox(
-      decoration: BoxDecoration(gradient: palette.canvasGradient),
-      child: DecoratedBox(
-        decoration: BoxDecoration(gradient: palette.canvasGlowGradient),
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.sm),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              bar(0.55, palette.textPrimary, 5),
-              const SizedBox(height: AppSpacing.sm),
-              for (var i = 0; i < 2; i++) ...[
-                Container(
-                  padding: const EdgeInsets.all(AppSpacing.xs),
-                  decoration: BoxDecoration(
-                    color: palette.glassFill,
-                    borderRadius: BorderRadius.circular(6),
-                    border: Border.all(color: palette.glassBorder),
-                  ),
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 8,
-                        height: 8,
-                        decoration: BoxDecoration(
-                          color: palette.primary,
-                          shape: BoxShape.circle,
-                        ),
-                      ),
-                      const SizedBox(width: AppSpacing.xs),
-                      Expanded(child: bar(0.8, palette.textSecondary, 3)),
-                    ],
-                  ),
+    return ColoredBox(
+      color: palette.background,
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.sm),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            bar(0.55, palette.textPrimary, 5),
+            const SizedBox(height: AppSpacing.sm),
+            for (var i = 0; i < 2; i++) ...[
+              Container(
+                padding: const EdgeInsets.all(AppSpacing.xs),
+                decoration: BoxDecoration(
+                  color: palette.surface,
+                  borderRadius: BorderRadius.circular(6),
+                  border: Border.all(color: palette.line),
                 ),
-                const SizedBox(height: AppSpacing.xs),
-              ],
-              const Spacer(),
-              Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: Container(
-                  width: 18,
-                  height: 10,
-                  decoration: BoxDecoration(
-                    color: palette.primary,
-                    borderRadius: BorderRadius.circular(5),
-                  ),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 8,
+                      height: 8,
+                      decoration: BoxDecoration(
+                        color: palette.primary,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                    const SizedBox(width: AppSpacing.xs),
+                    Expanded(child: bar(0.8, palette.textSecondary, 3)),
+                  ],
                 ),
               ),
+              const SizedBox(height: AppSpacing.xs),
             ],
-          ),
+            const Spacer(),
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: Container(
+                width: 18,
+                height: 10,
+                decoration: BoxDecoration(
+                  color: palette.primary,
+                  borderRadius: BorderRadius.circular(5),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );

@@ -162,12 +162,6 @@ abstract class AppLocalizations {
   /// **'Your Space'**
   String get yourSpace;
 
-  /// No description provided for @recentlyAdded.
-  ///
-  /// In en, this message translates to:
-  /// **'Recently added'**
-  String get recentlyAdded;
-
   /// No description provided for @themeSystem.
   ///
   /// In en, this message translates to:
@@ -255,7 +249,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingRememberImageLabel.
   ///
   /// In en, this message translates to:
-  /// **'Organized headphones, keys, camera, cables, and books in drawers and storage boxes'**
+  /// **'A winter jacket stored at home, in the bedroom wardrobe on the top shelf'**
   String get onboardingRememberImageLabel;
 
   /// No description provided for @onboardingFindTitle.
@@ -273,7 +267,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingFindImageLabel.
   ///
   /// In en, this message translates to:
-  /// **'Search for HDMI Adapter with a location path through Home, Office, Desk, and Drawer 2'**
+  /// **'A search for a passport shows it in the office, desk, top drawer'**
   String get onboardingFindImageLabel;
 
   /// No description provided for @onboardingSpaceTitle.
@@ -291,7 +285,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingSpaceImageLabel.
   ///
   /// In en, this message translates to:
-  /// **'Your Space with 24 items, 8 locations, 5 favorites, and recently added camera, HDMI adapter, and keys'**
+  /// **'An overview with counts of items, places, lent and missing things, and cards for the bedroom and garage'**
   String get onboardingSpaceImageLabel;
 
   /// No description provided for @cancel.
@@ -486,23 +480,11 @@ abstract class AppLocalizations {
   /// **'Searching'**
   String get searching;
 
-  /// No description provided for @allTags.
-  ///
-  /// In en, this message translates to:
-  /// **'All'**
-  String get allTags;
-
   /// No description provided for @noLocationsYet.
   ///
   /// In en, this message translates to:
   /// **'No locations yet'**
   String get noLocationsYet;
-
-  /// No description provided for @noLocationsYetMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Add a place like Home or Office to start organizing.'**
-  String get noLocationsYetMessage;
 
   /// No description provided for @addLocation.
   ///
@@ -515,12 +497,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add item'**
   String get addItem;
-
-  /// No description provided for @activeRemindersOnly.
-  ///
-  /// In en, this message translates to:
-  /// **'Active reminders only'**
-  String get activeRemindersOnly;
 
   /// No description provided for @nothingAddedYet.
   ///
@@ -1608,18 +1584,6 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{Item} other{Items}}'**
   String statItems(int count);
 
-  /// No description provided for @statLocations.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, one{Location} other{Locations}}'**
-  String statLocations(int count);
-
-  /// No description provided for @statReminders.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, one{Reminder} other{Reminders}}'**
-  String statReminders(int count);
-
   /// No description provided for @placeCount.
   ///
   /// In en, this message translates to:
@@ -2358,12 +2322,6 @@ abstract class AppLocalizations {
   /// **'Home'**
   String get home;
 
-  /// No description provided for @openMenu.
-  ///
-  /// In en, this message translates to:
-  /// **'Open menu'**
-  String get openMenu;
-
   /// No description provided for @greetingMorning.
   ///
   /// In en, this message translates to:
@@ -2381,36 +2339,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Good evening'**
   String get greetingEvening;
-
-  /// No description provided for @homeTagline.
-  ///
-  /// In en, this message translates to:
-  /// **'Everything you own, right where you left it.'**
-  String get homeTagline;
-
-  /// No description provided for @quickActions.
-  ///
-  /// In en, this message translates to:
-  /// **'Quick actions'**
-  String get quickActions;
-
-  /// No description provided for @quickAddHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Photo, name and place'**
-  String get quickAddHint;
-
-  /// No description provided for @scanLabelHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Open a box from its QR label'**
-  String get scanLabelHint;
-
-  /// No description provided for @historyHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Every move and loan'**
-  String get historyHint;
 
   /// No description provided for @noActivityYet.
   ///
@@ -2435,6 +2363,312 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'In the trash'**
   String get activityInTrash;
+
+  /// No description provided for @navHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
+  /// No description provided for @navSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get navSearch;
+
+  /// No description provided for @navPlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Places'**
+  String get navPlaces;
+
+  /// No description provided for @navHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get navHistory;
+
+  /// No description provided for @stashAnItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Stash an item'**
+  String get stashAnItem;
+
+  /// No description provided for @ageNow.
+  ///
+  /// In en, this message translates to:
+  /// **'now'**
+  String get ageNow;
+
+  /// No description provided for @ageMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}m'**
+  String ageMinutes(int count);
+
+  /// No description provided for @ageHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}h'**
+  String ageHours(int count);
+
+  /// No description provided for @ageDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}d'**
+  String ageDays(int count);
+
+  /// No description provided for @homeSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Find keys, cables, passport…'**
+  String get homeSearchHint;
+
+  /// No description provided for @stashAnItemHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Snap it, name it, place it'**
+  String get stashAnItemHint;
+
+  /// No description provided for @scanLabelShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a box'**
+  String get scanLabelShort;
+
+  /// No description provided for @statItemsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Items'**
+  String get statItemsShort;
+
+  /// No description provided for @statPlacesShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Places'**
+  String get statPlacesShort;
+
+  /// No description provided for @statLentShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Lent out'**
+  String get statLentShort;
+
+  /// No description provided for @statMissingShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing'**
+  String get statMissingShort;
+
+  /// No description provided for @yourSpaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Your spaces'**
+  String get yourSpaces;
+
+  /// No description provided for @seeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get seeAll;
+
+  /// No description provided for @spaceSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{items} · {spots}'**
+  String spaceSummary(String items, String spots);
+
+  /// No description provided for @spotCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 spot} other{{count} spots}}'**
+  String spotCount(int count);
+
+  /// No description provided for @recentlyStashed.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently stashed'**
+  String get recentlyStashed;
+
+  /// No description provided for @addFirstPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first place'**
+  String get addFirstPlace;
+
+  /// No description provided for @addFirstPlaceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms, cupboards and boxes become addresses for your things.'**
+  String get addFirstPlaceHint;
+
+  /// No description provided for @roomBedroom.
+  ///
+  /// In en, this message translates to:
+  /// **'Bedroom'**
+  String get roomBedroom;
+
+  /// No description provided for @roomLivingRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Living room'**
+  String get roomLivingRoom;
+
+  /// No description provided for @roomKitchen.
+  ///
+  /// In en, this message translates to:
+  /// **'Kitchen'**
+  String get roomKitchen;
+
+  /// No description provided for @roomGarage.
+  ///
+  /// In en, this message translates to:
+  /// **'Garage'**
+  String get roomGarage;
+
+  /// No description provided for @roomOffice.
+  ///
+  /// In en, this message translates to:
+  /// **'Office'**
+  String get roomOffice;
+
+  /// No description provided for @roomStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage'**
+  String get roomStorage;
+
+  /// No description provided for @settingsTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTooltip;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filterAll;
+
+  /// No description provided for @filterHasPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Has photo'**
+  String get filterHasPhoto;
+
+  /// No description provided for @recentSearches.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get recentSearches;
+
+  /// No description provided for @clearRecentSearches.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clearRecentSearches;
+
+  /// No description provided for @removeRecentSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove “{query}” from recent'**
+  String removeRecentSearch(String query);
+
+  /// No description provided for @browseByTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse by tag'**
+  String get browseByTag;
+
+  /// No description provided for @needsAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs attention'**
+  String get needsAttention;
+
+  /// No description provided for @lentToUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Lent to {person} · due {date}'**
+  String lentToUntil(String person, String date);
+
+  /// No description provided for @missingLastIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing · last in {place}'**
+  String missingLastIn(String place);
+
+  /// No description provided for @placesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where your things live'**
+  String get placesSubtitle;
+
+  /// No description provided for @exampleSpot.
+  ///
+  /// In en, this message translates to:
+  /// **'Wardrobe · Top shelf'**
+  String get exampleSpot;
+
+  /// No description provided for @mapOutYourHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Map out your home'**
+  String get mapOutYourHome;
+
+  /// No description provided for @mapOutYourHomeMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Places hold rooms, rooms hold spots — so every item gets an exact address you can find again.'**
+  String get mapOutYourHomeMessage;
+
+  /// No description provided for @startWithARoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with a room'**
+  String get startWithARoom;
+
+  /// No description provided for @addARoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a room'**
+  String get addARoom;
+
+  /// No description provided for @addRoomNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {name}'**
+  String addRoomNamed(String name);
+
+  /// No description provided for @customLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom location'**
+  String get customLocation;
+
+  /// No description provided for @addedNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Added “{name}”.'**
+  String addedNamed(String name);
+
+  /// No description provided for @exampleItemJacket.
+  ///
+  /// In en, this message translates to:
+  /// **'Winter jacket'**
+  String get exampleItemJacket;
+
+  /// No description provided for @exampleItemPassport.
+  ///
+  /// In en, this message translates to:
+  /// **'Passport'**
+  String get exampleItemPassport;
+
+  /// No description provided for @exampleFindPath.
+  ///
+  /// In en, this message translates to:
+  /// **'Office → Desk → Top drawer'**
+  String get exampleFindPath;
 }
 
 class _AppLocalizationsDelegate

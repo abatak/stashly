@@ -20,6 +20,9 @@ class ItemLocalDataSource {
   static const String _orderBy = 'name, created_at';
   static const String _active = 'deleted_at IS NULL';
 
+  /// Items with a cover photo (the first photo is kept in photo_path).
+  static const String _hasPhoto = 'photo_path IS NOT NULL';
+
   /// The database these items live in, for related data sources.
   AppDatabase get appDatabase => _appDatabase;
 
@@ -114,10 +117,16 @@ class ItemLocalDataSource {
     required int limit,
     String? tagId,
     ItemStatus? status,
+    bool hasPhoto = false,
   }) async {
     if (query.isEmpty) {
-      if (tagId == null && status == null) return const [];
-      return _findFiltered(tagId: tagId, status: status, limit: limit);
+      if (tagId == null && status == null && !hasPhoto) return const [];
+      return _findFiltered(
+        tagId: tagId,
+        status: status,
+        hasPhoto: hasPhoto,
+        limit: limit,
+      );
     }
 
     final db = await _appDatabase.database;
@@ -126,6 +135,7 @@ class ItemLocalDataSource {
         ? ''
         : 'AND items.id IN (SELECT item_id FROM item_tags WHERE tag_id = ?)';
     final statusFilter = status == null ? '' : 'AND status = ?';
+    final photoFilter = hasPhoto ? 'AND $_hasPhoto' : '';
     final rows = await db.rawQuery(
       '''
       SELECT * FROM items
@@ -139,6 +149,7 @@ class ItemLocalDataSource {
       )
       $tagFilter
       $statusFilter
+      $photoFilter
       AND $_active
       ORDER BY
         CASE
@@ -169,10 +180,11 @@ class ItemLocalDataSource {
     return rows.map(_fromRow).toList();
   }
 
-  /// Active items with [tagId] and/or [status], by name.
+  /// Active items with [tagId], [status] and/or a photo, by name.
   Future<List<Item>> _findFiltered({
     required String? tagId,
     required ItemStatus? status,
+    required bool hasPhoto,
     required int limit,
   }) async {
     final db = await _appDatabase.database;
@@ -182,6 +194,7 @@ class ItemLocalDataSource {
       WHERE $_active
       ${tagId == null ? '' : 'AND id IN (SELECT item_id FROM item_tags WHERE tag_id = ?)'}
       ${status == null ? '' : 'AND status = ?'}
+      ${hasPhoto ? 'AND $_hasPhoto' : ''}
       ORDER BY $_orderBy
       LIMIT ?
       ''',

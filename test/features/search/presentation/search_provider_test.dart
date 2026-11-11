@@ -26,6 +26,7 @@ class _CountingItemRepository extends ItemRepositoryImpl {
     String query, {
     String? tagId,
     ItemStatus? status,
+    bool hasPhoto = false,
   }) async {
     final gate = this.gate;
     queries.add(query);
@@ -33,6 +34,7 @@ class _CountingItemRepository extends ItemRepositoryImpl {
       query,
       tagId: tagId,
       status: status,
+      hasPhoto: hasPhoto,
     );
     await gate?.future;
     return results;

@@ -37,9 +37,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get yourSpace => '你的空间';
 
   @override
-  String get recentlyAdded => '最近添加';
-
-  @override
   String get themeSystem => '系统';
 
   @override
@@ -82,7 +79,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onboardingRememberDescription => '记录你的物品以及它们的确切位置。';
 
   @override
-  String get onboardingRememberImageLabel => '抽屉和收纳盒中整齐放置的耳机、钥匙、相机、线和书';
+  String get onboardingRememberImageLabel => '冬季外套放在家里卧室衣柜的顶层';
 
   @override
   String get onboardingFindTitle => '需要时就能找到。';
@@ -91,7 +88,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onboardingFindDescription => '搜索物品、浏览位置，直接到达存放处。';
 
   @override
-  String get onboardingFindImageLabel => '搜索 HDMI 转接头，位置路径为家、办公室、书桌、抽屉 2';
+  String get onboardingFindImageLabel => '搜索护照，显示它在书房书桌的上层抽屉里';
 
   @override
   String get onboardingSpaceTitle => '你的物品。你的空间。';
@@ -100,8 +97,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onboardingSpaceDescription => '让一切井井有条、易于查找、随时可取。';
 
   @override
-  String get onboardingSpaceImageLabel =>
-      '你的空间：24 件物品、8 个位置、5 个收藏，以及最近添加的相机、HDMI 转接头和钥匙';
+  String get onboardingSpaceImageLabel => '显示物品、地点、已借出和找不到的数量，以及卧室和车库卡片的概览';
 
   @override
   String get cancel => '取消';
@@ -200,22 +196,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get searching => '正在搜索';
 
   @override
-  String get allTags => '全部';
-
-  @override
   String get noLocationsYet => '还没有位置';
-
-  @override
-  String get noLocationsYetMessage => '添加“家”或“办公室”等位置开始整理。';
 
   @override
   String get addLocation => '添加位置';
 
   @override
   String get addItem => '添加物品';
-
-  @override
-  String get activeRemindersOnly => '仅显示未到期提醒';
 
   @override
   String get nothingAddedYet => '还没有添加内容';
@@ -865,26 +852,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String statLocations(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '位置',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String statReminders(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '提醒',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String placeCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1362,9 +1329,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get home => '首页';
 
   @override
-  String get openMenu => '打开菜单';
-
-  @override
   String get greetingMorning => '早上好';
 
   @override
@@ -1372,21 +1336,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get greetingEvening => '晚上好';
-
-  @override
-  String get homeTagline => '你的物品，都在你放下的地方。';
-
-  @override
-  String get quickActions => '快捷操作';
-
-  @override
-  String get quickAddHint => '照片、名称和位置';
-
-  @override
-  String get scanLabelHint => '通过二维码标签打开箱子';
-
-  @override
-  String get historyHint => '每次移动和借出';
 
   @override
   String get noActivityYet => '还没有任何记录';
@@ -1399,4 +1348,177 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get activityInTrash => '在回收站中';
+
+  @override
+  String get navHome => '首页';
+
+  @override
+  String get navSearch => '搜索';
+
+  @override
+  String get navPlaces => '地点';
+
+  @override
+  String get navHistory => '历史';
+
+  @override
+  String get stashAnItem => '收纳物品';
+
+  @override
+  String get ageNow => '刚刚';
+
+  @override
+  String ageMinutes(int count) {
+    return '$count分钟';
+  }
+
+  @override
+  String ageHours(int count) {
+    return '$count小时';
+  }
+
+  @override
+  String ageDays(int count) {
+    return '$count天';
+  }
+
+  @override
+  String get homeSearchHint => '钥匙、数据线、护照…';
+
+  @override
+  String get stashAnItemHint => '拍照、命名、放好';
+
+  @override
+  String get scanLabelShort => '打开箱子';
+
+  @override
+  String get statItemsShort => '物品';
+
+  @override
+  String get statPlacesShort => '地点';
+
+  @override
+  String get statLentShort => '已借出';
+
+  @override
+  String get statMissingShort => '找不到';
+
+  @override
+  String get yourSpaces => '你的空间';
+
+  @override
+  String get seeAll => '全部';
+
+  @override
+  String spaceSummary(String items, String spots) {
+    return '$items · $spots';
+  }
+
+  @override
+  String spotCount(int count) {
+    return '$count 处';
+  }
+
+  @override
+  String get recentlyStashed => '最近收纳';
+
+  @override
+  String get addFirstPlace => '添加第一个地点';
+
+  @override
+  String get addFirstPlaceHint => '房间、柜子和箱子都会成为物品的地址。';
+
+  @override
+  String get roomBedroom => '卧室';
+
+  @override
+  String get roomLivingRoom => '客厅';
+
+  @override
+  String get roomKitchen => '厨房';
+
+  @override
+  String get roomGarage => '车库';
+
+  @override
+  String get roomOffice => '书房';
+
+  @override
+  String get roomStorage => '储藏室';
+
+  @override
+  String get settingsTooltip => '设置';
+
+  @override
+  String get filterAll => '全部';
+
+  @override
+  String get filterHasPhoto => '有照片';
+
+  @override
+  String get recentSearches => '最近搜索';
+
+  @override
+  String get clearRecentSearches => '清除';
+
+  @override
+  String removeRecentSearch(String query) {
+    return '从最近搜索中移除“$query”';
+  }
+
+  @override
+  String get browseByTag => '按标签浏览';
+
+  @override
+  String get needsAttention => '需要关注';
+
+  @override
+  String lentToUntil(String person, String date) {
+    return '借给$person · $date前归还';
+  }
+
+  @override
+  String missingLastIn(String place) {
+    return '找不到 · 最后在$place';
+  }
+
+  @override
+  String get placesSubtitle => '物品的家';
+
+  @override
+  String get exampleSpot => '衣柜 · 顶层';
+
+  @override
+  String get mapOutYourHome => '规划你的家';
+
+  @override
+  String get mapOutYourHomeMessage => '地点里有房间，房间里有位置——每件物品都有一个能再次找到的准确地址。';
+
+  @override
+  String get startWithARoom => '从一个房间开始';
+
+  @override
+  String get addARoom => '添加房间';
+
+  @override
+  String addRoomNamed(String name) {
+    return '添加$name';
+  }
+
+  @override
+  String get customLocation => '自定义地点';
+
+  @override
+  String addedNamed(String name) {
+    return '已添加“$name”。';
+  }
+
+  @override
+  String get exampleItemJacket => '冬季外套';
+
+  @override
+  String get exampleItemPassport => '护照';
+
+  @override
+  String get exampleFindPath => '书房 → 书桌 → 上层抽屉';
 }

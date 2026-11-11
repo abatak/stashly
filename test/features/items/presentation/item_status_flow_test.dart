@@ -56,8 +56,8 @@ void main() {
     await goBack(tester);
     // Home was loaded before the loan; switching tabs refreshes its menu.
     await openHomeTab(tester);
-    expect(find.bySemanticsLabel('Lent out. 1 item'), findsOneWidget);
-    await tapAndSettle(tester, find.text('Lent out'));
+    expect(find.bySemanticsLabel('1 Lent out'), findsOneWidget);
+    await tapAndSettle(tester, find.bySemanticsLabel('1 Lent out'));
     expect(find.text('Drill'), findsOneWidget);
 
     await tapAndSettle(tester, find.text('Drill'));

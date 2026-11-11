@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../app/router/app_routes.dart';
-import '../../../../app/shell/app_shell.dart';
 import '../../../../core/accessibility/app_accessibility.dart';
 import '../../../../core/l10n/app_l10n.dart';
 import '../../../../core/l10n/localize_failure.dart';
@@ -21,6 +20,7 @@ import '../../../tags/domain/repositories/tag_repository.dart';
 import '../../domain/entities/location.dart';
 import '../../domain/repositories/location_repository.dart';
 import '../providers/location_list_provider.dart';
+import '../room_templates.dart';
 import '../widgets/root_locations_body.dart';
 import '../widgets/location_contents_view.dart';
 import '../widgets/location_delete_dialogs.dart';
@@ -74,18 +74,21 @@ class _LocationListView extends StatelessWidget {
     final isReady = status == LocationListStatus.ready;
 
     return Scaffold(
-      appBar: AppBar(
-        leading: isRoot ? const AppDrawerButton() : null,
-        title: const _LocationTitle(),
-        actions: [
-          if (!isRoot && isReady)
-            IconButton(
-              tooltip: l10n.qrLabel,
-              icon: const Icon(Icons.qr_code_2),
-              onPressed: () => _showLabel(context),
+      // The Places tab has its own large header; inner levels get a bar
+      // with the way back and the QR label.
+      appBar: isRoot
+          ? null
+          : AppBar(
+              title: const _LocationTitle(),
+              actions: [
+                if (isReady)
+                  IconButton(
+                    tooltip: l10n.qrLabel,
+                    icon: const Icon(Icons.qr_code_2),
+                    onPressed: () => _showLabel(context),
+                  ),
+              ],
             ),
-        ],
-      ),
       body: AnimatedSwitcher(
         duration: motionAware(context, AppSpacing.fade),
         child: KeyedSubtree(
@@ -96,6 +99,8 @@ class _LocationListView extends StatelessWidget {
             ),
             LocationListStatus.error => const _LoadError(),
             LocationListStatus.ready when isRoot => RootLocationsBody(
+              onAddLocation: () => _addLocation(context),
+              onAddRoom: (room) => _addRoom(context, room),
               onOpenLocation: (location) => _openLocation(context, location),
               onRenameLocation: (location) =>
                   _renameLocation(context, location),
@@ -114,18 +119,19 @@ class _LocationListView extends StatelessWidget {
           },
         ),
       ),
-      floatingActionButton: !isReady
+      floatingActionButton: !isReady || isRoot
           ? null
-          : isRoot
-          ? FloatingActionButton.extended(
-              onPressed: () => _addLocation(context),
-              icon: const Icon(Icons.add),
-              label: Text(l10n.addLocation),
-            )
-          : FloatingActionButton.extended(
-              onPressed: () => _addItem(context),
-              icon: const Icon(Icons.add),
-              label: Text(l10n.addItem),
+          // Scaffold places the button by the keyboard only; lift it over
+          // the floating navigation bar, which the bottom padding covers.
+          : Padding(
+              padding: EdgeInsets.only(
+                bottom: MediaQuery.paddingOf(context).bottom,
+              ),
+              child: FloatingActionButton.extended(
+                onPressed: () => _addItem(context),
+                icon: const Icon(Icons.add),
+                label: Text(l10n.addItem),
+              ),
             ),
     );
   }
@@ -222,6 +228,18 @@ Future<void> _addLocation(BuildContext context) async {
     onSubmit: provider.createLocation,
   );
   if (context.mounted) _refreshAfterReturn(context);
+}
+
+/// Adds a top-level place named after [room] in one tap.
+Future<void> _addRoom(BuildContext context, RoomTemplate room) async {
+  final l10n = context.l10n;
+  final messenger = ScaffoldMessenger.of(context);
+  final name = room.label(l10n);
+  final error = await context.read<LocationListProvider>().createLocation(name);
+  messenger.showMessage(
+    error == null ? l10n.addedNamed(name) : localizeMessage(l10n, error),
+  );
+  if (error == null && context.mounted) _refreshAfterReturn(context);
 }
 
 Future<void> _renameLocation(BuildContext context, Location location) {

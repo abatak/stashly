@@ -30,6 +30,8 @@ import 'package:stashly/features/startup/domain/repositories/app_startup_reposit
 import 'package:stashly/features/tags/data/datasources/tag_local_data_source.dart';
 import 'package:stashly/features/tags/data/repositories/tag_repository_impl.dart';
 import 'package:stashly/features/voice/domain/services/speech_service.dart';
+import 'package:stashly/features/search/domain/recent_searches.dart';
+import 'package:stashly/app/shell/app_navigation_bar.dart';
 
 import 'fake_backup.dart';
 import 'fake_labels.dart';
@@ -80,6 +82,19 @@ class InMemoryLocaleSettingsRepository implements LocaleSettingsRepository {
   }
 }
 
+/// Recent searches kept in memory; [saved] is what was last stored.
+class InMemoryRecentSearchRepository implements RecentSearchRepository {
+  InMemoryRecentSearchRepository([this.saved = const []]);
+
+  List<String> saved;
+
+  @override
+  Future<List<String>> load() async => saved;
+
+  @override
+  Future<void> save(List<String> searches) async => saved = searches;
+}
+
 /// In-memory onboarding flag. Defaults to completed so existing tests open Home.
 class InMemoryOnboardingRepository implements OnboardingRepository {
   InMemoryOnboardingRepository({this.completed = true});
@@ -109,24 +124,18 @@ Finder findLocationNamed(String name) =>
 
 Finder findOpenSettings() => find.byIcon(Icons.settings_outlined);
 
-/// Opens the side menu from a tab screen. Icon-based, so it works in every
-/// language.
-Future<void> openMenu(WidgetTester tester) async {
-  await tester.tap(find.byIcon(Icons.menu_rounded));
-  await tester.pumpAndSettle();
-}
-
-/// Opens Settings through the side menu.
+/// Opens Settings from the button on Home, switching to Home first when
+/// another tab is showing.
 Future<void> openSettings(WidgetTester tester) async {
-  await openMenu(tester);
-  await tester.tap(
-    find.descendant(of: find.byType(Drawer), matching: findOpenSettings()),
-  );
+  if (findOpenSettings().evaluate().isEmpty) await openHomeTab(tester);
+  await tester.ensureVisible(findOpenSettings());
+  await tester.pumpAndSettle();
+  await tester.tap(findOpenSettings());
   await tester.pumpAndSettle();
 }
 
 Future<void> _openTab(WidgetTester tester, List<IconData> icons) async {
-  final bar = find.byType(NavigationBar);
+  final bar = find.byType(AppNavigationBar);
   for (final icon in icons) {
     final tab = find.descendant(of: bar, matching: find.byIcon(icon));
     if (tab.evaluate().isEmpty) continue;
@@ -141,14 +150,17 @@ Future<void> openHomeTab(WidgetTester tester) =>
     _openTab(tester, const [Icons.home_outlined, Icons.home_rounded]);
 
 Future<void> openSearchTab(WidgetTester tester) =>
-    _openTab(tester, const [Icons.search_rounded, Icons.manage_search_rounded]);
+    _openTab(tester, const [Icons.search_rounded]);
 
 Future<void> openLocationsTab(WidgetTester tester) =>
     _openTab(tester, const [Icons.place_outlined, Icons.place_rounded]);
 
-/// Opens Quick add from the home menu.
+Future<void> openHistoryTab(WidgetTester tester) =>
+    _openTab(tester, const [Icons.history_rounded]);
+
+/// Opens Quick add with the central button of the navigation bar.
 Future<void> openQuickAdd(WidgetTester tester) =>
-    tapAndSettle(tester, find.byIcon(Icons.add_box_outlined));
+    tapAndSettle(tester, find.byKey(AppNavigationBar.stashKey));
 
 Future<void> tapAndSettle(WidgetTester tester, Finder finder) async {
   if (find
@@ -179,6 +191,7 @@ Widget buildTestApp(
   CodeScanner? codeScanner,
   LabelPrinter? labelPrinter,
   BackupService? backupService,
+  RecentSearchRepository? recentSearchRepository,
   Key? key,
 }) {
   final locations = LocationRepositoryImpl(
@@ -229,5 +242,7 @@ Widget buildTestApp(
     codeScanner: codeScanner ?? FakeCodeScanner(),
     labelPrinter: labelPrinter ?? RecordingLabelPrinter(),
     backupService: backupService ?? FakeBackupService(),
+    recentSearchRepository:
+        recentSearchRepository ?? InMemoryRecentSearchRepository(),
   );
 }

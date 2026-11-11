@@ -37,9 +37,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get yourSpace => 'Ваше пространство';
 
   @override
-  String get recentlyAdded => 'Недавно добавленные';
-
-  @override
   String get themeSystem => 'Системная';
 
   @override
@@ -84,7 +81,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get onboardingRememberImageLabel =>
-      'Наушники, ключи, камера, кабели и книги в ящиках и коробках';
+      'Зимняя куртка дома, в шкафу спальни на верхней полке';
 
   @override
   String get onboardingFindTitle => 'Находите нужное вовремя.';
@@ -95,7 +92,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get onboardingFindImageLabel =>
-      'Поиск HDMI-адаптера по пути Дом, Офис, Стол и Ящик 2';
+      'Поиск паспорта показывает: кабинет, стол, верхний ящик';
 
   @override
   String get onboardingSpaceTitle => 'Ваши вещи. Ваше пространство.';
@@ -106,7 +103,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get onboardingSpaceImageLabel =>
-      'Ваше пространство: 24 вещи, 8 мест, 5 избранных, недавно камера, HDMI-адаптер и ключи';
+      'Обзор: число вещей, мест, одолженных и пропавших вещей, карточки спальни и гаража';
 
   @override
   String get cancel => 'Отмена';
@@ -206,23 +203,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get searching => 'Идёт поиск';
 
   @override
-  String get allTags => 'Все';
-
-  @override
   String get noLocationsYet => 'Пока нет мест';
-
-  @override
-  String get noLocationsYetMessage =>
-      'Добавьте место вроде «Дом» или «Офис», чтобы начать.';
 
   @override
   String get addLocation => 'Добавить место';
 
   @override
   String get addItem => 'Добавить вещь';
-
-  @override
-  String get activeRemindersOnly => 'Только активные напоминания';
 
   @override
   String get nothingAddedYet => 'Пока ничего нет';
@@ -907,32 +894,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String statLocations(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Места',
-      many: 'Мест',
-      few: 'Места',
-      one: 'Место',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String statReminders(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Напоминания',
-      many: 'Напоминаний',
-      few: 'Напоминания',
-      one: 'Напоминание',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String placeCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1445,9 +1406,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get home => 'Главная';
 
   @override
-  String get openMenu => 'Открыть меню';
-
-  @override
   String get greetingMorning => 'Доброе утро';
 
   @override
@@ -1455,21 +1413,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get greetingEvening => 'Добрый вечер';
-
-  @override
-  String get homeTagline => 'Все ваши вещи — там, где вы их оставили.';
-
-  @override
-  String get quickActions => 'Быстрые действия';
-
-  @override
-  String get quickAddHint => 'Фото, название и место';
-
-  @override
-  String get scanLabelHint => 'Откройте коробку по QR-метке';
-
-  @override
-  String get historyHint => 'Все перемещения и выдачи';
 
   @override
   String get noActivityYet => 'Пока ничего не произошло';
@@ -1483,4 +1426,187 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get activityInTrash => 'В корзине';
+
+  @override
+  String get navHome => 'Главная';
+
+  @override
+  String get navSearch => 'Поиск';
+
+  @override
+  String get navPlaces => 'Места';
+
+  @override
+  String get navHistory => 'История';
+
+  @override
+  String get stashAnItem => 'Убрать вещь';
+
+  @override
+  String get ageNow => 'сейчас';
+
+  @override
+  String ageMinutes(int count) {
+    return '$count мин';
+  }
+
+  @override
+  String ageHours(int count) {
+    return '$count ч';
+  }
+
+  @override
+  String ageDays(int count) {
+    return '$count дн.';
+  }
+
+  @override
+  String get homeSearchHint => 'Ключи, кабели, паспорт…';
+
+  @override
+  String get stashAnItemHint => 'Фото, имя, место';
+
+  @override
+  String get scanLabelShort => 'Открыть коробку';
+
+  @override
+  String get statItemsShort => 'Вещи';
+
+  @override
+  String get statPlacesShort => 'Места';
+
+  @override
+  String get statLentShort => 'Одолжено';
+
+  @override
+  String get statMissingShort => 'Пропало';
+
+  @override
+  String get yourSpaces => 'Ваши места';
+
+  @override
+  String get seeAll => 'Все';
+
+  @override
+  String spaceSummary(String items, String spots) {
+    return '$items · $spots';
+  }
+
+  @override
+  String spotCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count места',
+      many: '$count мест',
+      few: '$count места',
+      one: '1 место',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recentlyStashed => 'Недавно убрано';
+
+  @override
+  String get addFirstPlace => 'Добавьте первое место';
+
+  @override
+  String get addFirstPlaceHint =>
+      'Комнаты, шкафы и коробки станут адресами ваших вещей.';
+
+  @override
+  String get roomBedroom => 'Спальня';
+
+  @override
+  String get roomLivingRoom => 'Гостиная';
+
+  @override
+  String get roomKitchen => 'Кухня';
+
+  @override
+  String get roomGarage => 'Гараж';
+
+  @override
+  String get roomOffice => 'Кабинет';
+
+  @override
+  String get roomStorage => 'Кладовая';
+
+  @override
+  String get settingsTooltip => 'Настройки';
+
+  @override
+  String get filterAll => 'Все';
+
+  @override
+  String get filterHasPhoto => 'С фото';
+
+  @override
+  String get recentSearches => 'Недавние';
+
+  @override
+  String get clearRecentSearches => 'Очистить';
+
+  @override
+  String removeRecentSearch(String query) {
+    return 'Удалить «$query» из недавних';
+  }
+
+  @override
+  String get browseByTag => 'По тегам';
+
+  @override
+  String get needsAttention => 'Требует внимания';
+
+  @override
+  String lentToUntil(String person, String date) {
+    return 'У $person · до $date';
+  }
+
+  @override
+  String missingLastIn(String place) {
+    return 'Пропало · было в: $place';
+  }
+
+  @override
+  String get placesSubtitle => 'Где живут ваши вещи';
+
+  @override
+  String get exampleSpot => 'Шкаф · Верхняя полка';
+
+  @override
+  String get mapOutYourHome => 'Опишите свой дом';
+
+  @override
+  String get mapOutYourHomeMessage =>
+      'В местах есть комнаты, в комнатах — уголки, так у каждой вещи появляется точный адрес.';
+
+  @override
+  String get startWithARoom => 'Начните с комнаты';
+
+  @override
+  String get addARoom => 'Добавить комнату';
+
+  @override
+  String addRoomNamed(String name) {
+    return 'Добавить: $name';
+  }
+
+  @override
+  String get customLocation => 'Своё место';
+
+  @override
+  String addedNamed(String name) {
+    return 'Добавлено: «$name».';
+  }
+
+  @override
+  String get exampleItemJacket => 'Зимняя куртка';
+
+  @override
+  String get exampleItemPassport => 'Паспорт';
+
+  @override
+  String get exampleFindPath => 'Кабинет → Стол → Верхний ящик';
 }

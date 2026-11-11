@@ -144,7 +144,7 @@ class _ItemPhotoSectionState extends State<ItemPhotoSection> {
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
                 child: Material(
-                  color: colors.glassFill,
+                  color: colors.raised,
                   child: Stack(
                     fit: StackFit.expand,
                     children: [

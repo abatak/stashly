@@ -86,6 +86,10 @@ class LocationContentsView extends StatelessWidget {
               return LocationTile(
                 key: ValueKey(location.id),
                 location: location,
+                summary: context.read<LocationListProvider>().summaryOf(
+                  location.id,
+                ),
+                index: index,
                 onOpen: () => onOpenLocation(location),
                 onRename: () => onRenameLocation(location),
                 onDelete: () => onDeleteLocation(location),
@@ -116,8 +120,12 @@ class LocationContentsView extends StatelessWidget {
               );
             },
           ),
-        const SliverPadding(
-          padding: EdgeInsets.only(bottom: AppSpacing.fabClearance),
+        // Clear of the floating button and the navigation bar under it.
+        SliverPadding(
+          padding: EdgeInsets.only(
+            bottom:
+                AppSpacing.fabClearance + MediaQuery.paddingOf(context).bottom,
+          ),
         ),
       ],
     );

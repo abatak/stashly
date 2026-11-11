@@ -2,30 +2,29 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
+import 'onboarding_scenes.dart';
 
-/// Onboarding artwork: a rounded 4:3 picture that fills its frame, with a
-/// soft accent glow behind it and a gentle parallax while swiping.
+/// Onboarding artwork: a rounded 4:3 card holding a small scene built from
+/// the app's own pieces, with a soft accent glow and a gentle parallax
+/// while swiping.
 ///
 /// [offset] is how far this page is from the centre (-1 to 1); [focus] is
 /// 1 when the page is fully on screen.
 class OnboardingIllustration extends StatelessWidget {
   const OnboardingIllustration({
-    required this.assetPath,
+    required this.scene,
     required this.semanticLabel,
     this.focus = 1,
     this.offset = 0,
     super.key,
   });
 
-  final String assetPath;
+  final OnboardingScene scene;
   final String semanticLabel;
   final double focus;
   final double offset;
 
   static const double _aspectRatio = 4 / 3;
-
-  /// Extra zoom so the parallax shift never reveals the frame's edge.
-  static const double _parallaxZoom = 1.12;
 
   @override
   Widget build(BuildContext context) {
@@ -36,81 +35,44 @@ class OnboardingIllustration extends StatelessWidget {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        // The largest 4:3 frame that fits, so the picture is never
-        // letterboxed and never cropped by the layout.
+        // The largest 4:3 frame that fits, so the scene is never cropped
+        // by the layout.
         final width = constraints.maxWidth
             .clamp(0.0, constraints.maxHeight * _aspectRatio)
             .toDouble();
         final height = width / _aspectRatio;
         final shift = reduceMotion ? 0.0 : -offset * width * 0.06;
-        // Decode at the size shown (zoom included), not the file's size.
-        final decodeWidth =
-            (width * _parallaxZoom * MediaQuery.devicePixelRatioOf(context))
-                .ceil();
 
         return Center(
           child: Transform.scale(
             scale: scale,
-            child: SizedBox(
-              width: width,
-              height: height,
-              child: Stack(
-                clipBehavior: Clip.none,
-                children: [
-                  // Accent glow that brightens as the page comes into focus.
-                  Positioned.fill(
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        borderRadius: radius,
-                        boxShadow: [
-                          BoxShadow(
-                            color: colors.primary.withValues(
-                              alpha: 0.28 * focus,
-                            ),
-                            blurRadius: 48,
-                            spreadRadius: -4,
-                            offset: const Offset(0, 18),
-                          ),
-                          ...colors.glassShadow,
-                        ],
-                      ),
+            child: Semantics(
+              image: true,
+              label: semanticLabel,
+              child: Container(
+                width: width,
+                height: height,
+                decoration: BoxDecoration(
+                  color: colors.surface,
+                  borderRadius: radius,
+                  border: Border.all(color: colors.line),
+                  boxShadow: [
+                    // Accent glow that brightens as the page comes into focus.
+                    BoxShadow(
+                      color: colors.primary.withValues(alpha: 0.22 * focus),
+                      blurRadius: 48,
+                      spreadRadius: -6,
+                      offset: const Offset(0, 18),
                     ),
+                  ],
+                ),
+                child: ClipRRect(
+                  borderRadius: radius,
+                  child: Transform.translate(
+                    offset: Offset(shift, 0),
+                    child: OnboardingSceneView(scene: scene),
                   ),
-                  Positioned.fill(
-                    child: Semantics(
-                      image: true,
-                      label: semanticLabel,
-                      child: ClipRRect(
-                        borderRadius: radius,
-                        child: Transform.translate(
-                          offset: Offset(shift, 0),
-                          child: Transform.scale(
-                            scale: _parallaxZoom,
-                            child: Image.asset(
-                              assetPath,
-                              cacheWidth: decodeWidth > 0 ? decodeWidth : null,
-                              fit: BoxFit.cover,
-                              filterQuality: FilterQuality.medium,
-                              gaplessPlayback: true,
-                              excludeFromSemantics: true,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                  // Hairline edge so the picture sits on the glass canvas.
-                  Positioned.fill(
-                    child: IgnorePointer(
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          borderRadius: radius,
-                          border: Border.all(color: colors.glassBorder),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
+                ),
               ),
             ),
           ),

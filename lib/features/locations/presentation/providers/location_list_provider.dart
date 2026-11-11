@@ -1,10 +1,10 @@
-
 import 'package:flutter/foundation.dart';
 
 import '../../../../core/async/parallel.dart';
 import '../../../../core/error/failures.dart';
 import '../../domain/entities/location.dart';
 import '../../domain/entities/location_contents.dart';
+import '../../domain/entities/location_summary.dart';
 import '../../domain/repositories/location_repository.dart';
 
 enum LocationListStatus { loading, ready, error }
@@ -45,6 +45,7 @@ class LocationListProvider extends ChangeNotifier {
   String? _errorMessage;
   List<Location> _path = const [];
   List<Location> _children = const [];
+  Map<String, LocationSummary> _summaries = const {};
   bool _isSaving = false;
   bool _isDisposed = false;
 
@@ -54,6 +55,9 @@ class LocationListProvider extends ChangeNotifier {
   /// Ancestors and the current location, from the root down.
   List<Location> get path => _path;
   List<Location> get children => _children;
+
+  /// How much each child holds, by location id.
+  LocationSummary? summaryOf(String locationId) => _summaries[locationId];
 
   /// Null when viewing the root level.
   Location? get currentLocation => _path.isEmpty ? null : _path.last;
@@ -65,17 +69,17 @@ class LocationListProvider extends ChangeNotifier {
 
     try {
       final id = locationId;
-      final (path, children) = await parallel2(
+      final (path, summaries) = await parallel2(
         id == null
             ? Future.value(const <Location>[])
             : _repository.getLocationPath(id),
-        _repository.getChildLocations(id),
+        _repository.getChildSummaries(id),
       );
       if (id != null && path.isEmpty) {
         throw const NotFoundFailure('This location no longer exists.');
       }
       _path = path;
-      _children = children;
+      _setChildren(summaries);
       _status = LocationListStatus.ready;
     } on Failure catch (failure) {
       _status = LocationListStatus.error;
@@ -130,12 +134,19 @@ class LocationListProvider extends ChangeNotifier {
 
   Future<void> _reloadChildren() async {
     try {
-      _children = await _repository.getChildLocations(locationId);
+      _setChildren(await _repository.getChildSummaries(locationId));
     } on Failure catch (failure) {
       _status = LocationListStatus.error;
       _errorMessage = failure.message;
     }
     _notify();
+  }
+
+  void _setChildren(List<LocationSummary> summaries) {
+    _children = [for (final summary in summaries) summary.location];
+    _summaries = {
+      for (final summary in summaries) summary.location.id: summary,
+    };
   }
 
   void _notify() {

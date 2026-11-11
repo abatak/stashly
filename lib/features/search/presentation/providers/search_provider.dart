@@ -1,4 +1,3 @@
-
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -60,6 +59,7 @@ class SearchProvider extends ChangeNotifier {
   String _query = '';
   String? _selectedTagId;
   ItemStatus? _selectedStatus;
+  bool _hasPhoto = false;
   List<Tag> _availableTags = const [];
   List<ItemSearchResult> _results = const [];
   String? _errorMessage;
@@ -73,11 +73,15 @@ class SearchProvider extends ChangeNotifier {
   String get query => _query;
   String? get selectedTagId => _selectedTagId;
   ItemStatus? get selectedStatus => _selectedStatus;
+
+  /// Whether only items with a photo are shown.
+  bool get hasPhoto => _hasPhoto;
   List<Tag> get availableTags => _availableTags;
   List<ItemSearchResult> get results => _results;
   String? get errorMessage => _errorMessage;
 
-  bool get hasActiveFilter => _selectedTagId != null || _selectedStatus != null;
+  bool get hasActiveFilter =>
+      _selectedTagId != null || _selectedStatus != null || _hasPhoto;
 
   Future<void> loadTags() async {
     try {
@@ -124,6 +128,22 @@ class SearchProvider extends ChangeNotifier {
     return _applyFilters();
   }
 
+  /// Shows only items with a photo, or every item when false.
+  Future<void> selectHasPhoto(bool value) {
+    if (value == _hasPhoto) return Future.value();
+    _hasPhoto = value;
+    return _applyFilters();
+  }
+
+  /// Turns every filter off ("All"), keeping the typed query.
+  Future<void> clearFilters() {
+    if (!hasActiveFilter) return Future.value();
+    _selectedTagId = null;
+    _selectedStatus = null;
+    _hasPhoto = false;
+    return _applyFilters();
+  }
+
   Future<void> _applyFilters() {
     if (_query.isEmpty && !hasActiveFilter) {
       _resetQuery();
@@ -144,6 +164,7 @@ class SearchProvider extends ChangeNotifier {
     _query = '';
     _selectedTagId = null;
     _selectedStatus = null;
+    _hasPhoto = false;
     _results = const [];
     _errorMessage = null;
     _status = SearchStatus.idle;
@@ -172,6 +193,7 @@ class SearchProvider extends ChangeNotifier {
         query,
         tagId: _selectedTagId,
         status: _selectedStatus,
+        hasPhoto: _hasPhoto,
       );
       final ids = {for (final item in items) item.id};
       final locationIds = {for (final item in items) item.locationId};

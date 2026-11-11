@@ -9,7 +9,6 @@
   "items": "Items",
   "item": "Item",
   "yourSpace": "Your Space",
-  "recentlyAdded": "Recently added",
   "themeSystem": "System",
   "themeLight": "Light",
   "themeDark": "Dark",
@@ -24,13 +23,13 @@
   "getStartedLabel": "Get started",
   "onboardingRememberTitle": "Remember where everything is.",
   "onboardingRememberDescription": "Keep track of your belongings and exactly where you put them.",
-  "onboardingRememberImageLabel": "Organized headphones, keys, camera, cables, and books in drawers and storage boxes",
+  "onboardingRememberImageLabel": "A winter jacket stored at home, in the bedroom wardrobe on the top shelf",
   "onboardingFindTitle": "Find it when you need it.",
   "onboardingFindDescription": "Search your items, browse locations, and get straight to where they are stored.",
-  "onboardingFindImageLabel": "Search for HDMI Adapter with a location path through Home, Office, Desk, and Drawer 2",
+  "onboardingFindImageLabel": "A search for a passport shows it in the office, desk, top drawer",
   "onboardingSpaceTitle": "Your things. Your space.",
   "onboardingSpaceDescription": "Keep everything organized, easy to find, and always within reach.",
-  "onboardingSpaceImageLabel": "Your Space with 24 items, 8 locations, 5 favorites, and recently added camera, HDMI adapter, and keys",
+  "onboardingSpaceImageLabel": "An overview with counts of items, places, lent and missing things, and cards for the bedroom and garage",
   "cancel": "Cancel",
   "delete": "Delete",
   "save": "Save",
@@ -63,12 +62,9 @@
   "tryDifferentSearchTerm": "Try a different search term.",
   "searchDidNotWork": "Search didn’t work",
   "searching": "Searching",
-  "allTags": "All",
   "noLocationsYet": "No locations yet",
-  "noLocationsYetMessage": "Add a place like Home or Office to start organizing.",
   "addLocation": "Add location",
   "addItem": "Add item",
-  "activeRemindersOnly": "Active reminders only",
   "nothingAddedYet": "Nothing added yet",
   "startByAddingFirstItem": "Start by adding your first item.",
   "couldNotLoadLocations": "Couldn’t load locations",
@@ -565,22 +561,6 @@
       }
     }
   },
-  "statLocations": "{count, plural, one{Location} other{Locations}}",
-  "@statLocations": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "statReminders": "{count, plural, one{Reminder} other{Reminders}}",
-  "@statReminders": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "placeCount": "{count, plural, one{1 place} other{{count} places}}",
   "@placeCount": {
     "placeholders": {
@@ -956,17 +936,138 @@
   "createBackupFailed": "Stashly couldn’t create the backup.",
   "restoreBackupFailed": "Stashly couldn’t restore the backup. Your data was not changed.",
   "home": "Home",
-  "openMenu": "Open menu",
   "greetingMorning": "Good morning",
   "greetingAfternoon": "Good afternoon",
   "greetingEvening": "Good evening",
-  "homeTagline": "Everything you own, right where you left it.",
-  "quickActions": "Quick actions",
-  "quickAddHint": "Photo, name and place",
-  "scanLabelHint": "Open a box from its QR label",
-  "historyHint": "Every move and loan",
   "noActivityYet": "Nothing has happened yet",
   "noActivityYetMessage": "Added, moved, lent and deleted items will show up here.",
   "couldNotLoadActivity": "Couldn’t load the history",
-  "activityInTrash": "In the trash"
+  "activityInTrash": "In the trash",
+  "navHome": "Home",
+  "navSearch": "Search",
+  "navPlaces": "Places",
+  "navHistory": "History",
+  "stashAnItem": "Stash an item",
+  "ageNow": "now",
+  "ageMinutes": "{count}m",
+  "@ageMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ageHours": "{count}h",
+  "@ageHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ageDays": "{count}d",
+  "@ageDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeSearchHint": "Find keys, cables, passport…",
+  "stashAnItemHint": "Snap it, name it, place it",
+  "scanLabelShort": "Open a box",
+  "statItemsShort": "Items",
+  "statPlacesShort": "Places",
+  "statLentShort": "Lent out",
+  "statMissingShort": "Missing",
+  "yourSpaces": "Your spaces",
+  "seeAll": "See all",
+  "spaceSummary": "{items} · {spots}",
+  "@spaceSummary": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      },
+      "spots": {
+        "type": "String"
+      }
+    }
+  },
+  "spotCount": "{count, plural, =1{1 spot} other{{count} spots}}",
+  "@spotCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recentlyStashed": "Recently stashed",
+  "addFirstPlace": "Add your first place",
+  "addFirstPlaceHint": "Rooms, cupboards and boxes become addresses for your things.",
+  "roomBedroom": "Bedroom",
+  "roomLivingRoom": "Living room",
+  "roomKitchen": "Kitchen",
+  "roomGarage": "Garage",
+  "roomOffice": "Office",
+  "roomStorage": "Storage",
+  "settingsTooltip": "Settings",
+  "filterAll": "All",
+  "filterHasPhoto": "Has photo",
+  "recentSearches": "Recent",
+  "clearRecentSearches": "Clear",
+  "removeRecentSearch": "Remove “{query}” from recent",
+  "@removeRecentSearch": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "browseByTag": "Browse by tag",
+  "needsAttention": "Needs attention",
+  "lentToUntil": "Lent to {person} · due {date}",
+  "@lentToUntil": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "missingLastIn": "Missing · last in {place}",
+  "@missingLastIn": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "placesSubtitle": "Where your things live",
+  "exampleSpot": "Wardrobe · Top shelf",
+  "mapOutYourHome": "Map out your home",
+  "mapOutYourHomeMessage": "Places hold rooms, rooms hold spots — so every item gets an exact address you can find again.",
+  "startWithARoom": "Start with a room",
+  "addARoom": "Add a room",
+  "addRoomNamed": "Add {name}",
+  "@addRoomNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "customLocation": "Custom location",
+  "addedNamed": "Added “{name}”.",
+  "@addedNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "exampleItemJacket": "Winter jacket",
+  "exampleItemPassport": "Passport",
+  "exampleFindPath": "Office → Desk → Top drawer"
 }

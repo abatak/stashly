@@ -110,11 +110,14 @@ void main() {
     expect(find.text('Video Adapter'), findsNothing);
     expect(await items.getAllItems(), isEmpty);
 
-    // Clearing returns to the initial hint.
+    // Clearing shows the searches that led to an item, newest first.
     await tapAndSettle(tester, find.byTooltip('Clear search'));
+    expect(find.text('Recent'), findsOneWidget);
+    expect(find.text('video'), findsOneWidget);
+    expect(find.text('hdmi'), findsOneWidget);
     expect(
-      find.text('Search for an item or tag to find where you stored it.'),
-      findsOneWidget,
+      tester.getTopLeft(find.text('video')).dy,
+      lessThan(tester.getTopLeft(find.text('hdmi')).dy),
     );
   });
 

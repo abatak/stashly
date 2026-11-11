@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stashly/core/database/app_database.dart';
 import 'package:stashly/core/error/failures.dart';
+import 'package:stashly/features/home/presentation/pages/home_page.dart';
 
 import '../../helpers/fake_backup.dart';
 import '../../helpers/test_app.dart';
@@ -69,6 +70,6 @@ void main() {
 
     expect(backups.restored, 1);
     expect(find.text('Backup restored.'), findsOneWidget);
-    expect(find.text('Stashly'), findsOneWidget);
+    expect(find.byType(HomePage), findsOneWidget);
   });
 }

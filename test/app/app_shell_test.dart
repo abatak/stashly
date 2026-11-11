@@ -7,6 +7,7 @@ import 'package:stashly/features/items/data/repositories/item_repository_impl.da
 import 'package:stashly/features/items/data/repositories/item_status_repository_impl.dart';
 import 'package:stashly/features/locations/data/datasources/location_local_data_source.dart';
 import 'package:stashly/features/locations/data/repositories/location_repository_impl.dart';
+import 'package:stashly/features/home/presentation/pages/home_page.dart';
 import 'package:stashly/features/search/presentation/pages/search_page.dart';
 
 import '../helpers/test_app.dart';
@@ -35,9 +36,6 @@ void main() {
     await tester.pumpWidget(buildTestApp(appDatabase));
     await tester.pumpAndSettle();
   }
-
-  Finder inDrawer(Finder finder) =>
-      find.descendant(of: find.byType(Drawer), matching: finder);
 
   testWidgets('tabs keep their place and the open tab resets on a re-tap', (
     tester,
@@ -71,53 +69,56 @@ void main() {
 
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    expect(find.text('Quick actions'), findsOneWidget);
+    expect(find.byType(HomePage), findsOneWidget);
   });
 
-  testWidgets('the home menu opens locations, scan and quick add', (
+  testWidgets('home opens places, scan, quick add and settings', (
     tester,
   ) async {
     await locations.createLocation(name: 'Garage');
     await pumpApp(tester);
 
-    expect(find.bySemanticsLabel('Locations. 1 place'), findsOneWidget);
-    await tapAndSettle(tester, find.bySemanticsLabel('Locations. 1 place'));
+    await tapAndSettle(tester, find.bySemanticsLabel('1 place'));
     expect(findLocationNamed('Garage'), findsOneWidget);
 
     await openHomeTab(tester);
-    await tapAndSettle(tester, find.text('Scan label'));
+    await tapAndSettle(tester, find.bySemanticsLabel('Scan label. Open a box'));
     expect(find.byTooltip('Flashlight'), findsOneWidget);
+    await tapAndSettle(tester, find.byType(BackButton));
+
+    await tapAndSettle(
+      tester,
+      find.bySemanticsLabel('Stash an item. Snap it, name it, place it'),
+    );
+    expect(find.text('What is it?'), findsOneWidget);
     await tapAndSettle(tester, find.byType(BackButton));
 
     await openQuickAdd(tester);
     expect(find.text('What is it?'), findsOneWidget);
-  });
-
-  testWidgets('the side menu opens history, trash and settings', (
-    tester,
-  ) async {
-    await pumpApp(tester);
-
-    await openMenu(tester);
-    expect(inDrawer(find.text('History')), findsOneWidget);
-    expect(inDrawer(find.text('Trash')), findsOneWidget);
-    expect(inDrawer(find.text('Settings')), findsOneWidget);
-
-    await tapAndSettle(tester, inDrawer(find.text('Trash')));
-    expect(find.text('Trash'), findsOneWidget);
-    expect(find.byType(Drawer), findsNothing);
-    await tapAndSettle(tester, find.byType(BackButton));
-
-    await openMenu(tester);
-    await tapAndSettle(tester, inDrawer(find.text('History')));
-    expect(find.text('Nothing has happened yet'), findsOneWidget);
     await tapAndSettle(tester, find.byType(BackButton));
 
     await openSettings(tester);
     expect(find.text('Settings'), findsOneWidget);
   });
 
-  testWidgets('history lists what happened to every item', (tester) async {
+  testWidgets('a place card on home opens that place', (tester) async {
+    final garage = await locations.createLocation(name: 'Garage');
+    await locations.createLocation(name: 'Shelf', parentId: garage.id);
+    await items.createItem(name: 'Drill', locationId: garage.id);
+    await pumpApp(tester);
+
+    expect(find.text('1 item · 1 spot'), findsOneWidget);
+    await tapAndSettle(
+      tester,
+      find.bySemanticsLabel('Garage. 1 item · 1 spot'),
+    );
+    expect(find.text('Shelf'), findsOneWidget);
+    expect(find.byType(BackButton), findsOneWidget);
+  });
+
+  testWidgets('history is a tab and lists what happened to every item', (
+    tester,
+  ) async {
     final garage = await locations.createLocation(name: 'Garage');
     final attic = await locations.createLocation(name: 'Attic');
     final drill = await items.createItem(name: 'Drill', locationId: garage.id);
@@ -126,8 +127,8 @@ void main() {
     await items.trashItem(saw.id);
     await pumpApp(tester);
 
-    await openMenu(tester);
-    await tapAndSettle(tester, inDrawer(find.text('History')));
+    await openHistoryTab(tester);
+    expect(find.byType(BackButton), findsNothing);
 
     expect(find.text('Today'), findsOneWidget);
     expect(find.text('Lent to Ana'), findsOneWidget);

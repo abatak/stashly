@@ -93,10 +93,17 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
-  assets:
-    - assets/onboarding/onboarding_remember.png
-    - assets/onboarding/onboarding_find.png
-    - assets/onboarding/onboarding_space.png
+  # Headings. Static weights cut from the variable Google Fonts release
+  # (SIL Open Font License, see assets/fonts/PlusJakartaSans-OFL.txt).
+  fonts:
+    - family: PlusJakartaSans
+      fonts:
+        - asset: assets/fonts/PlusJakartaSans-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/PlusJakartaSans-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/PlusJakartaSans-ExtraBold.ttf
+          weight: 800
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

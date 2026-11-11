@@ -26,6 +26,7 @@ import 'features/reminders/data/datasources/local_notification_service.dart';
 import 'features/reminders/data/datasources/reminder_local_data_source.dart';
 import 'features/reminders/data/repositories/reminder_repository_impl.dart';
 import 'features/reminders/domain/services/reminder_service.dart';
+import 'features/search/data/recent_search_repository_impl.dart';
 import 'features/settings/data/locale_settings_repository_impl.dart';
 import 'features/settings/data/theme_settings_repository_impl.dart';
 import 'features/startup/data/repositories/app_startup_repository_impl.dart';
@@ -89,6 +90,7 @@ void main() {
       speechService: DeviceSpeechService(),
       codeScanner: CameraCodeScanner(),
       labelPrinter: PdfLabelPrinter(),
+      recentSearchRepository: RecentSearchRepositoryImpl(),
       backupService: ZipBackupService(
         database: appDatabase,
         reminders: reminderService,

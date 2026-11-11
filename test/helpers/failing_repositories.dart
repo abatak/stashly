@@ -3,10 +3,12 @@ import 'package:stashly/features/items/domain/entities/item.dart';
 import 'package:stashly/features/items/domain/repositories/item_repository.dart';
 import 'package:stashly/features/locations/domain/entities/location.dart';
 import 'package:stashly/features/locations/domain/entities/location_contents.dart';
+import 'package:stashly/features/locations/domain/entities/location_summary.dart';
 import 'package:stashly/features/locations/domain/repositories/location_repository.dart';
 import 'package:stashly/features/reminders/domain/entities/reminder.dart';
 import 'package:stashly/features/reminders/domain/repositories/reminder_repository.dart';
 import 'package:stashly/features/tags/domain/entities/tag.dart';
+import 'package:stashly/features/tags/domain/entities/tag_usage.dart';
 import 'package:stashly/features/tags/domain/repositories/tag_repository.dart';
 
 const testFailure = DatabaseFailure('Boom.');
@@ -27,6 +29,9 @@ class FailingLocationRepository implements LocationRepository {
 
   @override
   Future<List<Location>> getAllLocations() => _fail();
+
+  @override
+  Future<List<LocationSummary>> getChildSummaries(String? parentId) => _fail();
 
   @override
   Future<int> countLocations() => _fail();
@@ -81,6 +86,7 @@ class FailingItemRepository implements ItemRepository {
     String query, {
     String? tagId,
     ItemStatus? status,
+    bool hasPhoto = false,
   }) => _fail();
 
   @override
@@ -160,6 +166,9 @@ class FailingTagRepository implements TagRepository {
 
   @override
   Future<List<Tag>> getAllTags() => _fail();
+
+  @override
+  Future<List<TagUsage>> getTagUsage({int limit = 12}) => _fail();
 
   @override
   Future<List<Tag>> getTagsForItem(String itemId) => _fail();

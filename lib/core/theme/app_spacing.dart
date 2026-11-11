@@ -6,13 +6,33 @@ abstract final class AppSpacing {
   static const double lg = 24;
   static const double xl = 32;
 
-  static const double radiusMd = 12;
+  static const double radiusMd = 14;
+
+  /// Stat tiles and room buttons.
+  static const double radiusTile = 16;
+
+  /// Text and search fields.
+  static const double radiusField = 18;
   static const double radiusLg = 20;
-  static const double radiusXl = 28;
+  static const double radiusXl = 26;
 
   static const double iconSm = 20;
+
+  /// Rounded square behind a row or card icon.
+  static const double iconTile = 40;
+
+  /// Thumbnail or icon tile at the start of a list row.
+  static const double rowLeading = 46;
+
+  /// Smallest comfortable touch target.
+  static const double touchTarget = 44;
+
+  /// The floating navigation bar and its gap to the screen edges.
+  static const double navHeight = 72;
+  static const double navMargin = 16;
+  static const double navCenterButton = 54;
   static const double iconLg = 48;
-  static const double searchBarHeight = 52;
+  static const double searchBarHeight = 54;
   static const double buttonHeight = 52;
 
   /// Widest a full-width primary button gets on large screens.
