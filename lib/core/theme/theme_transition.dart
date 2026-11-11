@@ -44,10 +44,9 @@ class ThemeTransitionState extends State<ThemeTransition>
     curve: Curves.easeInOutCubic,
   );
 
-  ui.Image? _snapshot;
-  Offset _origin = Offset.zero;
-
-  bool get _revealing => _snapshot != null;
+  /// The old screen and where the circle grows from, while revealing.
+  final ValueNotifier<({ui.Image snapshot, Offset origin})?> _reveal =
+      ValueNotifier(null);
 
   /// Applies [change] with a reveal from [origin] (global coordinates).
   /// Without animations (reduced motion) the change is applied directly.
@@ -62,24 +61,21 @@ class ThemeTransitionState extends State<ThemeTransition>
     final view = View.of(context);
     final reduceMotion =
         view.platformDispatcher.accessibilityFeatures.disableAnimations;
-    if (reduceMotion || boundary == null || _revealing) {
+    if (reduceMotion || boundary == null || _reveal.value != null) {
       change();
       return;
     }
 
     final snapshot = boundary.toImageSync(pixelRatio: view.devicePixelRatio);
     final local = boundary.globalToLocal(origin);
-    setState(() {
-      _snapshot = snapshot;
-      _origin = local;
-    });
+    _reveal.value = (snapshot: snapshot, origin: local);
     change();
     try {
       await _controller.forward(from: 0).orCancel;
     } on TickerCanceled {
       // Disposed mid-reveal; nothing left to clean up on screen.
     } finally {
-      if (mounted) setState(() => _snapshot = null);
+      if (mounted) _reveal.value = null;
       snapshot.dispose();
     }
   }
@@ -87,35 +83,37 @@ class ThemeTransitionState extends State<ThemeTransition>
   @override
   void dispose() {
     _controller.dispose();
+    _reveal.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final snapshot = _snapshot;
-    return Stack(
-      textDirection: TextDirection.ltr,
-      children: [
-        RepaintBoundary(
-          key: _boundaryKey,
-          child: widget.builder(context, _revealing),
-        ),
-        if (snapshot != null)
-          Positioned.fill(
-            child: IgnorePointer(
-              child: AnimatedBuilder(
-                animation: _progress,
-                builder: (context, _) => CustomPaint(
+    return ValueListenableBuilder(
+      valueListenable: _reveal,
+      builder: (context, reveal, _) => Stack(
+        textDirection: TextDirection.ltr,
+        children: [
+          RepaintBoundary(
+            key: _boundaryKey,
+            child: widget.builder(context, reveal != null),
+          ),
+          if (reveal != null)
+            Positioned.fill(
+              child: IgnorePointer(
+                // The painter repaints from the animation directly, without
+                // rebuilding any widgets per frame.
+                child: CustomPaint(
                   painter: _RevealPainter(
-                    snapshot: snapshot,
-                    origin: _origin,
-                    progress: _progress.value,
+                    snapshot: reveal.snapshot,
+                    origin: reveal.origin,
+                    progress: _progress,
                   ),
                 ),
               ),
             ),
-          ),
-      ],
+        ],
+      ),
     );
   }
 }
@@ -126,11 +124,11 @@ class _RevealPainter extends CustomPainter {
     required this.snapshot,
     required this.origin,
     required this.progress,
-  });
+  }) : super(repaint: progress);
 
   final ui.Image snapshot;
   final Offset origin;
-  final double progress;
+  final Animation<double> progress;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -143,7 +141,9 @@ class _RevealPainter extends CustomPainter {
     ].map((corner) => (corner - origin).distance).reduce(math.max);
 
     final hole = Path()
-      ..addOval(Rect.fromCircle(center: origin, radius: maxRadius * progress));
+      ..addOval(
+        Rect.fromCircle(center: origin, radius: maxRadius * progress.value),
+      );
     final visible = Path.combine(
       PathOperation.difference,
       Path()..addRect(Offset.zero & size),
@@ -164,5 +164,5 @@ class _RevealPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_RevealPainter old) =>
-      old.progress != progress || old.snapshot != snapshot;
+      old.snapshot != snapshot || old.origin != origin;
 }

@@ -219,7 +219,11 @@ class _ThemedApp extends StatelessWidget {
                 decoration: BoxDecoration(
                   gradient: AppColors.of(context).canvasGlowGradient,
                 ),
-                child: SafeArea(top: false, bottom: false, child: body),
+                // Pages repaint on every transition and scroll; the boundary
+                // keeps the gradients behind them from being repainted too.
+                child: RepaintBoundary(
+                  child: SafeArea(top: false, bottom: false, child: body),
+                ),
               ),
             ),
           );

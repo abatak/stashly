@@ -79,14 +79,22 @@ class _ActionTile extends StatefulWidget {
 }
 
 class _ActionTileState extends State<_ActionTile> {
-  bool _shown = false;
+  /// Flips after the first frame to play the entrance; only the animation
+  /// wrappers listen, so the tile itself is built once.
+  final ValueNotifier<bool> _shown = ValueNotifier(false);
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) setState(() => _shown = true);
+      if (mounted) _shown.value = true;
     });
+  }
+
+  @override
+  void dispose() {
+    _shown.dispose();
+    super.dispose();
   }
 
   @override
@@ -99,57 +107,59 @@ class _ActionTileState extends State<_ActionTile> {
       AppSpacing.fade + AppSpacing.press * widget.index,
     );
 
-    return AnimatedSlide(
-      offset: _shown ? Offset.zero : const Offset(0, 0.08),
-      duration: duration,
-      curve: Curves.easeOutCubic,
-      child: AnimatedOpacity(
-        opacity: _shown ? 1 : 0,
+    return ValueListenableBuilder<bool>(
+      valueListenable: _shown,
+      builder: (context, shown, child) => AnimatedSlide(
+        offset: shown ? Offset.zero : const Offset(0, 0.08),
         duration: duration,
-        curve: Curves.easeOut,
-        child: GlassCard(
-          onTap: action.onTap,
-          semanticLabel: '${action.title}. ${action.subtitle}',
-          excludeChildSemantics: true,
-          padding: const EdgeInsets.all(AppSpacing.md),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [
-                      action.color.withValues(alpha: 0.22),
-                      action.color.withValues(alpha: 0.08),
-                    ],
-                  ),
-                  borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+        curve: Curves.easeOutCubic,
+        child: AnimatedOpacity(
+          opacity: shown ? 1 : 0,
+          duration: duration,
+          curve: Curves.easeOut,
+          child: child,
+        ),
+      ),
+      child: GlassCard(
+        onTap: action.onTap,
+        semanticLabel: '${action.title}. ${action.subtitle}',
+        excludeChildSemantics: true,
+        padding: const EdgeInsets.all(AppSpacing.md),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    action.color.withValues(alpha: 0.22),
+                    action.color.withValues(alpha: 0.08),
+                  ],
                 ),
-                child: Padding(
-                  padding: const EdgeInsets.all(AppSpacing.sm),
-                  child: Icon(action.icon, color: action.color),
-                ),
+                borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
               ),
-              const SizedBox(height: AppSpacing.sm),
-              Text(
-                action.title,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: textTheme.titleSmall,
+              child: Padding(
+                padding: const EdgeInsets.all(AppSpacing.sm),
+                child: Icon(action.icon, color: action.color),
               ),
-              const SizedBox(height: AppSpacing.xs / 2),
-              Text(
-                action.subtitle,
-                maxLines: 3,
-                overflow: TextOverflow.ellipsis,
-                style: textTheme.bodySmall?.copyWith(
-                  color: colors.textSecondary,
-                ),
-              ),
-            ],
-          ),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            Text(
+              action.title,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: textTheme.titleSmall,
+            ),
+            const SizedBox(height: AppSpacing.xs / 2),
+            Text(
+              action.subtitle,
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+              style: textTheme.bodySmall?.copyWith(color: colors.textSecondary),
+            ),
+          ],
         ),
       ),
     );

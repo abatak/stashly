@@ -1,5 +1,7 @@
+
 import 'package:flutter/foundation.dart';
 
+import '../../../../core/async/parallel.dart';
 import '../../../../core/error/failures.dart';
 import '../../../tags/domain/entities/tag.dart';
 import '../../../tags/domain/repositories/tag_repository.dart';
@@ -49,11 +51,14 @@ class ItemListProvider extends ChangeNotifier {
     }
 
     try {
-      _items = await _repository.getItemsByLocation(locationId);
-      _tagsByItem = await _tags.getTagsForItems({
-        for (final item in _items) item.id,
-      });
-      _photoFiles = await loadCoverPhotoFiles(_photos, _items);
+      final items = await _repository.getItemsByLocation(locationId);
+      final (tags, photoFiles) = await parallel2(
+        _tags.getTagsForItems({for (final item in items) item.id}),
+        loadCoverPhotoFiles(_photos, items),
+      );
+      _items = items;
+      _tagsByItem = tags;
+      _photoFiles = photoFiles;
       _status = ItemListStatus.ready;
     } on Failure catch (failure) {
       _status = ItemListStatus.error;

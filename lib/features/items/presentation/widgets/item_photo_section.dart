@@ -43,12 +43,28 @@ class ItemPhotoSection extends StatefulWidget {
 class _ItemPhotoSectionState extends State<ItemPhotoSection> {
   static const double _aspectRatio = 4 / 3;
   final PageController _pages = PageController();
-  int _index = 0;
+
+  /// The page on screen. Swiping updates only the parts that show it (the
+  /// counter, dots and buttons), not the pages themselves.
+  final ValueNotifier<int> _index = ValueNotifier(0);
 
   @override
   void dispose() {
     _pages.dispose();
+    _index.dispose();
     super.dispose();
+  }
+
+  /// [_index] kept inside the list, which may have shrunk since the swipe.
+  Widget _withIndex(
+    int count,
+    Widget Function(BuildContext context, int index) builder,
+  ) {
+    return ValueListenableBuilder(
+      valueListenable: _index,
+      builder: (context, index, _) =>
+          builder(context, count == 0 ? 0 : index.clamp(0, count - 1)),
+    );
   }
 
   @override
@@ -59,7 +75,6 @@ class _ItemPhotoSectionState extends State<ItemPhotoSection> {
     final isBusy = context.select((ItemGalleryProvider p) => p.isBusy);
     final canAddMore = context.select((ItemGalleryProvider p) => p.canAddMore);
     final enabled = widget.enabled && !isBusy;
-    final index = photos.isEmpty ? 0 : _index.clamp(0, photos.length - 1);
 
     final Widget content;
     if (photos.isEmpty) {
@@ -80,7 +95,7 @@ class _ItemPhotoSectionState extends State<ItemPhotoSection> {
       content = PageView.builder(
         controller: _pages,
         itemCount: photos.length,
-        onPageChanged: (page) => setState(() => _index = page),
+        onPageChanged: (page) => _index.value = page,
         itemBuilder: (context, page) {
           final entry = photos[page];
           final file = entry.file;
@@ -97,11 +112,14 @@ class _ItemPhotoSectionState extends State<ItemPhotoSection> {
               initialFile: file,
               itemName: widget.itemName,
             ),
-            child: _PhotoImage(
-              key: page == index ? ItemPhotoSection.photoKey : null,
-              path: file,
-              itemName: widget.itemName,
-              locationDescription: widget.locationDescription,
+            child: _withIndex(
+              photos.length,
+              (context, index) => _PhotoImage(
+                key: page == index ? ItemPhotoSection.photoKey : null,
+                path: file,
+                itemName: widget.itemName,
+                locationDescription: widget.locationDescription,
+              ),
             ),
           );
           // The cover flies in from the list thumbnail.
@@ -131,34 +149,44 @@ class _ItemPhotoSectionState extends State<ItemPhotoSection> {
                     fit: StackFit.expand,
                     children: [
                       content,
-                      if (photos.length > 1) ...[
-                        PositionedDirectional(
-                          top: AppSpacing.sm,
-                          end: AppSpacing.sm,
-                          child: _Pill(
-                            label: '${index + 1}/${photos.length}',
-                            semanticLabel: l10n.photoPosition(
-                              index + 1,
-                              photos.length,
-                            ),
+                      if (photos.length > 1)
+                        _withIndex(
+                          photos.length,
+                          (context, index) => Stack(
+                            fit: StackFit.expand,
+                            children: [
+                              PositionedDirectional(
+                                top: AppSpacing.sm,
+                                end: AppSpacing.sm,
+                                child: _Pill(
+                                  label: '${index + 1}/${photos.length}',
+                                  semanticLabel: l10n.photoPosition(
+                                    index + 1,
+                                    photos.length,
+                                  ),
+                                ),
+                              ),
+                              if (index == 0)
+                                PositionedDirectional(
+                                  top: AppSpacing.sm,
+                                  start: AppSpacing.sm,
+                                  child: _Pill(
+                                    label: l10n.coverPhoto,
+                                    icon: Icons.star_rounded,
+                                  ),
+                                ),
+                              Positioned(
+                                bottom: AppSpacing.sm,
+                                left: 0,
+                                right: 0,
+                                child: _Dots(
+                                  count: photos.length,
+                                  index: index,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                        if (index == 0)
-                          PositionedDirectional(
-                            top: AppSpacing.sm,
-                            start: AppSpacing.sm,
-                            child: _Pill(
-                              label: l10n.coverPhoto,
-                              icon: Icons.star_rounded,
-                            ),
-                          ),
-                        Positioned(
-                          bottom: AppSpacing.sm,
-                          left: 0,
-                          right: 0,
-                          child: _Dots(count: photos.length, index: index),
-                        ),
-                      ],
                       if (isBusy)
                         ColoredBox(
                           color: colors.scrim,
@@ -173,37 +201,42 @@ class _ItemPhotoSectionState extends State<ItemPhotoSection> {
           if (photos.isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(top: AppSpacing.sm),
-              child: Wrap(
-                spacing: AppSpacing.sm,
-                runSpacing: AppSpacing.xs,
-                children: [
-                  OutlinedButton.icon(
-                    onPressed: enabled && canAddMore ? widget.onAddPhoto : null,
-                    icon: const Icon(Icons.add_a_photo_outlined),
-                    label: Text(l10n.addPhoto),
-                  ),
-                  if (index > 0)
+              child: _withIndex(
+                photos.length,
+                (context, index) => Wrap(
+                  spacing: AppSpacing.sm,
+                  runSpacing: AppSpacing.xs,
+                  children: [
                     OutlinedButton.icon(
-                      onPressed: enabled
-                          ? () {
-                              widget.onMakeCover(photos[index].photo.id);
-                              _pages.jumpToPage(0);
-                            }
+                      onPressed: enabled && canAddMore
+                          ? widget.onAddPhoto
                           : null,
-                      icon: const Icon(Icons.star_outline_rounded),
-                      label: Text(l10n.setAsCover),
+                      icon: const Icon(Icons.add_a_photo_outlined),
+                      label: Text(l10n.addPhoto),
                     ),
-                  OutlinedButton.icon(
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: colors.error,
+                    if (index > 0)
+                      OutlinedButton.icon(
+                        onPressed: enabled
+                            ? () {
+                                widget.onMakeCover(photos[index].photo.id);
+                                _pages.jumpToPage(0);
+                              }
+                            : null,
+                        icon: const Icon(Icons.star_outline_rounded),
+                        label: Text(l10n.setAsCover),
+                      ),
+                    OutlinedButton.icon(
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: colors.error,
+                      ),
+                      onPressed: enabled
+                          ? () => widget.onRemovePhoto(photos[index].photo.id)
+                          : null,
+                      icon: const Icon(Icons.hide_image_outlined),
+                      label: Text(l10n.removePhoto),
                     ),
-                    onPressed: enabled
-                        ? () => widget.onRemovePhoto(photos[index].photo.id)
-                        : null,
-                    icon: const Icon(Icons.hide_image_outlined),
-                    label: Text(l10n.removePhoto),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
         ],

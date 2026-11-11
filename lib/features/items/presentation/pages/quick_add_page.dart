@@ -6,8 +6,8 @@ import '../../../../core/layout/insets.dart';
 import '../../../../core/accessibility/app_accessibility.dart';
 import '../../../../core/l10n/app_l10n.dart';
 import '../../../../core/l10n/localize_failure.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/widgets/form_error_text.dart';
 import '../../../../core/widgets/glass_button.dart';
 import '../../../../core/widgets/status_message.dart';
 import '../../../locations/domain/repositories/location_repository.dart';
@@ -84,12 +84,15 @@ class _QuickAddFormState extends State<_QuickAddForm> {
   late final QuickAddProvider _provider = context.read<QuickAddProvider>();
   final TextEditingController _name = TextEditingController();
   final TextEditingController _notes = TextEditingController();
-  String? _errorText;
+
+  /// The last save error; only [FormErrorText] listens.
+  final ValueNotifier<String?> _errorText = ValueNotifier(null);
 
   @override
   void dispose() {
     _name.dispose();
     _notes.dispose();
+    _errorText.dispose();
     super.dispose();
   }
 
@@ -109,7 +112,7 @@ class _QuickAddFormState extends State<_QuickAddForm> {
     if (source == null) return;
     final error = await _provider.pickPhoto(source);
     if (error != null && mounted) {
-      setState(() => _errorText = error);
+      _errorText.value = error;
     }
   }
 
@@ -124,13 +127,13 @@ class _QuickAddFormState extends State<_QuickAddForm> {
   }
 
   Future<void> _save() async {
-    setState(() => _errorText = null);
+    _errorText.value = null;
     final error = await _provider.save(name: _name.text, notes: _notes.text);
     if (!mounted) return;
     if (error == null) {
       context.pop(true);
     } else {
-      setState(() => _errorText = error);
+      _errorText.value = error;
     }
   }
 
@@ -145,8 +148,6 @@ class _QuickAddFormState extends State<_QuickAddForm> {
       (QuickAddProvider p) => p.pickedPhotoPath,
     );
     final reminderAt = context.select((QuickAddProvider p) => p.reminderAt);
-    final errorText = _errorText;
-    final colors = AppColors.of(context);
 
     return ListView(
       padding: pageScrollPadding(context),
@@ -242,14 +243,7 @@ class _QuickAddFormState extends State<_QuickAddForm> {
             ],
           ],
         ),
-        if (errorText != null) ...[
-          const SizedBox(height: AppSpacing.md),
-          Text(
-            localizeMessage(l10n, errorText),
-            style: Theme.of(context).textTheme.bodyMedium
-                ?.copyWith(color: colors.error),
-          ),
-        ],
+        FormErrorText(error: _errorText),
         const SizedBox(height: AppSpacing.lg),
         GlassButton(
           onPressed: isSaving ? null : _save,

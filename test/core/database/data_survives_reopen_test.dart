@@ -121,4 +121,34 @@ void main() {
       expect(storedTags.map((tag) => tag.name), ['cables', 'electronics']);
     },
   );
+
+  test('uses write-ahead logging and folds it back in on close', () async {
+    final dbPath = p.join(tempDir.path, AppDatabase.defaultFileName);
+    final database = AppDatabase(
+      path: dbPath,
+      databaseFactory: databaseFactoryFfi,
+    );
+    final locations = LocationRepositoryImpl(LocationLocalDataSource(database));
+    await locations.createLocation(name: 'Garage');
+
+    final db = await database.database;
+    final mode = await db.rawQuery('PRAGMA journal_mode');
+    expect(mode.single.values.single, 'wal');
+
+    // A backup copies the main file after closing, so nothing may be left
+    // only in the log.
+    await database.close();
+    expect(File('$dbPath-wal').existsSync(), isFalse);
+    final copy = p.join(tempDir.path, 'copy.db');
+    await File(dbPath).copy(copy);
+    final reopened = AppDatabase(
+      path: copy,
+      databaseFactory: databaseFactoryFfi,
+    );
+    final names = await LocationRepositoryImpl(
+      LocationLocalDataSource(reopened),
+    ).getAllLocations();
+    expect(names.map((l) => l.name), ['Garage']);
+    await reopened.close();
+  });
 }

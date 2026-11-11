@@ -38,7 +38,16 @@ class _LocationLabelSheet extends StatefulWidget {
 
 class _LocationLabelSheetState extends State<_LocationLabelSheet> {
   final GlobalKey _labelKey = GlobalKey();
-  bool _busy = false;
+
+  /// True while a label is rendered and shared or printed; only the buttons
+  /// listen.
+  final ValueNotifier<bool> _busy = ValueNotifier(false);
+
+  @override
+  void dispose() {
+    _busy.dispose();
+    super.dispose();
+  }
 
   /// Renders the on-screen label at print resolution.
   Future<LabelImage> _renderLabel(String title) async {
@@ -60,11 +69,11 @@ class _LocationLabelSheetState extends State<_LocationLabelSheet> {
   Future<void> _run(
     Future<void> Function(LabelPrinter printer, LabelImage label) action,
   ) async {
-    if (_busy) return;
+    if (_busy.value) return;
     final l10n = context.l10n;
     final printer = context.read<LabelPrinter>();
     final messenger = ScaffoldMessenger.of(context);
-    setState(() => _busy = true);
+    _busy.value = true;
     try {
       final label = await _renderLabel(widget.path.last.name);
       await action(printer, label);
@@ -72,7 +81,7 @@ class _LocationLabelSheetState extends State<_LocationLabelSheet> {
       // Rendering and printing errors are technical; show a plain message.
       messenger.showMessage(l10n.labelFailed);
     } finally {
-      if (mounted) setState(() => _busy = false);
+      if (mounted) _busy.value = false;
     }
   }
 
@@ -123,27 +132,32 @@ class _LocationLabelSheetState extends State<_LocationLabelSheet> {
             ),
           ),
           const SizedBox(height: AppSpacing.lg),
-          OverflowBar(
-            alignment: MainAxisAlignment.end,
-            spacing: AppSpacing.sm,
-            overflowSpacing: AppSpacing.sm,
-            overflowAlignment: OverflowBarAlignment.end,
-            children: [
-              OutlinedButton.icon(
-                onPressed: _busy
-                    ? null
-                    : () => _run((printer, label) => printer.shareLabel(label)),
-                icon: const Icon(Icons.ios_share_outlined),
-                label: Text(l10n.shareLabelPdf),
-              ),
-              FilledButton.icon(
-                onPressed: _busy
-                    ? null
-                    : () => _run((printer, label) => printer.printLabel(label)),
-                icon: const Icon(Icons.print_outlined),
-                label: Text(l10n.printLabel),
-              ),
-            ],
+          ValueListenableBuilder<bool>(
+            valueListenable: _busy,
+            builder: (context, busy, _) => OverflowBar(
+              alignment: MainAxisAlignment.end,
+              spacing: AppSpacing.sm,
+              overflowSpacing: AppSpacing.sm,
+              overflowAlignment: OverflowBarAlignment.end,
+              children: [
+                OutlinedButton.icon(
+                  onPressed: busy
+                      ? null
+                      : () =>
+                            _run((printer, label) => printer.shareLabel(label)),
+                  icon: const Icon(Icons.ios_share_outlined),
+                  label: Text(l10n.shareLabelPdf),
+                ),
+                FilledButton.icon(
+                  onPressed: busy
+                      ? null
+                      : () =>
+                            _run((printer, label) => printer.printLabel(label)),
+                  icon: const Icon(Icons.print_outlined),
+                  label: Text(l10n.printLabel),
+                ),
+              ],
+            ),
           ),
         ],
       ),

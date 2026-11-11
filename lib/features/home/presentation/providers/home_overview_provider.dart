@@ -1,5 +1,7 @@
+
 import 'package:flutter/foundation.dart';
 
+import '../../../../core/async/parallel.dart';
 import '../../../../core/error/failures.dart';
 import '../../../items/domain/entities/item.dart';
 import '../../../items/domain/repositories/item_photo_repository.dart';
@@ -81,19 +83,29 @@ class HomeOverviewProvider extends ChangeNotifier {
     }
 
     try {
-      final itemCount = await _items.countItems();
-      final locationCount = await _locations.countLocations();
-      final reminderCount = await _reminders.countUpcomingReminders();
-      final lentCount = await _itemStatus?.countLentItems() ?? 0;
-      final missingCount = await _itemStatus?.countMissingItems() ?? 0;
-      final recent = await _items.getRecentItems(limit: recentLimit);
-      final paths = await _locations.getLocationPaths({
-        for (final item in recent) item.locationId,
-      });
-      final tags = await _tags.getTagsForItems({
-        for (final item in recent) item.id,
-      });
-      final photoFiles = await loadCoverPhotoFiles(_photos, recent);
+      // Independent reads run together rather than one after another.
+      final (
+        (itemCount, locationCount, reminderCount),
+        (lentCount, missingCount, recent),
+      ) = await parallel2(
+        parallel3(
+          _items.countItems(),
+          _locations.countLocations(),
+          _reminders.countUpcomingReminders(),
+        ),
+        parallel3(
+          _itemStatus?.countLentItems() ?? Future.value(0),
+          _itemStatus?.countMissingItems() ?? Future.value(0),
+          _items.getRecentItems(limit: recentLimit),
+        ),
+      );
+      final (paths, tags, photoFiles) = await parallel3(
+        _locations.getLocationPaths({
+          for (final item in recent) item.locationId,
+        }),
+        _tags.getTagsForItems({for (final item in recent) item.id}),
+        loadCoverPhotoFiles(_photos, recent),
+      );
       _itemCount = itemCount;
       _locationCount = locationCount;
       _reminderCount = reminderCount;

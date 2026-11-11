@@ -113,6 +113,9 @@ class _OnboardingPageState extends State<OnboardingPage> {
               },
               child: PageView.builder(
                 controller: _controller,
+                // Keeps the next page built, so its picture is decoded
+                // before the swipe rather than during it.
+                allowImplicitScrolling: true,
                 itemCount: slides.length,
                 itemBuilder: (context, index) {
                   return OnboardingPageContent(

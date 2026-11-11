@@ -9,9 +9,19 @@ import 'app_spacing.dart';
 /// Central [ThemeData] for Stashly. Widgets should read colors and type
 /// from the theme rather than branching on light or dark mode.
 abstract final class AppTheme {
-  static ThemeData get light => _theme(AppColors.light, Brightness.light);
+  static ThemeData get light => _cached(Brightness.light);
 
-  static ThemeData get dark => _theme(AppColors.dark, Brightness.dark);
+  static ThemeData get dark => _cached(Brightness.dark);
+
+  /// Building a theme is not free and the app asks for both on every
+  /// rebuild of its root, so each is built once per platform.
+  static final Map<(Brightness, TargetPlatform), ThemeData> _cache = {};
+
+  static ThemeData _cached(Brightness brightness) =>
+      _cache[(brightness, defaultTargetPlatform)] ??= _theme(
+        brightness == Brightness.light ? AppColors.light : AppColors.dark,
+        brightness,
+      );
 
   static ThemeData _theme(AppColors colors, Brightness brightness) {
     final colorScheme = ColorScheme(

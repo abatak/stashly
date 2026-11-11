@@ -1,5 +1,7 @@
+
 import 'package:flutter/foundation.dart';
 
+import '../../../../core/async/parallel.dart';
 import '../../../../core/error/failures.dart';
 import '../../domain/entities/location.dart';
 import '../../domain/entities/location_contents.dart';
@@ -63,14 +65,17 @@ class LocationListProvider extends ChangeNotifier {
 
     try {
       final id = locationId;
-      final path = id == null
-          ? const <Location>[]
-          : await _repository.getLocationPath(id);
+      final (path, children) = await parallel2(
+        id == null
+            ? Future.value(const <Location>[])
+            : _repository.getLocationPath(id),
+        _repository.getChildLocations(id),
+      );
       if (id != null && path.isEmpty) {
         throw const NotFoundFailure('This location no longer exists.');
       }
       _path = path;
-      _children = await _repository.getChildLocations(id);
+      _children = children;
       _status = LocationListStatus.ready;
     } on Failure catch (failure) {
       _status = LocationListStatus.error;

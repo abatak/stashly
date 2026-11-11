@@ -1,7 +1,9 @@
+
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
+import '../../../../core/async/parallel.dart';
 import '../../../../core/error/failures.dart';
 import '../../../items/domain/entities/item.dart';
 import '../../../items/domain/repositories/item_photo_repository.dart';
@@ -173,9 +175,11 @@ class SearchProvider extends ChangeNotifier {
       );
       final ids = {for (final item in items) item.id};
       final locationIds = {for (final item in items) item.locationId};
-      final paths = await _locationRepository.getLocationPaths(locationIds);
-      final tags = await _tagRepository.getTagsForItems(ids);
-      final photoFiles = await loadCoverPhotoFiles(_photos, items);
+      final (paths, tags, photoFiles) = await parallel3(
+        _locationRepository.getLocationPaths(locationIds),
+        _tagRepository.getTagsForItems(ids),
+        loadCoverPhotoFiles(_photos, items),
+      );
       if (searchId != _latestSearchId) return;
 
       _results = [

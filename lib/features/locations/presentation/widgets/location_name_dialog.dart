@@ -49,21 +49,23 @@ class _LocationNameDialogState extends State<_LocationNameDialog> {
   late final TextEditingController _controller = TextEditingController(
     text: widget.initialName,
   );
-  String? _errorText;
-  bool _isSaving = false;
+
+  /// Whether a save is running, and the last error to show under the field.
+  final ValueNotifier<({bool saving, String? error})> _state = ValueNotifier((
+    saving: false,
+    error: null,
+  ));
 
   @override
   void dispose() {
     _controller.dispose();
+    _state.dispose();
     super.dispose();
   }
 
   Future<void> _submit() async {
-    if (_isSaving) return;
-    setState(() {
-      _isSaving = true;
-      _errorText = null;
-    });
+    if (_state.value.saving) return;
+    _state.value = (saving: true, error: null);
 
     final error = await widget.onSubmit(_controller.text);
     if (!mounted) return;
@@ -71,10 +73,7 @@ class _LocationNameDialogState extends State<_LocationNameDialog> {
     if (error == null) {
       Navigator.of(context).pop(true);
     } else {
-      setState(() {
-        _isSaving = false;
-        _errorText = error;
-      });
+      _state.value = (saving: false, error: error);
     }
   }
 
@@ -90,32 +89,43 @@ class _LocationNameDialogState extends State<_LocationNameDialog> {
           padding: EdgeInsets.only(
             top: usesCupertino(context) ? AppSpacing.sm : 0,
           ),
-          child: TextField(
-            controller: _controller,
-            autofocus: true,
-            enabled: !_isSaving,
-            textCapitalization: TextCapitalization.sentences,
-            textInputAction: TextInputAction.done,
-            decoration: InputDecoration(
-              labelText: l10n.name,
-              hintText: l10n.locationNameHint,
-              errorText: _errorText == null
-                  ? null
-                  : localizeMessage(l10n, _errorText),
+          child: ValueListenableBuilder(
+            valueListenable: _state,
+            builder: (context, state, _) => TextField(
+              controller: _controller,
+              autofocus: true,
+              enabled: !state.saving,
+              textCapitalization: TextCapitalization.sentences,
+              textInputAction: TextInputAction.done,
+              decoration: InputDecoration(
+                labelText: l10n.name,
+                hintText: l10n.locationNameHint,
+                errorText: state.error == null
+                    ? null
+                    : localizeMessage(l10n, state.error),
+              ),
+              onSubmitted: (_) => _submit(),
             ),
-            onSubmitted: (_) => _submit(),
           ),
         ),
       ),
       actions: [
-        AdaptiveDialogAction(
-          onPressed: _isSaving ? null : () => Navigator.of(context).pop(false),
-          child: Text(l10n.cancel),
+        ValueListenableBuilder(
+          valueListenable: _state,
+          builder: (context, state, _) => AdaptiveDialogAction(
+            onPressed: state.saving
+                ? null
+                : () => Navigator.of(context).pop(false),
+            child: Text(l10n.cancel),
+          ),
         ),
-        AdaptiveDialogAction(
-          isDefault: true,
-          onPressed: _isSaving ? null : _submit,
-          child: Text(widget.confirmLabel),
+        ValueListenableBuilder(
+          valueListenable: _state,
+          builder: (context, state, _) => AdaptiveDialogAction(
+            isDefault: true,
+            onPressed: state.saving ? null : _submit,
+            child: Text(widget.confirmLabel),
+          ),
         ),
       ],
     );

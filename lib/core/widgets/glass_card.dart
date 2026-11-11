@@ -42,10 +42,13 @@ class GlassCard extends StatefulWidget {
 }
 
 class _GlassCardState extends State<GlassCard> {
-  bool _pressed = false;
+  /// Only the press animation listens, so a tap never rebuilds the content.
+  final ValueNotifier<bool> _pressed = ValueNotifier(false);
 
-  void _setPressed(bool value) {
-    if (_pressed != value) setState(() => _pressed = value);
+  @override
+  void dispose() {
+    _pressed.dispose();
+    super.dispose();
   }
 
   @override
@@ -61,10 +64,14 @@ class _GlassCardState extends State<GlassCard> {
 
     Widget card = Padding(
       padding: widget.margin ?? EdgeInsets.zero,
-      child: AnimatedScale(
-        scale: _pressed ? AppSpacing.pressedScale : 1,
-        duration: motionAware(context, AppSpacing.press),
-        curve: Curves.easeOut,
+      child: ValueListenableBuilder<bool>(
+        valueListenable: _pressed,
+        builder: (context, pressed, child) => AnimatedScale(
+          scale: pressed ? AppSpacing.pressedScale : 1,
+          duration: motionAware(context, AppSpacing.press),
+          curve: Curves.easeOut,
+          child: child,
+        ),
         child: DecoratedBox(
           decoration: BoxDecoration(
             color: colors.glassFill,
@@ -80,7 +87,7 @@ class _GlassCardState extends State<GlassCard> {
                 ? inner
                 : InkWell(
                     onTap: onTap,
-                    onHighlightChanged: _setPressed,
+                    onHighlightChanged: (value) => _pressed.value = value,
                     borderRadius: radius,
                     child: inner,
                   ),

@@ -6,8 +6,8 @@ import '../../../../core/layout/insets.dart';
 import '../../../../core/accessibility/app_accessibility.dart';
 import '../../../../core/l10n/app_l10n.dart';
 import '../../../../core/l10n/localize_failure.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/widgets/form_error_text.dart';
 import '../../../../core/widgets/glass_button.dart';
 import '../../../../core/widgets/status_message.dart';
 import '../../../locations/domain/repositories/location_repository.dart';
@@ -83,12 +83,15 @@ class _ItemFormState extends State<_ItemForm> {
   late final TextEditingController _notesController = TextEditingController(
     text: _provider.existingItem?.notes,
   );
-  String? _errorText;
+
+  /// The last save error; only [FormErrorText] listens.
+  final ValueNotifier<String?> _errorText = ValueNotifier(null);
 
   @override
   void dispose() {
     _nameController.dispose();
     _notesController.dispose();
+    _errorText.dispose();
     super.dispose();
   }
 
@@ -101,7 +104,7 @@ class _ItemFormState extends State<_ItemForm> {
   }
 
   Future<void> _save() async {
-    setState(() => _errorText = null);
+    _errorText.value = null;
     final error = await _provider.save(
       name: _nameController.text,
       notes: _notesController.text,
@@ -110,7 +113,7 @@ class _ItemFormState extends State<_ItemForm> {
     if (error == null) {
       context.pop(true);
     } else {
-      setState(() => _errorText = error);
+      _errorText.value = error;
     }
   }
 
@@ -119,7 +122,6 @@ class _ItemFormState extends State<_ItemForm> {
     final l10n = context.l10n;
     final isSaving = context.select((ItemFormProvider p) => p.isSaving);
     final locationPath = context.select((ItemFormProvider p) => p.locationPath);
-    final errorText = _errorText;
 
     return ListView(
       padding: pageScrollPadding(context),
@@ -150,14 +152,7 @@ class _ItemFormState extends State<_ItemForm> {
           labelText: l10n.notesOptional,
           hintText: l10n.notesHint,
         ),
-        if (errorText != null) ...[
-          const SizedBox(height: AppSpacing.md),
-          Text(
-            localizeMessage(l10n, errorText),
-            style: Theme.of(context).textTheme.bodyMedium
-                ?.copyWith(color: AppColors.of(context).error),
-          ),
-        ],
+        FormErrorText(error: _errorText),
         const SizedBox(height: AppSpacing.lg),
         GlassButton(
           onPressed: isSaving ? null : _save,

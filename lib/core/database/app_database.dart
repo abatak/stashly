@@ -87,6 +87,11 @@ class AppDatabase {
 
   Future<void> _onConfigure(Database db) async {
     await db.execute('PRAGMA foreign_keys = ON');
+    // Write-ahead logging: saves no longer rewrite a rollback journal, and
+    // reads are not blocked while a save runs. Closing the database folds
+    // the log back into the main file, so backups copy a complete file.
+    // PRAGMAs that return a row must go through rawQuery on Android.
+    await db.rawQuery('PRAGMA journal_mode = WAL');
   }
 
   Future<void> _onCreate(Database db, int version) {

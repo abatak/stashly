@@ -43,6 +43,10 @@ class OnboardingIllustration extends StatelessWidget {
             .toDouble();
         final height = width / _aspectRatio;
         final shift = reduceMotion ? 0.0 : -offset * width * 0.06;
+        // Decode at the size shown (zoom included), not the file's size.
+        final decodeWidth =
+            (width * _parallaxZoom * MediaQuery.devicePixelRatioOf(context))
+                .ceil();
 
         return Center(
           child: Transform.scale(
@@ -84,6 +88,7 @@ class OnboardingIllustration extends StatelessWidget {
                             scale: _parallaxZoom,
                             child: Image.asset(
                               assetPath,
+                              cacheWidth: decodeWidth > 0 ? decodeWidth : null,
                               fit: BoxFit.cover,
                               filterQuality: FilterQuality.medium,
                               gaplessPlayback: true,

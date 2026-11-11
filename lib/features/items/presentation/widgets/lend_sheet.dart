@@ -43,12 +43,17 @@ class _LendSheet extends StatefulWidget {
 
 class _LendSheetState extends State<_LendSheet> {
   final TextEditingController _person = TextEditingController();
-  DateTime? _until;
-  bool _remind = true;
+
+  /// Local date the item is due back. Each part of the sheet listens only to
+  /// the value it shows, so typing a name does not rebuild the sheet.
+  final ValueNotifier<DateTime?> _until = ValueNotifier(null);
+  final ValueNotifier<bool> _remind = ValueNotifier(true);
 
   @override
   void dispose() {
     _person.dispose();
+    _until.dispose();
+    _remind.dispose();
     super.dispose();
   }
 
@@ -58,21 +63,22 @@ class _LendSheetState extends State<_LendSheet> {
     final date = await showDatePicker(
       context: context,
       helpText: context.l10n.returnBy,
-      initialDate: _until ?? today.add(const Duration(days: 7)),
+      initialDate: _until.value ?? today.add(const Duration(days: 7)),
       firstDate: today,
       lastDate: DateTime(now.year + 5, now.month, now.day),
     );
-    if (date != null && mounted) setState(() => _until = date);
+    if (date != null && mounted) _until.value = date;
   }
 
   void _submit() {
     final person = _person.text.trim();
     if (person.isEmpty) return;
+    final until = _until.value;
     Navigator.of(context).pop(
       LendDraft(
         person: person,
-        until: _until,
-        remind: _until != null && _remind,
+        until: until,
+        remind: until != null && _remind.value,
       ),
     );
   }
@@ -81,7 +87,6 @@ class _LendSheetState extends State<_LendSheet> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final textTheme = Theme.of(context).textTheme;
-    final until = _until;
     final locale = Localizations.localeOf(context);
 
     return SingleChildScrollView(
@@ -109,44 +114,60 @@ class _LendSheetState extends State<_LendSheet> {
             hintText: l10n.lentToHint,
             textCapitalization: TextCapitalization.words,
             textInputAction: TextInputAction.done,
-            onChanged: (_) => setState(() {}),
             onSubmitted: (_) => _submit(),
           ),
           const SizedBox(height: AppSpacing.md),
-          Row(
-            children: [
-              Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: _pickDate,
-                  icon: const Icon(Icons.event_outlined),
-                  label: Text(
-                    until == null
-                        ? l10n.returnByNone
-                        : l10n.lentUntilDate(formatDate(until, locale: locale)),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
+          ValueListenableBuilder(
+            valueListenable: _until,
+            builder: (context, until, _) => Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed: _pickDate,
+                        icon: const Icon(Icons.event_outlined),
+                        label: Text(
+                          until == null
+                              ? l10n.returnByNone
+                              : l10n.lentUntilDate(
+                                  formatDate(until, locale: locale),
+                                ),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ),
+                    if (until != null)
+                      IconButton(
+                        tooltip: l10n.clearReturnDate,
+                        icon: const Icon(Icons.close),
+                        onPressed: () => _until.value = null,
+                      ),
+                  ],
+                ),
+                if (until != null)
+                  ValueListenableBuilder(
+                    valueListenable: _remind,
+                    builder: (context, remind, _) => SwitchListTile.adaptive(
+                      contentPadding: EdgeInsets.zero,
+                      value: remind,
+                      title: Text(l10n.remindOnReturnDate),
+                      onChanged: (value) => _remind.value = value,
+                    ),
                   ),
-                ),
-              ),
-              if (until != null)
-                IconButton(
-                  tooltip: l10n.clearReturnDate,
-                  icon: const Icon(Icons.close),
-                  onPressed: () => setState(() => _until = null),
-                ),
-            ],
-          ),
-          if (until != null)
-            SwitchListTile.adaptive(
-              contentPadding: EdgeInsets.zero,
-              value: _remind,
-              title: Text(l10n.remindOnReturnDate),
-              onChanged: (value) => setState(() => _remind = value),
+              ],
             ),
+          ),
           const SizedBox(height: AppSpacing.md),
-          FilledButton(
-            onPressed: _person.text.trim().isEmpty ? null : _submit,
-            child: Text(l10n.lendItem),
+          // The controller is itself a ValueNotifier of the typed text.
+          ValueListenableBuilder(
+            valueListenable: _person,
+            builder: (context, person, _) => FilledButton(
+              onPressed: person.text.trim().isEmpty ? null : _submit,
+              child: Text(l10n.lendItem),
+            ),
           ),
         ],
       ),

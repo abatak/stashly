@@ -51,19 +51,31 @@ class _LocationPicker extends StatefulWidget {
 }
 
 class _LocationPickerState extends State<_LocationPicker> {
-  late String? _currentId = widget.initialLocationId;
+  /// The level being browsed; null is the root.
+  late final ValueNotifier<String?> _currentId = ValueNotifier(
+    widget.initialLocationId,
+  );
 
-  void _show(String? locationId) => setState(() => _currentId = locationId);
+  void _show(String? locationId) => _currentId.value = locationId;
+
+  @override
+  void dispose() {
+    _currentId.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      key: ValueKey(_currentId),
-      create: (context) => LocationListProvider(
-        context.read<LocationRepository>(),
-        locationId: _currentId,
-      )..load(),
-      child: _PickerLevel(onShow: _show),
+    return ValueListenableBuilder(
+      valueListenable: _currentId,
+      builder: (context, currentId, _) => ChangeNotifierProvider(
+        key: ValueKey(currentId),
+        create: (context) => LocationListProvider(
+          context.read<LocationRepository>(),
+          locationId: currentId,
+        )..load(),
+        child: _PickerLevel(onShow: _show),
+      ),
     );
   }
 }
@@ -211,13 +223,6 @@ class _PickerChildrenState extends State<_PickerChildren> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final children = context.select((LocationListProvider p) => p.children);
-    final query = _filter.text.trim().toLowerCase();
-    final matches = query.isEmpty
-        ? children
-        : [
-            for (final location in children)
-              if (location.name.toLowerCase().contains(query)) location,
-          ];
 
     if (children.isEmpty) {
       final current = context.read<LocationListProvider>().currentLocation;
@@ -252,45 +257,58 @@ class _PickerChildrenState extends State<_PickerChildren> {
               floatingLabelBehavior: FloatingLabelBehavior.never,
               prefixIcon: const Icon(Icons.search),
               textInputAction: TextInputAction.search,
-              onChanged: (_) => setState(() {}),
             ),
           ),
         ),
-        if (matches.isEmpty)
-          SliverToBoxAdapter(
-            child: StatusMessage(
-              icon: Icons.search_off,
-              title: l10n.noMatchingLocations,
-              message: l10n.noMatchingLocationsMessage,
-            ),
-          )
-        else
-          SliverList.builder(
-            itemCount: matches.length,
-            itemBuilder: (context, index) {
-              final location = matches[index];
-              return Semantics(
-                button: true,
-                label: l10n.openNamed(location.name),
-                excludeSemantics: true,
-                child: ListTile(
-                  key: ValueKey(location.id),
-                  leading: const ExcludeSemantics(
-                    child: Icon(Icons.place_outlined),
-                  ),
-                  title: Text(
-                    location.name,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  trailing: const ExcludeSemantics(
-                    child: Icon(Icons.chevron_right),
-                  ),
-                  onTap: () => widget.onOpen(location.id),
+        // Only the list follows the typed (or spoken) filter; the field
+        // itself is not rebuilt.
+        ValueListenableBuilder(
+          valueListenable: _filter,
+          builder: (context, filter, _) {
+            final query = filter.text.trim().toLowerCase();
+            final matches = query.isEmpty
+                ? children
+                : [
+                    for (final location in children)
+                      if (location.name.toLowerCase().contains(query)) location,
+                  ];
+            if (matches.isEmpty) {
+              return SliverToBoxAdapter(
+                child: StatusMessage(
+                  icon: Icons.search_off,
+                  title: l10n.noMatchingLocations,
+                  message: l10n.noMatchingLocationsMessage,
                 ),
               );
-            },
-          ),
+            }
+            return SliverList.builder(
+              itemCount: matches.length,
+              itemBuilder: (context, index) {
+                final location = matches[index];
+                return Semantics(
+                  button: true,
+                  label: l10n.openNamed(location.name),
+                  excludeSemantics: true,
+                  child: ListTile(
+                    key: ValueKey(location.id),
+                    leading: const ExcludeSemantics(
+                      child: Icon(Icons.place_outlined),
+                    ),
+                    title: Text(
+                      location.name,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    trailing: const ExcludeSemantics(
+                      child: Icon(Icons.chevron_right),
+                    ),
+                    onTap: () => widget.onOpen(location.id),
+                  ),
+                );
+              },
+            );
+          },
+        ),
       ],
     );
   }
