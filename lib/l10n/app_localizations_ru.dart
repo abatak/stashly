@@ -58,12 +58,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get themeDarkSubtitle => 'Тёмные поверхности';
 
   @override
-  String get resetOnboarding => 'Сбросить обучение';
-
-  @override
-  String get developmentOnly => 'Только для разработки';
-
-  @override
   String get skip => 'Пропустить';
 
   @override

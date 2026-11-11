@@ -46,21 +46,6 @@ class OnboardingRepositoryImpl implements OnboardingRepository {
     }
   }
 
-  @override
-  Future<void> resetOnboarding() async {
-    try {
-      final file = await _file();
-      if (await file.exists()) {
-        await file.delete();
-      }
-    } on Object catch (error) {
-      developer.log(
-        'Could not reset onboarding state (${error.runtimeType})',
-        name: _logName,
-      );
-    }
-  }
-
   Future<File> _file() async {
     final documents = await documentsDirectory();
     return File(p.join(documents.path, 'stashly', _fileName));

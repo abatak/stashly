@@ -58,12 +58,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get themeDarkSubtitle => 'Surfaces foncées';
 
   @override
-  String get resetOnboarding => 'Réinitialiser l’introduction';
-
-  @override
-  String get developmentOnly => 'Développement uniquement';
-
-  @override
   String get skip => 'Ignorer';
 
   @override

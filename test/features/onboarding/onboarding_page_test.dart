@@ -278,20 +278,30 @@ void main() {
     expect(find.text('Remember where everything is.'), findsOneWidget);
   });
 
-  testWidgets('debug reset onboarding shows the tour again', (tester) async {
-    final onboarding = InMemoryOnboardingRepository();
+  testWidgets('the tour shows only once and cannot be reset', (tester) async {
+    final onboarding = InMemoryOnboardingRepository(completed: false);
     await tester.pumpWidget(
       buildTestApp(appDatabase, onboardingRepository: onboarding),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Stashly'), findsOneWidget);
+    await tapAndSettle(tester, find.text('Skip'));
+    expect(onboarding.completed, isTrue);
 
+    // The next launch goes straight to Home.
+    await tester.pumpWidget(
+      buildTestApp(
+        appDatabase,
+        onboardingRepository: onboarding,
+        key: UniqueKey(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Remember where everything is.'), findsNothing);
+
+    // Settings offers no way to show the tour again.
     await openSettings(tester);
-    // The debug action sits at the bottom of Settings; scroll to it.
-    await tester.scrollUntilVisible(find.text('Reset onboarding'), 200);
-    await tapAndSettle(tester, find.text('Reset onboarding'));
-
-    expect(onboarding.completed, isFalse);
-    expect(find.text('Remember where everything is.'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Backup & restore'), 200);
+    expect(find.textContaining('onboarding'), findsNothing);
+    expect(find.textContaining('Onboarding'), findsNothing);
   });
 }

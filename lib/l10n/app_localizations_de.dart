@@ -58,12 +58,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get themeDarkSubtitle => 'Dunkle Flächen';
 
   @override
-  String get resetOnboarding => 'Einführung zurücksetzen';
-
-  @override
-  String get developmentOnly => 'Nur für die Entwicklung';
-
-  @override
   String get skip => 'Überspringen';
 
   @override

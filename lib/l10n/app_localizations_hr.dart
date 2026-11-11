@@ -58,12 +58,6 @@ class AppLocalizationsHr extends AppLocalizations {
   String get themeDarkSubtitle => 'Tamni ugljenasti izgled';
 
   @override
-  String get resetOnboarding => 'Poništi uvod';
-
-  @override
-  String get developmentOnly => 'Samo za razvoj';
-
-  @override
   String get skip => 'Preskoči';
 
   @override

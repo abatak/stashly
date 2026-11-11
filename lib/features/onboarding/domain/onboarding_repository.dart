@@ -1,9 +1,7 @@
-/// Remembers whether the first-launch tour has been finished.
+/// Remembers whether the first-launch tour has been finished. Once it is,
+/// the tour is never shown again.
 abstract interface class OnboardingRepository {
   Future<bool> isCompleted();
 
   Future<void> complete();
-
-  /// Clears the flag so the tour can be shown again during development.
-  Future<void> resetOnboarding();
 }

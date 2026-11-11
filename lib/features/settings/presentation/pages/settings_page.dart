@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -8,21 +7,17 @@ import '../../../../core/layout/insets.dart';
 import '../../../../core/l10n/app_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/glass_card.dart';
-import '../../../onboarding/presentation/providers/onboarding_provider.dart';
 import '../providers/locale_settings_provider.dart';
 import '../widgets/appearance_picker.dart';
 
-/// Appearance and language. Debug builds also expose onboarding reset.
+/// Appearance, language, trash and backup.
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final language = context.select(
-      (LocaleSettingsProvider p) =>
-          p.activeLanguage(View.of(context).platformDispatcher.locales),
-    );
+    final language = context.select((LocaleSettingsProvider p) => p.preference);
     final textTheme = Theme.of(context).textTheme;
     final colors = Theme.of(context).colorScheme;
 
@@ -99,18 +94,6 @@ class SettingsPage extends StatelessWidget {
               onTap: () => context.push(AppRoutes.backup),
             ),
           ),
-          if (kDebugMode) ...[
-            const SizedBox(height: AppSpacing.lg),
-            GlassCard(
-              child: ListTile(
-                title: Text(l10n.resetOnboarding),
-                subtitle: Text(l10n.developmentOnly),
-                onTap: () {
-                  context.read<OnboardingProvider>().resetOnboarding();
-                },
-              ),
-            ),
-          ],
         ],
       ),
     );

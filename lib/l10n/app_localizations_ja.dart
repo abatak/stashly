@@ -58,12 +58,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get themeDarkSubtitle => '深いチャコールの画面';
 
   @override
-  String get resetOnboarding => 'オンボーディングをリセット';
-
-  @override
-  String get developmentOnly => '開発専用';
-
-  @override
   String get skip => 'スキップ';
 
   @override

@@ -204,18 +204,6 @@ abstract class AppLocalizations {
   /// **'Deep charcoal surfaces'**
   String get themeDarkSubtitle;
 
-  /// No description provided for @resetOnboarding.
-  ///
-  /// In en, this message translates to:
-  /// **'Reset onboarding'**
-  String get resetOnboarding;
-
-  /// No description provided for @developmentOnly.
-  ///
-  /// In en, this message translates to:
-  /// **'Development only'**
-  String get developmentOnly;
-
   /// No description provided for @skip.
   ///
   /// In en, this message translates to:

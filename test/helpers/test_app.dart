@@ -65,7 +65,9 @@ class InMemoryThemeSettingsRepository implements ThemeSettingsRepository {
 }
 
 class InMemoryLocaleSettingsRepository implements LocaleSettingsRepository {
-  InMemoryLocaleSettingsRepository([this.preference = LocalePreference.system]);
+  InMemoryLocaleSettingsRepository([
+    this.preference = LocalePreference.fallback,
+  ]);
 
   LocalePreference preference;
 
@@ -90,11 +92,6 @@ class InMemoryOnboardingRepository implements OnboardingRepository {
   @override
   Future<void> complete() async {
     completed = true;
-  }
-
-  @override
-  Future<void> resetOnboarding() async {
-    completed = false;
   }
 }
 

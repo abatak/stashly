@@ -16,10 +16,7 @@ class LanguageSettingsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final selected = context.select(
-      (LocaleSettingsProvider p) =>
-          p.activeLanguage(View.of(context).platformDispatcher.locales),
-    );
+    final selected = context.select((LocaleSettingsProvider p) => p.preference);
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.language)),

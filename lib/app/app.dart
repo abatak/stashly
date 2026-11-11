@@ -182,9 +182,6 @@ class _ThemedApp extends StatelessWidget {
         locale: locale,
         supportedLocales: AppLocalizations.supportedLocales,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
-        localeListResolutionCallback: (locales, supported) {
-          return basicLocaleListResolution(locales, supported);
-        },
         // During a reveal the new theme must be in place at once; otherwise
         // (for example when the system switches) colours blend smoothly.
         themeAnimationDuration: revealing

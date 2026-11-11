@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-/// Saved language choice. [system] follows the device when supported.
+/// Saved language choice. A fresh install starts in [fallback] (English),
+/// whatever the device language is, until the user picks another one.
 enum LocalePreference {
-  system,
   en,
   ru,
   de,
@@ -11,11 +11,12 @@ enum LocalePreference {
   ja,
   hr;
 
+  static const LocalePreference fallback = LocalePreference.en;
+
   static const List<LocalePreference> languages = [en, ru, de, fr, zh, ja, hr];
 
   /// Native language names so the picker is recognizable in any UI language.
   String get nativeName => switch (this) {
-    LocalePreference.system => '',
     LocalePreference.en => 'English',
     LocalePreference.ru => 'Русский',
     LocalePreference.de => 'Deutsch',
@@ -25,12 +26,13 @@ enum LocalePreference {
     LocalePreference.hr => 'Hrvatski',
   };
 
-  Locale? get locale => this == LocalePreference.system ? null : Locale(name);
+  Locale get locale => Locale(name);
 
+  /// Unknown or legacy values (such as the old "system") fall back to English.
   static LocalePreference parse(String value) {
     for (final option in values) {
       if (option.name == value) return option;
     }
-    return LocalePreference.system;
+    return fallback;
   }
 }

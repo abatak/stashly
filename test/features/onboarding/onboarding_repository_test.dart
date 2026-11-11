@@ -26,14 +26,7 @@ void main() {
     expect(await repository().isCompleted(), isTrue);
   });
 
-  test('resetOnboarding clears the saved flag', () async {
-    final stored = repository();
-    await stored.complete();
-    await stored.resetOnboarding();
-    expect(await repository().isCompleted(), isFalse);
-  });
-
-  test('the provider completes and can be reset', () async {
+  test('the provider completes once and stays completed', () async {
     final provider = OnboardingProvider(repository());
     addTearDown(provider.dispose);
 
@@ -45,8 +38,10 @@ void main() {
     expect(provider.isCompleted, isTrue);
     expect(await repository().isCompleted(), isTrue);
 
-    await provider.resetOnboarding();
-    expect(provider.isCompleted, isFalse);
-    expect(await repository().isCompleted(), isFalse);
+    // A new launch reads the saved flag and skips the tour.
+    final relaunched = OnboardingProvider(repository());
+    addTearDown(relaunched.dispose);
+    await relaunched.load();
+    expect(relaunched.isCompleted, isTrue);
   });
 }

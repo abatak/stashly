@@ -29,14 +29,6 @@ class OnboardingProvider extends ChangeNotifier {
     await _repository.complete();
   }
 
-  /// Development helper so the tour can be shown again. Not used in production UI.
-  Future<void> resetOnboarding() async {
-    await _repository.resetOnboarding();
-    _isCompleted = false;
-    _isReady = true;
-    _notify();
-  }
-
   void _notify() {
     if (!_isDisposed) notifyListeners();
   }

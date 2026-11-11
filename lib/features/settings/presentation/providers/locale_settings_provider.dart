@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../../l10n/app_localizations.dart';
 import '../../domain/locale_preference.dart';
 import '../../domain/locale_settings_repository.dart';
 
@@ -10,13 +9,13 @@ class LocaleSettingsProvider extends ChangeNotifier {
 
   final LocaleSettingsRepository _repository;
 
-  LocalePreference _preference = LocalePreference.system;
+  LocalePreference _preference = LocalePreference.fallback;
   bool _isDisposed = false;
 
   LocalePreference get preference => _preference;
 
-  /// Null follows the device language (falling back to English).
-  Locale? get locale => _preference.locale;
+  /// Always set, so the app never follows the device language on its own.
+  Locale get locale => _preference.locale;
 
   Future<void> load() async {
     _preference = await _repository.load();
@@ -28,17 +27,6 @@ class LocaleSettingsProvider extends ChangeNotifier {
     _preference = preference;
     _notify();
     await _repository.save(preference);
-  }
-
-  /// Language currently in use, including when following the system.
-  LocalePreference activeLanguage([List<Locale>? deviceLocales]) {
-    final override = _preference.locale;
-    if (override != null) return _preference;
-    final resolved = basicLocaleListResolution(
-      deviceLocales ?? WidgetsBinding.instance.platformDispatcher.locales,
-      AppLocalizations.supportedLocales,
-    );
-    return LocalePreference.parse(resolved.languageCode);
   }
 
   void _notify() {

@@ -107,7 +107,7 @@ void main() {
     final stored = LocaleSettingsRepositoryImpl(
       documentsDirectory: () async => dir,
     );
-    expect(await stored.load(), LocalePreference.system);
+    expect(await stored.load(), LocalePreference.en);
     await stored.save(LocalePreference.hr);
     expect(await stored.load(), LocalePreference.hr);
 
@@ -152,6 +152,26 @@ void main() {
       expect(locales.preference, LocalePreference.de);
       expect(find.text('Einstellungen'), findsOneWidget);
       expect(find.text('Sprache'), findsWidgets);
+    });
+
+    testWidgets('a fresh install starts in English on a Croatian device', (
+      tester,
+    ) async {
+      tester.platformDispatcher.localesTestValue = const [Locale('hr', 'HR')];
+      addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+
+      await tester.pumpWidget(
+        buildTestApp(
+          appDatabase,
+          localeSettingsRepository: InMemoryLocaleSettingsRepository(),
+          onboardingRepository: InMemoryOnboardingRepository(completed: false),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Remember where everything is.'), findsOneWidget);
+      expect(find.text('Skip'), findsOneWidget);
+      expect(find.text('Preskoči'), findsNothing);
     });
 
     testWidgets('a saved language is restored on a fresh app start', (

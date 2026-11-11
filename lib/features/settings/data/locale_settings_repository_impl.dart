@@ -22,14 +22,14 @@ class LocaleSettingsRepositoryImpl implements LocaleSettingsRepository {
   Future<LocalePreference> load() async {
     try {
       final file = await _file();
-      if (!await file.exists()) return LocalePreference.system;
+      if (!await file.exists()) return LocalePreference.fallback;
       return LocalePreference.parse((await file.readAsString()).trim());
     } on Object catch (error) {
       developer.log(
         'Could not load locale preference (${error.runtimeType})',
         name: _logName,
       );
-      return LocalePreference.system;
+      return LocalePreference.fallback;
     }
   }
 

@@ -58,12 +58,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get themeDarkSubtitle => '深炭色表面';
 
   @override
-  String get resetOnboarding => '重置引导';
-
-  @override
-  String get developmentOnly => '仅限开发';
-
-  @override
   String get skip => '跳过';
 
   @override

@@ -58,12 +58,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get themeDarkSubtitle => 'Deep charcoal surfaces';
 
   @override
-  String get resetOnboarding => 'Reset onboarding';
-
-  @override
-  String get developmentOnly => 'Development only';
-
-  @override
   String get skip => 'Skip';
 
   @override
