@@ -1321,19 +1321,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get historyShowLess => 'Свернуть';
 
   @override
-  String lentStat(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count предмета одолжено',
-      many: '$count предметов одолжено',
-      few: '$count предмета одолжены',
-      one: '$count предмет одолжен',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String itemSemanticsStatus(String status) {
     return 'Статус: $status';
   }
@@ -1459,4 +1446,47 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get restoreBackupFailed =>
       'Stashly не удалось восстановить копию. Ваши данные не изменились.';
+
+  @override
+  String get home => 'Главная';
+
+  @override
+  String get openMenu => 'Открыть меню';
+
+  @override
+  String get greetingMorning => 'Доброе утро';
+
+  @override
+  String get greetingAfternoon => 'Добрый день';
+
+  @override
+  String get greetingEvening => 'Добрый вечер';
+
+  @override
+  String get homeTagline => 'Все ваши вещи — там, где вы их оставили.';
+
+  @override
+  String get quickActions => 'Быстрые действия';
+
+  @override
+  String get quickAddHint => 'Фото, название и место';
+
+  @override
+  String get scanLabelHint => 'Откройте коробку по QR-метке';
+
+  @override
+  String get historyHint => 'Все перемещения и выдачи';
+
+  @override
+  String get noActivityYet => 'Пока ничего не произошло';
+
+  @override
+  String get noActivityYetMessage =>
+      'Здесь появятся добавленные, перемещённые, выданные и удалённые вещи.';
+
+  @override
+  String get couldNotLoadActivity => 'Не удалось загрузить историю';
+
+  @override
+  String get activityInTrash => 'В корзине';
 }

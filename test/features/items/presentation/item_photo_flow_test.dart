@@ -42,6 +42,7 @@ void main() {
       tapAndSettle(tester, find.byType(BackButton));
 
   Future<void> openAdapter(WidgetTester tester) async {
+    await openLocationsTab(tester);
     await tapAndSettle(tester, findLocationNamed('Office'));
     await tapAndSettle(tester, find.text('HDMI Adapter'));
   }
@@ -146,7 +147,7 @@ void main() {
 
     await tester.pumpWidget(app());
     await tester.pumpAndSettle();
-    await tapAndSettle(tester, find.byTooltip('Search items'));
+    await openSearchTab(tester);
     await tester.enterText(find.byType(TextField), 'hdmi');
     await tester.pump(SearchProvider.defaultDebounce);
     await tester.pumpAndSettle();

@@ -342,7 +342,6 @@
   "historyRestored": "Восстановлено из корзины",
   "historyShowAll": "Показать всё",
   "historyShowLess": "Свернуть",
-  "lentStat": "{count, plural, one{{count} предмет одолжен} few{{count} предмета одолжены} many{{count} предметов одолжено} other{{count} предмета одолжено}}",
   "itemSemanticsStatus": "Статус: {status}",
   "enterBorrower": "Укажите, у кого предмет.",
   "couldNotUpdateItem": "Stashly не удалось обновить предмет.",
@@ -376,5 +375,19 @@
   "notABackup": "Этот файл не является копией Stashly.",
   "newerBackup": "Эта копия создана в более новой версии Stashly. Сначала обновите приложение.",
   "createBackupFailed": "Stashly не удалось создать копию.",
-  "restoreBackupFailed": "Stashly не удалось восстановить копию. Ваши данные не изменились."
+  "restoreBackupFailed": "Stashly не удалось восстановить копию. Ваши данные не изменились.",
+  "home": "Главная",
+  "openMenu": "Открыть меню",
+  "greetingMorning": "Доброе утро",
+  "greetingAfternoon": "Добрый день",
+  "greetingEvening": "Добрый вечер",
+  "homeTagline": "Все ваши вещи — там, где вы их оставили.",
+  "quickActions": "Быстрые действия",
+  "quickAddHint": "Фото, название и место",
+  "scanLabelHint": "Откройте коробку по QR-метке",
+  "historyHint": "Все перемещения и выдачи",
+  "noActivityYet": "Пока ничего не произошло",
+  "noActivityYetMessage": "Здесь появятся добавленные, перемещённые, выданные и удалённые вещи.",
+  "couldNotLoadActivity": "Не удалось загрузить историю",
+  "activityInTrash": "В корзине"
 }

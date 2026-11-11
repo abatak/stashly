@@ -6,17 +6,13 @@ import '../../../../core/l10n/app_l10n.dart';
 import '../../../../core/l10n/localize_failure.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/widgets/glass_card.dart';
 import '../../../../core/widgets/status_message.dart';
 import '../providers/home_overview_provider.dart';
 import 'home_stat_cards.dart';
 
-/// "Your space": item, location and reminder counts, plus a shortcut to
-/// lent-out items when there are any.
+/// "Your space": item, location and reminder counts.
 class HomeOverviewSection extends StatelessWidget {
-  const HomeOverviewSection({required this.onShowLent, super.key});
-
-  final VoidCallback onShowLent;
+  const HomeOverviewSection({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +46,6 @@ class HomeOverviewSection extends StatelessWidget {
     final reminders = context.select(
       (HomeOverviewProvider p) => p.reminderCount,
     );
-    final lentCount = context.select((HomeOverviewProvider p) => p.lentCount);
     final textTheme = Theme.of(context).textTheme;
     final colors = AppColors.of(context);
 
@@ -89,32 +84,6 @@ class HomeOverviewSection extends StatelessWidget {
             l10n.activeRemindersOnly,
             style: textTheme.bodySmall?.copyWith(color: colors.textSecondary),
           ),
-          if (lentCount > 0) ...[
-            const SizedBox(height: AppSpacing.sm),
-            GlassCard(
-              elevated: false,
-              onTap: onShowLent,
-              semanticLabel: l10n.lentStat(lentCount),
-              excludeChildSemantics: true,
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.md,
-                vertical: AppSpacing.sm,
-              ),
-              child: Row(
-                children: [
-                  Icon(Icons.outbox_outlined, color: colors.warning),
-                  const SizedBox(width: AppSpacing.md),
-                  Expanded(
-                    child: Text(
-                      l10n.lentStat(lentCount),
-                      style: textTheme.titleSmall,
-                    ),
-                  ),
-                  Icon(Icons.chevron_right, color: colors.textSecondary),
-                ],
-              ),
-            ),
-          ],
         ],
       ),
     );

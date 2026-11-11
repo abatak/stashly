@@ -6,6 +6,7 @@ import '../../../../core/l10n/app_l10n.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../domain/entities/item_event.dart';
+import '../item_event_description.dart';
 import '../providers/item_status_provider.dart';
 
 /// Timeline of what happened to the item, newest first.
@@ -60,45 +61,11 @@ class _HistoryEntry extends StatelessWidget {
     final colors = AppColors.of(context);
     final textTheme = Theme.of(context).textTheme;
     final locale = Localizations.localeOf(context);
-    final until = event.until;
-    final (icon, title, detail) = switch (event.kind) {
-      ItemEventKind.created => (
-        Icons.add_circle_outline,
-        event.toPath == null
-            ? l10n.historyCreatedNoPath
-            : l10n.historyCreated(event.toPath!),
-        null,
-      ),
-      ItemEventKind.moved => (
-        Icons.drive_file_move_outline,
-        l10n.historyMoved(event.toPath ?? '—'),
-        event.fromPath == null ? null : l10n.historyMovedFrom(event.fromPath!),
-      ),
-      ItemEventKind.lent => (
-        Icons.outbox_outlined,
-        l10n.historyLent(event.person ?? '—'),
-        until == null
-            ? null
-            : l10n.lentUntilDate(formatDate(until, locale: locale)),
-      ),
-      ItemEventKind.returned => (
-        Icons.assignment_return_outlined,
-        l10n.historyReturned,
-        null,
-      ),
-      ItemEventKind.missing => (Icons.help_outline, l10n.historyMissing, null),
-      ItemEventKind.found => (
-        Icons.check_circle_outline,
-        l10n.historyFound,
-        null,
-      ),
-      ItemEventKind.trashed => (
-        Icons.delete_outline,
-        l10n.historyTrashed,
-        null,
-      ),
-      ItemEventKind.restored => (Icons.restore, l10n.historyRestored, null),
-    };
+    final (:icon, :title, :detail) = describeItemEvent(
+      event,
+      l10n: l10n,
+      locale: locale,
+    );
     final when = describeDay(
       event.at,
       now: DateTime.now(),

@@ -342,7 +342,6 @@
   "historyRestored": "Aus dem Papierkorb wiederhergestellt",
   "historyShowAll": "Alle anzeigen",
   "historyShowLess": "Weniger anzeigen",
-  "lentStat": "{count, plural, one{1 Gegenstand verliehen} other{{count} Gegenstände verliehen}}",
   "itemSemanticsStatus": "Status: {status}",
   "enterBorrower": "Gib ein, wer den Gegenstand hat.",
   "couldNotUpdateItem": "Stashly konnte den Gegenstand nicht aktualisieren.",
@@ -376,5 +375,19 @@
   "notABackup": "Diese Datei ist keine Stashly-Sicherung.",
   "newerBackup": "Diese Sicherung stammt aus einer neueren Stashly-Version. Aktualisiere zuerst die App.",
   "createBackupFailed": "Stashly konnte die Sicherung nicht erstellen.",
-  "restoreBackupFailed": "Stashly konnte die Sicherung nicht wiederherstellen. Deine Daten wurden nicht geändert."
+  "restoreBackupFailed": "Stashly konnte die Sicherung nicht wiederherstellen. Deine Daten wurden nicht geändert.",
+  "home": "Start",
+  "openMenu": "Menü öffnen",
+  "greetingMorning": "Guten Morgen",
+  "greetingAfternoon": "Guten Tag",
+  "greetingEvening": "Guten Abend",
+  "homeTagline": "Alles, was dir gehört – genau dort, wo du es gelassen hast.",
+  "quickActions": "Schnellaktionen",
+  "quickAddHint": "Foto, Name und Ort",
+  "scanLabelHint": "Box über ihr QR-Etikett öffnen",
+  "historyHint": "Jede Bewegung und Ausleihe",
+  "noActivityYet": "Noch nichts passiert",
+  "noActivityYetMessage": "Hinzugefügte, verschobene, verliehene und gelöschte Gegenstände erscheinen hier.",
+  "couldNotLoadActivity": "Verlauf konnte nicht geladen werden",
+  "activityInTrash": "Im Papierkorb"
 }

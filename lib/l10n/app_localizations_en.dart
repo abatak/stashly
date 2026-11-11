@@ -1299,17 +1299,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get historyShowLess => 'Show less';
 
   @override
-  String lentStat(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count items lent out',
-      one: '1 item lent out',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String itemSemanticsStatus(String status) {
     return 'Status: $status';
   }
@@ -1433,4 +1422,47 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get restoreBackupFailed =>
       'Stashly couldn’t restore the backup. Your data was not changed.';
+
+  @override
+  String get home => 'Home';
+
+  @override
+  String get openMenu => 'Open menu';
+
+  @override
+  String get greetingMorning => 'Good morning';
+
+  @override
+  String get greetingAfternoon => 'Good afternoon';
+
+  @override
+  String get greetingEvening => 'Good evening';
+
+  @override
+  String get homeTagline => 'Everything you own, right where you left it.';
+
+  @override
+  String get quickActions => 'Quick actions';
+
+  @override
+  String get quickAddHint => 'Photo, name and place';
+
+  @override
+  String get scanLabelHint => 'Open a box from its QR label';
+
+  @override
+  String get historyHint => 'Every move and loan';
+
+  @override
+  String get noActivityYet => 'Nothing has happened yet';
+
+  @override
+  String get noActivityYetMessage =>
+      'Added, moved, lent and deleted items will show up here.';
+
+  @override
+  String get couldNotLoadActivity => 'Couldn’t load the history';
+
+  @override
+  String get activityInTrash => 'In the trash';
 }

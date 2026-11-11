@@ -1319,17 +1319,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get historyShowLess => 'Weniger anzeigen';
 
   @override
-  String lentStat(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count Gegenstände verliehen',
-      one: '1 Gegenstand verliehen',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String itemSemanticsStatus(String status) {
     return 'Status: $status';
   }
@@ -1456,4 +1445,48 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get restoreBackupFailed =>
       'Stashly konnte die Sicherung nicht wiederherstellen. Deine Daten wurden nicht geändert.';
+
+  @override
+  String get home => 'Start';
+
+  @override
+  String get openMenu => 'Menü öffnen';
+
+  @override
+  String get greetingMorning => 'Guten Morgen';
+
+  @override
+  String get greetingAfternoon => 'Guten Tag';
+
+  @override
+  String get greetingEvening => 'Guten Abend';
+
+  @override
+  String get homeTagline =>
+      'Alles, was dir gehört – genau dort, wo du es gelassen hast.';
+
+  @override
+  String get quickActions => 'Schnellaktionen';
+
+  @override
+  String get quickAddHint => 'Foto, Name und Ort';
+
+  @override
+  String get scanLabelHint => 'Box über ihr QR-Etikett öffnen';
+
+  @override
+  String get historyHint => 'Jede Bewegung und Ausleihe';
+
+  @override
+  String get noActivityYet => 'Noch nichts passiert';
+
+  @override
+  String get noActivityYetMessage =>
+      'Hinzugefügte, verschobene, verliehene und gelöschte Gegenstände erscheinen hier.';
+
+  @override
+  String get couldNotLoadActivity => 'Verlauf konnte nicht geladen werden';
+
+  @override
+  String get activityInTrash => 'Im Papierkorb';
 }

@@ -30,6 +30,7 @@ void main() {
     final bedroom = await locations.createLocation(name: 'Bedroom');
     await tester.pumpWidget(buildTestApp(appDatabase));
     await tester.pumpAndSettle();
+    await openLocationsTab(tester);
 
     // Open a location and add an item to it.
     await tapAndSettle(tester, findLocationNamed('Office'));
@@ -114,6 +115,7 @@ void main() {
     await locations.createLocation(name: 'Office');
     await tester.pumpWidget(buildTestApp(appDatabase));
     await tester.pumpAndSettle();
+    await openLocationsTab(tester);
 
     await tapAndSettle(tester, findLocationNamed('Office'));
     await tapAndSettle(tester, find.text('Add item'));
@@ -133,10 +135,12 @@ void main() {
     await items.createItem(name: 'Printer Cable', locationId: office.id);
     await tester.pumpWidget(buildTestApp(appDatabase));
     await tester.pumpAndSettle();
+    await openLocationsTab(tester);
 
     await tapAndSettle(tester, findLocationNamed('Office'));
 
-    expect(find.text('Locations'), findsOneWidget);
+    // The section header, plus the label of the Locations tab.
+    expect(find.text('Locations'), findsNWidgets(2));
     expect(find.text('Desk'), findsOneWidget);
     expect(find.text('Items'), findsOneWidget);
     expect(find.text('Printer Cable'), findsOneWidget);

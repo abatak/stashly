@@ -2160,12 +2160,6 @@ abstract class AppLocalizations {
   /// **'Show less'**
   String get historyShowLess;
 
-  /// No description provided for @lentStat.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, one{1 item lent out} other{{count} items lent out}}'**
-  String lentStat(int count);
-
   /// No description provided for @itemSemanticsStatus.
   ///
   /// In en, this message translates to:
@@ -2369,6 +2363,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stashly couldn’t restore the backup. Your data was not changed.'**
   String get restoreBackupFailed;
+
+  /// No description provided for @home.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get home;
+
+  /// No description provided for @openMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Open menu'**
+  String get openMenu;
+
+  /// No description provided for @greetingMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get greetingMorning;
+
+  /// No description provided for @greetingAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon'**
+  String get greetingAfternoon;
+
+  /// No description provided for @greetingEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening'**
+  String get greetingEvening;
+
+  /// No description provided for @homeTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything you own, right where you left it.'**
+  String get homeTagline;
+
+  /// No description provided for @quickActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick actions'**
+  String get quickActions;
+
+  /// No description provided for @quickAddHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo, name and place'**
+  String get quickAddHint;
+
+  /// No description provided for @scanLabelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a box from its QR label'**
+  String get scanLabelHint;
+
+  /// No description provided for @historyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Every move and loan'**
+  String get historyHint;
+
+  /// No description provided for @noActivityYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing has happened yet'**
+  String get noActivityYet;
+
+  /// No description provided for @noActivityYetMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Added, moved, lent and deleted items will show up here.'**
+  String get noActivityYetMessage;
+
+  /// No description provided for @couldNotLoadActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load the history'**
+  String get couldNotLoadActivity;
+
+  /// No description provided for @activityInTrash.
+  ///
+  /// In en, this message translates to:
+  /// **'In the trash'**
+  String get activityInTrash;
 }
 
 class _AppLocalizationsDelegate

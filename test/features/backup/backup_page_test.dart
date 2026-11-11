@@ -21,7 +21,7 @@ void main() {
   Future<void> openBackup(WidgetTester tester) async {
     await tester.pumpWidget(buildTestApp(appDatabase, backupService: backups));
     await tester.pumpAndSettle();
-    await tapAndSettle(tester, findOpenSettings());
+    await openSettings(tester);
     await tester.scrollUntilVisible(find.text('Backup & restore'), 200);
     await tapAndSettle(tester, find.text('Backup & restore'));
   }

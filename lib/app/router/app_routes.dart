@@ -4,7 +4,8 @@ abstract final class AppRoutes {
   static const String home = '/';
   static const String onboarding = '/onboarding';
   static const String language = '/settings/language';
-  static const String location = '/locations/:locationId';
+  static const String locations = '/locations';
+  static const String history = '/history';
   static const String newItem = '/items/new';
   static const String quickAdd = '/items/quick';
   static const String item = '/items/:itemId';

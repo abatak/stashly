@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:sqflite/sqflite.dart';
 
 import '../../../../core/database/app_database.dart';
+import '../../domain/entities/item_activity.dart';
 import '../../domain/entities/item_event.dart';
 
 /// SQLite access for `item_events`, the item history.
@@ -28,6 +29,30 @@ class ItemEventLocalDataSource {
       limit: limit,
     );
     return [for (final row in rows) ?_fromRow(row)];
+  }
+
+  /// The newest events across all items, newest first, with item names.
+  Future<List<ItemActivity>> findRecent({required int limit}) async {
+    final db = await _appDatabase.database;
+    final rows = await db.rawQuery(
+      '''
+      SELECT e.id, e.item_id, e.kind, e.detail, e.at,
+             i.name AS item_name, i.deleted_at AS item_deleted_at
+      FROM $_table e JOIN items i ON i.id = e.item_id
+      ORDER BY e.at DESC, e.id DESC
+      LIMIT ?
+      ''',
+      [limit],
+    );
+    return [
+      for (final row in rows)
+        if (_fromRow(row) case final event?)
+          ItemActivity(
+            event: event,
+            itemName: row['item_name']! as String,
+            isTrashed: row['item_deleted_at'] != null,
+          ),
+    ];
   }
 
   static Future<void> insert(

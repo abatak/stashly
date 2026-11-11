@@ -36,7 +36,7 @@ void main() {
     expect(find.text('Your Space'), findsOneWidget);
     expect(find.text('Nothing added yet'), findsOneWidget);
 
-    await tapAndSettle(tester, find.byTooltip('Add item'));
+    await openQuickAdd(tester);
     expect(find.text('What is it?'), findsOneWidget);
 
     await tester.enterText(
@@ -61,7 +61,8 @@ void main() {
     await tapAndSettle(tester, find.text('Save item'));
 
     expect(find.text('HDMI Adapter'), findsOneWidget);
-    expect(findLocationNamed('Office'), findsOneWidget);
+    // Back on Home, the new item leads "Recently added" with its place.
+    expect(find.text('Office'), findsOneWidget);
     expect(find.textContaining('#electronics'), findsWidgets);
     expect(find.text('1'), findsWidgets);
 

@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../app/router/app_routes.dart';
+import '../../../../app/shell/app_shell.dart';
 import '../../../../core/accessibility/app_accessibility.dart';
 import '../../../../core/l10n/app_l10n.dart';
 import '../../../../core/l10n/localize_failure.dart';
@@ -11,19 +12,16 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/feedback_messages.dart';
 import '../../../../core/widgets/status_message.dart';
-import '../../../home/presentation/providers/home_overview_provider.dart';
 import '../../../items/domain/entities/item.dart';
 import '../../../items/domain/repositories/item_photo_repository.dart';
 import '../../../items/domain/repositories/item_repository.dart';
-import '../../../items/domain/repositories/item_status_repository.dart';
 import '../../../items/presentation/providers/item_list_provider.dart';
 import '../../../labels/presentation/widgets/location_label_sheet.dart';
-import '../../../reminders/domain/repositories/reminder_repository.dart';
 import '../../../tags/domain/repositories/tag_repository.dart';
 import '../../domain/entities/location.dart';
 import '../../domain/repositories/location_repository.dart';
 import '../providers/location_list_provider.dart';
-import '../widgets/home_root_body.dart';
+import '../widgets/root_locations_body.dart';
 import '../widgets/location_contents_view.dart';
 import '../widgets/location_delete_dialogs.dart';
 import '../widgets/location_name_dialog.dart';
@@ -55,17 +53,6 @@ class LocationListPage extends StatelessWidget {
               photos: context.read<ItemPhotoRepository>(),
             )..load(),
           ),
-        if (id == null)
-          ChangeNotifierProvider(
-            create: (context) => HomeOverviewProvider(
-              context.read<ItemRepository>(),
-              context.read<LocationRepository>(),
-              context.read<ReminderRepository>(),
-              context.read<TagRepository>(),
-              status: context.read<ItemStatusRepository>(),
-              photos: context.read<ItemPhotoRepository>(),
-            )..load(),
-          ),
       ],
       child: ReloadOnDataChanges(
         onChanged: _refreshAfterReturn,
@@ -88,31 +75,15 @@ class _LocationListView extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
+        leading: isRoot ? const AppDrawerButton() : null,
         title: const _LocationTitle(),
         actions: [
-          IconButton(
-            tooltip: l10n.searchItems,
-            icon: const Icon(Icons.search),
-            onPressed: () => _openSearch(context),
-          ),
           if (!isRoot && isReady)
             IconButton(
               tooltip: l10n.qrLabel,
               icon: const Icon(Icons.qr_code_2),
               onPressed: () => _showLabel(context),
             ),
-          if (isRoot) ...[
-            IconButton(
-              tooltip: l10n.addItem,
-              icon: const Icon(Icons.add_box_outlined),
-              onPressed: () => _quickAdd(context),
-            ),
-            IconButton(
-              tooltip: l10n.openSettings,
-              icon: const Icon(Icons.settings_outlined),
-              onPressed: () => context.push(AppRoutes.settings),
-            ),
-          ],
         ],
       ),
       body: AnimatedSwitcher(
@@ -124,17 +95,12 @@ class _LocationListView extends StatelessWidget {
               label: l10n.loading,
             ),
             LocationListStatus.error => const _LoadError(),
-            LocationListStatus.ready when isRoot => HomeRootBody(
-              onSearch: () => _openSearch(context),
-              onScan: () => _openScanner(context),
-              onShowLent: () => _openLentItems(context),
-              onQuickAdd: () => _quickAdd(context),
+            LocationListStatus.ready when isRoot => RootLocationsBody(
               onOpenLocation: (location) => _openLocation(context, location),
               onRenameLocation: (location) =>
                   _renameLocation(context, location),
               onDeleteLocation: (location) =>
                   _deleteLocation(context, location),
-              onOpenItem: (item) => _openItem(context, item),
             ),
             LocationListStatus.ready => LocationContentsView(
               onAddLocation: () => _addLocation(context),
@@ -171,7 +137,7 @@ class _LocationTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final path = context.select((LocationListProvider p) => p.path);
-    if (path.isEmpty) return Text(context.l10n.appTitle);
+    if (path.isEmpty) return Text(context.l10n.locations);
 
     final trail = spokenPath(path.map((location) => location.name));
     return Semantics(
@@ -219,32 +185,11 @@ class _LoadError extends StatelessWidget {
 void _refreshAfterReturn(BuildContext context) {
   context.read<LocationListProvider>().load();
   final locationId = context.read<LocationListProvider>().locationId;
-  if (locationId == null) {
-    context.read<HomeOverviewProvider>().load();
-  } else {
-    context.read<ItemListProvider>().load();
-  }
+  if (locationId != null) context.read<ItemListProvider>().load();
 }
 
 Future<void> _openLocation(BuildContext context, Location location) async {
   await context.push(AppRoutes.locationPath(location.id));
-  if (context.mounted) _refreshAfterReturn(context);
-}
-
-Future<void> _openSearch(BuildContext context) async {
-  await context.push(AppRoutes.search);
-  if (context.mounted) _refreshAfterReturn(context);
-}
-
-Future<void> _openLentItems(BuildContext context) async {
-  await context.push(
-    AppRoutes.searchPath(status: ItemStatus.lent.storageValue),
-  );
-  if (context.mounted) _refreshAfterReturn(context);
-}
-
-Future<void> _openScanner(BuildContext context) async {
-  await context.push(AppRoutes.scan);
   if (context.mounted) _refreshAfterReturn(context);
 }
 
@@ -256,11 +201,6 @@ Future<void> _showLabel(BuildContext context) {
 
 Future<void> _openItem(BuildContext context, Item item) async {
   await context.push(AppRoutes.itemPath(item.id));
-  if (context.mounted) _refreshAfterReturn(context);
-}
-
-Future<void> _quickAdd(BuildContext context) async {
-  await context.push(AppRoutes.quickAdd);
   if (context.mounted) _refreshAfterReturn(context);
 }
 

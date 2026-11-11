@@ -1318,18 +1318,6 @@ class AppLocalizationsHr extends AppLocalizations {
   String get historyShowLess => 'Prikaži manje';
 
   @override
-  String lentStat(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count stavki posuđeno',
-      few: '$count stavke posuđene',
-      one: '$count stavka posuđena',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String itemSemanticsStatus(String status) {
     return 'Status: $status';
   }
@@ -1454,4 +1442,47 @@ class AppLocalizationsHr extends AppLocalizations {
   @override
   String get restoreBackupFailed =>
       'Stashly nije mogao vratiti backup. Tvoji podaci nisu promijenjeni.';
+
+  @override
+  String get home => 'Početna';
+
+  @override
+  String get openMenu => 'Otvori izbornik';
+
+  @override
+  String get greetingMorning => 'Dobro jutro';
+
+  @override
+  String get greetingAfternoon => 'Dobar dan';
+
+  @override
+  String get greetingEvening => 'Dobra večer';
+
+  @override
+  String get homeTagline => 'Sve tvoje stvari, točno gdje si ih ostavio.';
+
+  @override
+  String get quickActions => 'Brze radnje';
+
+  @override
+  String get quickAddHint => 'Fotografija, naziv i mjesto';
+
+  @override
+  String get scanLabelHint => 'Otvori kutiju preko QR oznake';
+
+  @override
+  String get historyHint => 'Sva premještanja i posudbe';
+
+  @override
+  String get noActivityYet => 'Još se ništa nije dogodilo';
+
+  @override
+  String get noActivityYetMessage =>
+      'Ovdje će se prikazati dodani, premješteni, posuđeni i obrisani predmeti.';
+
+  @override
+  String get couldNotLoadActivity => 'Povijest se nije mogla učitati';
+
+  @override
+  String get activityInTrash => 'U košu';
 }

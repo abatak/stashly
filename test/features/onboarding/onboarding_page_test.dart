@@ -286,8 +286,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Stashly'), findsOneWidget);
 
-    await tester.tap(find.byTooltip('Open Settings'));
-    await tester.pumpAndSettle();
+    await openSettings(tester);
     // The debug action sits at the bottom of Settings; scroll to it.
     await tester.scrollUntilVisible(find.text('Reset onboarding'), 200);
     await tapAndSettle(tester, find.text('Reset onboarding'));

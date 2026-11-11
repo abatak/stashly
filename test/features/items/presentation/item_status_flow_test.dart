@@ -31,6 +31,7 @@ void main() {
     final drill = await items.createItem(name: 'Drill', locationId: garage.id);
     await tester.pumpWidget(buildTestApp(appDatabase));
     await tester.pumpAndSettle();
+    await openLocationsTab(tester);
     await tapAndSettle(tester, findLocationNamed('Garage'));
     await tapAndSettle(tester, find.text('Drill'));
     expect(find.text('In place'), findsOneWidget);
@@ -53,8 +54,10 @@ void main() {
     await goBack(tester);
     expect(find.text('Lent to Ana'), findsOneWidget);
     await goBack(tester);
-    expect(find.text('1 item lent out'), findsOneWidget);
-    await tapAndSettle(tester, find.text('1 item lent out'));
+    // Home was loaded before the loan; switching tabs refreshes its menu.
+    await openHomeTab(tester);
+    expect(find.bySemanticsLabel('Lent out. 1 item'), findsOneWidget);
+    await tapAndSettle(tester, find.text('Lent out'));
     expect(find.text('Drill'), findsOneWidget);
 
     await tapAndSettle(tester, find.text('Drill'));
@@ -69,6 +72,7 @@ void main() {
     final drill = await items.createItem(name: 'Drill', locationId: garage.id);
     await tester.pumpWidget(buildTestApp(appDatabase));
     await tester.pumpAndSettle();
+    await openLocationsTab(tester);
     await tapAndSettle(tester, findLocationNamed('Garage'));
     await tapAndSettle(tester, find.text('Drill'));
 

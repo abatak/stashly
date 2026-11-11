@@ -46,6 +46,7 @@ void main() {
   Future<void> openAdapter(WidgetTester tester) async {
     await tester.pumpWidget(app());
     await tester.pumpAndSettle();
+    await openLocationsTab(tester);
     await tapAndSettle(tester, findLocationNamed('Home'));
     await tapAndSettle(tester, find.text('Office'));
     await tapAndSettle(tester, find.text('HDMI Adapter'));

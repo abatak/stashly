@@ -56,6 +56,7 @@ class HomeOverviewProvider extends ChangeNotifier {
   int _locationCount = 0;
   int _reminderCount = 0;
   int _lentCount = 0;
+  int _missingCount = 0;
   List<RecentItem> _recentItems = const [];
   bool _isDisposed = false;
 
@@ -65,8 +66,11 @@ class HomeOverviewProvider extends ChangeNotifier {
   int get locationCount => _locationCount;
   int get reminderCount => _reminderCount;
 
-  /// Items currently lent out; 0 hides the "lent out" row.
+  /// Items currently lent out.
   int get lentCount => _lentCount;
+
+  /// Items marked as missing.
+  int get missingCount => _missingCount;
   List<RecentItem> get recentItems => _recentItems;
 
   Future<void> load() async {
@@ -81,6 +85,7 @@ class HomeOverviewProvider extends ChangeNotifier {
       final locationCount = await _locations.countLocations();
       final reminderCount = await _reminders.countUpcomingReminders();
       final lentCount = await _itemStatus?.countLentItems() ?? 0;
+      final missingCount = await _itemStatus?.countMissingItems() ?? 0;
       final recent = await _items.getRecentItems(limit: recentLimit);
       final paths = await _locations.getLocationPaths({
         for (final item in recent) item.locationId,
@@ -93,6 +98,7 @@ class HomeOverviewProvider extends ChangeNotifier {
       _locationCount = locationCount;
       _reminderCount = reminderCount;
       _lentCount = lentCount;
+      _missingCount = missingCount;
       _recentItems = [
         for (final item in recent)
           RecentItem(

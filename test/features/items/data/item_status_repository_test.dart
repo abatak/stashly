@@ -147,4 +147,36 @@ void main() {
 
     expect(() => status.markMissing(drill.id), throwsA(isA<NotFoundFailure>()));
   });
+
+  test('recent activity spans all items, newest first, with names', () async {
+    final saw = await items.createItem(name: 'Saw', locationId: attic.id);
+    await status.lendItem(drill.id, to: 'Ana');
+    await status.markMissing(saw.id);
+    await items.trashItem(saw.id);
+
+    final activity = await status.getRecentActivity();
+    expect(
+      [for (final entry in activity) (entry.itemName, entry.event.kind)],
+      [
+        ('Saw', ItemEventKind.trashed),
+        ('Saw', ItemEventKind.missing),
+        ('Drill', ItemEventKind.lent),
+        ('Saw', ItemEventKind.created),
+        ('Drill', ItemEventKind.created),
+      ],
+    );
+    expect(activity.first.isTrashed, isTrue);
+    expect(activity[2].isTrashed, isFalse);
+    expect(await status.getRecentActivity(limit: 2), hasLength(2));
+  });
+
+  test('counts missing items, ignoring the trash', () async {
+    final saw = await items.createItem(name: 'Saw', locationId: attic.id);
+    await status.markMissing(drill.id);
+    await status.markMissing(saw.id);
+    expect(await status.countMissingItems(), 2);
+
+    await items.trashItem(saw.id);
+    expect(await status.countMissingItems(), 1);
+  });
 }

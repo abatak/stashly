@@ -342,7 +342,6 @@
   "historyRestored": "ゴミ箱から復元",
   "historyShowAll": "すべて表示",
   "historyShowLess": "表示を減らす",
-  "lentStat": "{count, plural, other{{count}件を貸出中}}",
   "itemSemanticsStatus": "状態: {status}",
   "enterBorrower": "誰に貸したか入力してください。",
   "couldNotUpdateItem": "Stashlyはアイテムを更新できませんでした。",
@@ -376,5 +375,19 @@
   "notABackup": "このファイルはStashlyのバックアップではありません。",
   "newerBackup": "このバックアップは新しいバージョンのStashlyで作成されました。先にアプリを更新してください。",
   "createBackupFailed": "Stashlyはバックアップを作成できませんでした。",
-  "restoreBackupFailed": "Stashlyはバックアップを復元できませんでした。データは変更されていません。"
+  "restoreBackupFailed": "Stashlyはバックアップを復元できませんでした。データは変更されていません。",
+  "home": "ホーム",
+  "openMenu": "メニューを開く",
+  "greetingMorning": "おはようございます",
+  "greetingAfternoon": "こんにちは",
+  "greetingEvening": "こんばんは",
+  "homeTagline": "持ち物の置き場所が、すぐわかる。",
+  "quickActions": "クイック操作",
+  "quickAddHint": "写真・名前・場所",
+  "scanLabelHint": "QRラベルから箱を開く",
+  "historyHint": "移動と貸し出しの記録",
+  "noActivityYet": "まだ履歴はありません",
+  "noActivityYetMessage": "追加・移動・貸し出し・削除したアイテムがここに表示されます。",
+  "couldNotLoadActivity": "履歴を読み込めませんでした",
+  "activityInTrash": "ゴミ箱内"
 }

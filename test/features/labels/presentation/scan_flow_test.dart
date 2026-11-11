@@ -120,6 +120,7 @@ void main() {
       buildTestApp(appDatabase, codeScanner: scanner, labelPrinter: printer),
     );
     await tester.pumpAndSettle();
+    await openLocationsTab(tester);
     await tapAndSettle(tester, findLocationNamed('Garage'));
     await tapAndSettle(tester, find.text('Blue box'));
 

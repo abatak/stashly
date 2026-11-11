@@ -135,8 +135,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.tap(findOpenSettings());
-      await tester.pumpAndSettle();
+      await openSettings(tester);
       expect(find.text('Settings'), findsOneWidget);
       expect(find.text('Language'), findsWidgets);
 
@@ -163,8 +162,7 @@ void main() {
         buildTestApp(appDatabase, localeSettingsRepository: locales),
       );
       await tester.pumpAndSettle();
-      await tester.tap(findOpenSettings());
-      await tester.pumpAndSettle();
+      await openSettings(tester);
       expect(find.text('Paramètres'), findsOneWidget);
 
       await tester.pumpWidget(
@@ -175,8 +173,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      await tester.tap(findOpenSettings());
-      await tester.pumpAndSettle();
+      await openSettings(tester);
       expect(find.text('Paramètres'), findsOneWidget);
     });
 
@@ -198,8 +195,7 @@ void main() {
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull, reason: '$locale home');
 
-        await tester.tap(findOpenSettings());
-        await tester.pumpAndSettle();
+        await openSettings(tester);
         expect(tester.takeException(), isNull, reason: '$locale settings');
       }
     });

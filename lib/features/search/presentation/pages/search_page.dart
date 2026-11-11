@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../app/router/app_routes.dart';
+import '../../../../app/shell/app_shell.dart';
 import '../../../../core/accessibility/app_accessibility.dart';
 import '../../../../core/l10n/app_l10n.dart';
 import '../../../../core/l10n/localize_failure.dart';
@@ -81,12 +82,21 @@ class _SearchPageState extends State<SearchPage> {
       child: ReloadOnDataChanges(
         onChanged: (context) => context.read<SearchProvider>().refresh(),
         child: Scaffold(
-          appBar: AppBar(title: Text(context.l10n.search)),
+          appBar: AppBar(
+            leading: const AppDrawerButton(),
+            title: Text(context.l10n.search),
+          ),
           body: Column(
             children: [
               // The field lives in the body, not in a fixed-height app bar,
               // so it can grow with large text.
-              _SearchField(controller: _query, focusNode: _focusNode),
+              // A status shortcut from home shows its results first, so the
+              // keyboard stays down.
+              _SearchField(
+                controller: _query,
+                focusNode: _focusNode,
+                autofocus: widget.initialStatus == null,
+              ),
               const Expanded(child: _SearchBody()),
             ],
           ),
@@ -97,10 +107,15 @@ class _SearchPageState extends State<SearchPage> {
 }
 
 class _SearchField extends StatelessWidget {
-  const _SearchField({required this.controller, required this.focusNode});
+  const _SearchField({
+    required this.controller,
+    required this.focusNode,
+    required this.autofocus,
+  });
 
   final TextEditingController controller;
   final FocusNode focusNode;
+  final bool autofocus;
 
   @override
   Widget build(BuildContext context) {
@@ -117,7 +132,7 @@ class _SearchField extends StatelessWidget {
       child: GlassInput(
         controller: controller,
         focusNode: focusNode,
-        autofocus: true,
+        autofocus: autofocus,
         textInputAction: TextInputAction.search,
         labelText: l10n.searchItems,
         hintText: l10n.searchHint,

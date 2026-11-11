@@ -35,7 +35,7 @@ void main() {
     await tester.pumpWidget(buildTestApp(appDatabase, speechService: speech));
     await tester.pumpAndSettle();
 
-    await tapAndSettle(tester, find.byTooltip('Add item'));
+    await openQuickAdd(tester);
     expect(find.text('What is it?'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Start voice input').first);

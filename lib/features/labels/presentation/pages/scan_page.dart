@@ -60,9 +60,9 @@ class _ScanViewState extends State<_ScanView> {
     final id = _scan.foundLocationId;
     if (_scan.status != ScanStatus.found || id == null || !mounted) return;
     unawaited(HapticFeedback.mediumImpact());
-    // Replace the scanner so Back from the location returns to where the
-    // user started, not to the camera.
-    context.pushReplacement(AppRoutes.locationPath(id));
+    // Leaves the scanner for the Locations tab, so Back from the location
+    // goes up to the location list, not to the camera.
+    context.go(AppRoutes.locationPath(id));
   }
 
   @override

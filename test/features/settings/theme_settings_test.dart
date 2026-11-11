@@ -60,8 +60,7 @@ void main() {
       await tester.pumpWidget(buildTestApp(appDatabase));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.byTooltip('Open Settings'));
-      await tester.pumpAndSettle();
+      await openSettings(tester);
 
       expect(find.text('Settings'), findsOneWidget);
       await tester.tap(find.text('Dark'));
@@ -83,8 +82,7 @@ void main() {
     ) async {
       await tester.pumpWidget(buildTestApp(appDatabase));
       await tester.pumpAndSettle();
-      await tester.tap(find.byTooltip('Open Settings'));
-      await tester.pumpAndSettle();
+      await openSettings(tester);
 
       await tester.tap(find.text('Dark'));
       await tester.pump(const Duration(milliseconds: 200));
@@ -107,8 +105,7 @@ void main() {
       );
       await tester.pumpWidget(buildTestApp(appDatabase));
       await tester.pumpAndSettle();
-      await tester.tap(find.byTooltip('Open Settings'));
-      await tester.pumpAndSettle();
+      await openSettings(tester);
 
       await tester.tap(find.text('Dark'));
       await tester.pump();
@@ -124,8 +121,7 @@ void main() {
       await tester.pumpWidget(buildTestApp(appDatabase));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.byTooltip('Open Settings'));
-      await tester.pumpAndSettle();
+      await openSettings(tester);
       await tester.tap(find.text('Light'));
       await tester.pumpAndSettle();
 
@@ -139,8 +135,7 @@ void main() {
       await tester.pumpWidget(buildTestApp(appDatabase));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.byTooltip('Open Settings'));
-      await tester.pumpAndSettle();
+      await openSettings(tester);
       await tester.tap(find.text('Dark'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('System'));

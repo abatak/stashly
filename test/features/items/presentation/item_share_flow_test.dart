@@ -43,6 +43,7 @@ void main() {
 
     await tester.pumpWidget(buildTestApp(appDatabase, itemShare: share));
     await tester.pumpAndSettle();
+    await openLocationsTab(tester);
     await tapAndSettle(tester, findLocationNamed('Office'));
     await tapAndSettle(tester, find.text('Desk'));
     await tapAndSettle(tester, find.text('HDMI Adapter'));

@@ -25,7 +25,7 @@ void main() {
   Future<void> openTrash(WidgetTester tester) async {
     await tester.pumpWidget(buildTestApp(appDatabase));
     await tester.pumpAndSettle();
-    await tapAndSettle(tester, findOpenSettings());
+    await openSettings(tester);
     await tester.scrollUntilVisible(find.text('Trash'), 200);
     await tapAndSettle(tester, find.text('Trash'));
   }

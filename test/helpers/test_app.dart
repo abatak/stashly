@@ -112,6 +112,47 @@ Finder findLocationNamed(String name) =>
 
 Finder findOpenSettings() => find.byIcon(Icons.settings_outlined);
 
+/// Opens the side menu from a tab screen. Icon-based, so it works in every
+/// language.
+Future<void> openMenu(WidgetTester tester) async {
+  await tester.tap(find.byIcon(Icons.menu_rounded));
+  await tester.pumpAndSettle();
+}
+
+/// Opens Settings through the side menu.
+Future<void> openSettings(WidgetTester tester) async {
+  await openMenu(tester);
+  await tester.tap(
+    find.descendant(of: find.byType(Drawer), matching: findOpenSettings()),
+  );
+  await tester.pumpAndSettle();
+}
+
+Future<void> _openTab(WidgetTester tester, List<IconData> icons) async {
+  final bar = find.byType(NavigationBar);
+  for (final icon in icons) {
+    final tab = find.descendant(of: bar, matching: find.byIcon(icon));
+    if (tab.evaluate().isEmpty) continue;
+    await tester.tap(tab);
+    await tester.pumpAndSettle();
+    return;
+  }
+  fail('No tab with any of $icons');
+}
+
+Future<void> openHomeTab(WidgetTester tester) =>
+    _openTab(tester, const [Icons.home_outlined, Icons.home_rounded]);
+
+Future<void> openSearchTab(WidgetTester tester) =>
+    _openTab(tester, const [Icons.search_rounded, Icons.manage_search_rounded]);
+
+Future<void> openLocationsTab(WidgetTester tester) =>
+    _openTab(tester, const [Icons.place_outlined, Icons.place_rounded]);
+
+/// Opens Quick add from the home menu.
+Future<void> openQuickAdd(WidgetTester tester) =>
+    tapAndSettle(tester, find.byIcon(Icons.add_box_outlined));
+
 Future<void> tapAndSettle(WidgetTester tester, Finder finder) async {
   if (find
       .ancestor(of: finder, matching: find.byType(Scrollable))

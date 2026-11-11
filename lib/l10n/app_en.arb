@@ -875,14 +875,6 @@
   "historyRestored": "Restored from the trash",
   "historyShowAll": "Show all",
   "historyShowLess": "Show less",
-  "lentStat": "{count, plural, one{1 item lent out} other{{count} items lent out}}",
-  "@lentStat": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "itemSemanticsStatus": "Status: {status}",
   "@itemSemanticsStatus": {
     "placeholders": {
@@ -964,5 +956,19 @@
   "notABackup": "This file isn’t a Stashly backup.",
   "newerBackup": "This backup is from a newer version of Stashly. Update the app first.",
   "createBackupFailed": "Stashly couldn’t create the backup.",
-  "restoreBackupFailed": "Stashly couldn’t restore the backup. Your data was not changed."
+  "restoreBackupFailed": "Stashly couldn’t restore the backup. Your data was not changed.",
+  "home": "Home",
+  "openMenu": "Open menu",
+  "greetingMorning": "Good morning",
+  "greetingAfternoon": "Good afternoon",
+  "greetingEvening": "Good evening",
+  "homeTagline": "Everything you own, right where you left it.",
+  "quickActions": "Quick actions",
+  "quickAddHint": "Photo, name and place",
+  "scanLabelHint": "Open a box from its QR label",
+  "historyHint": "Every move and loan",
+  "noActivityYet": "Nothing has happened yet",
+  "noActivityYetMessage": "Added, moved, lent and deleted items will show up here.",
+  "couldNotLoadActivity": "Couldn’t load the history",
+  "activityInTrash": "In the trash"
 }

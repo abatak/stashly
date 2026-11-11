@@ -1246,16 +1246,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get historyShowLess => '收起';
 
   @override
-  String lentStat(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 件物品已借出',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String itemSemanticsStatus(String status) {
     return '状态：$status';
   }
@@ -1373,4 +1363,46 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get restoreBackupFailed => 'Stashly 无法恢复备份，你的数据未被更改。';
+
+  @override
+  String get home => '首页';
+
+  @override
+  String get openMenu => '打开菜单';
+
+  @override
+  String get greetingMorning => '早上好';
+
+  @override
+  String get greetingAfternoon => '下午好';
+
+  @override
+  String get greetingEvening => '晚上好';
+
+  @override
+  String get homeTagline => '你的物品，都在你放下的地方。';
+
+  @override
+  String get quickActions => '快捷操作';
+
+  @override
+  String get quickAddHint => '照片、名称和位置';
+
+  @override
+  String get scanLabelHint => '通过二维码标签打开箱子';
+
+  @override
+  String get historyHint => '每次移动和借出';
+
+  @override
+  String get noActivityYet => '还没有任何记录';
+
+  @override
+  String get noActivityYetMessage => '添加、移动、借出和删除的物品会显示在这里。';
+
+  @override
+  String get couldNotLoadActivity => '无法加载历史记录';
+
+  @override
+  String get activityInTrash => '在回收站中';
 }

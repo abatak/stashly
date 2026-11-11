@@ -12,13 +12,15 @@ void main() {
   setUp(() => appDatabase = createInMemoryAppDatabase());
   tearDown(() => appDatabase.close());
 
-  testWidgets('shows the root locations once local storage is ready', (
-    tester,
-  ) async {
+  testWidgets('opens on Home once local storage is ready', (tester) async {
     await tester.pumpWidget(buildTestApp(appDatabase));
     await tester.pumpAndSettle();
 
     expect(find.text('Stashly'), findsOneWidget);
+    expect(find.text('Quick actions'), findsOneWidget);
+    expect(find.byType(NavigationDestination), findsNWidgets(3));
+
+    await openLocationsTab(tester);
     expect(find.text('No locations yet'), findsOneWidget);
   });
 

@@ -214,12 +214,24 @@ void main() {
           final tag = '${locale.name} ${device.name} ${scale}x';
           expectNoOverflow(tester, '$tag home');
 
+          // Side menu over the home tab.
+          await tester.tap(find.byIcon(Icons.menu_rounded));
+          await tester.pumpAndSettle();
+          expectNoOverflow(tester, '$tag side menu');
+          tester
+              .state<ScaffoldState>(find.byType(Scaffold).first)
+              .closeDrawer();
+          await tester.pumpAndSettle();
+
           final routes = <String, String>{
             'location': AppRoutes.locationPath(shelfId),
             'item details': AppRoutes.itemPath(itemId),
             'edit item': AppRoutes.editItemPath(itemId),
             'new item': AppRoutes.newItemPath(locationId: shelfId),
             'quick add': AppRoutes.quickAddPath(locationId: shelfId),
+            'locations tab': AppRoutes.locations,
+            'history': AppRoutes.history,
+            'missing search': AppRoutes.searchPath(status: 'missing'),
             'settings': AppRoutes.settings,
             'trash': AppRoutes.trash,
             'backup': AppRoutes.backup,

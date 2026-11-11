@@ -48,6 +48,7 @@ void main() {
     await locations.createLocation(name: 'Shelf', parentId: home.id);
     await tester.pumpWidget(buildTestApp(appDatabase));
     await tester.pumpAndSettle();
+    await openLocationsTab(tester);
 
     // Store a new item in Home → Office → Desk → Drawer 2.
     await tapAndSettle(tester, findLocationNamed('Home'));
@@ -62,7 +63,7 @@ void main() {
     await tapAndSettle(tester, find.text('Save item'));
 
     // Search shows where it is stored.
-    await tapAndSettle(tester, find.byTooltip('Search items'));
+    await openSearchTab(tester);
     expect(
       find.text('Search for an item or tag to find where you stored it.'),
       findsOneWidget,
@@ -123,7 +124,7 @@ void main() {
     await tester.pumpWidget(buildTestApp(appDatabase));
     await tester.pumpAndSettle();
 
-    await tapAndSettle(tester, find.byTooltip('Search items'));
+    await openSearchTab(tester);
     await search(tester, 'HdMi');
 
     expect(find.text('HDMI Adapter'), findsOneWidget);
@@ -142,7 +143,7 @@ void main() {
     await tester.pumpWidget(buildTestApp(appDatabase));
     await tester.pumpAndSettle();
 
-    await tapAndSettle(tester, find.byTooltip('Search items'));
+    await openSearchTab(tester);
     await tester.enterText(find.byType(TextField), '%');
     await tester.testTextInput.receiveAction(TextInputAction.search);
     await tester.pumpAndSettle();

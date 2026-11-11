@@ -342,7 +342,6 @@
   "historyRestored": "Restauré depuis la corbeille",
   "historyShowAll": "Tout afficher",
   "historyShowLess": "Afficher moins",
-  "lentStat": "{count, plural, one{1 élément prêté} other{{count} éléments prêtés}}",
   "itemSemanticsStatus": "Statut : {status}",
   "enterBorrower": "Indiquez qui a l’élément.",
   "couldNotUpdateItem": "Stashly n’a pas pu mettre à jour l’élément.",
@@ -376,5 +375,19 @@
   "notABackup": "Ce fichier n’est pas une sauvegarde Stashly.",
   "newerBackup": "Cette sauvegarde provient d’une version plus récente de Stashly. Mettez d’abord l’app à jour.",
   "createBackupFailed": "Stashly n’a pas pu créer la sauvegarde.",
-  "restoreBackupFailed": "Stashly n’a pas pu restaurer la sauvegarde. Vos données n’ont pas été modifiées."
+  "restoreBackupFailed": "Stashly n’a pas pu restaurer la sauvegarde. Vos données n’ont pas été modifiées.",
+  "home": "Accueil",
+  "openMenu": "Ouvrir le menu",
+  "greetingMorning": "Bonjour",
+  "greetingAfternoon": "Bon après-midi",
+  "greetingEvening": "Bonsoir",
+  "homeTagline": "Toutes vos affaires, là où vous les avez laissées.",
+  "quickActions": "Actions rapides",
+  "quickAddHint": "Photo, nom et lieu",
+  "scanLabelHint": "Ouvrir une boîte via son étiquette QR",
+  "historyHint": "Chaque déplacement et prêt",
+  "noActivityYet": "Rien ne s’est encore passé",
+  "noActivityYetMessage": "Les objets ajoutés, déplacés, prêtés et supprimés apparaîtront ici.",
+  "couldNotLoadActivity": "Impossible de charger l’historique",
+  "activityInTrash": "Dans la corbeille"
 }

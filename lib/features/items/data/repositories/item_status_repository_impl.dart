@@ -2,6 +2,7 @@ import '../../../../core/database/database_errors.dart';
 import '../../../../core/database/record_metadata.dart';
 import '../../../../core/error/failures.dart';
 import '../../domain/entities/item.dart';
+import '../../domain/entities/item_activity.dart';
 import '../../domain/entities/item_event.dart';
 import '../../domain/repositories/item_status_repository.dart';
 import '../datasources/item_event_local_data_source.dart';
@@ -80,8 +81,23 @@ class ItemStatusRepositoryImpl implements ItemStatusRepository {
       );
 
   @override
+  Future<List<ItemActivity>> getRecentActivity({int limit = 200}) =>
+      guardDatabaseCall(
+        () => _events.findRecent(limit: limit),
+        logName: _logName,
+        failureMessage: 'Stashly could not load the history.',
+      );
+
+  @override
   Future<int> countLentItems() => guardDatabaseCall(
     () => _items.countWithStatus(ItemStatus.lent),
+    logName: _logName,
+    failureMessage: 'Stashly could not load the items.',
+  );
+
+  @override
+  Future<int> countMissingItems() => guardDatabaseCall(
+    () => _items.countWithStatus(ItemStatus.missing),
     logName: _logName,
     failureMessage: 'Stashly could not load the items.',
   );

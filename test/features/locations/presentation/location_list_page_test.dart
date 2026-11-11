@@ -23,6 +23,7 @@ void main() {
   Future<void> pumpApp(WidgetTester tester) async {
     await tester.pumpWidget(buildTestApp(appDatabase));
     await tester.pumpAndSettle();
+    await openLocationsTab(tester);
   }
 
   Future<void> addLocation(WidgetTester tester, String name) async {
@@ -47,7 +48,7 @@ void main() {
   testWidgets('shows an empty root level with an add action', (tester) async {
     await pumpApp(tester);
 
-    expect(find.text('Stashly'), findsOneWidget);
+    expect(find.byTooltip('Open menu'), findsOneWidget);
     expect(find.text('No locations yet'), findsOneWidget);
     expect(find.text('Add location'), findsOneWidget);
   });
@@ -80,8 +81,8 @@ void main() {
     expect(find.text('Bedroom'), findsOneWidget);
 
     await goBack(tester);
-    expect(find.text('Stashly'), findsOneWidget);
-    expect(find.text('Home'), findsOneWidget);
+    expect(find.byTooltip('Open menu'), findsOneWidget);
+    expect(findLocationNamed('Home'), findsOneWidget);
   });
 
   testWidgets('keeps the dialog open and explains invalid names', (
@@ -147,7 +148,7 @@ void main() {
 
     await tester.tap(find.text('OK'));
     await tester.pumpAndSettle();
-    expect(find.text('Home'), findsOneWidget);
+    expect(findLocationNamed('Home'), findsOneWidget);
   });
 
   testWidgets('explains why a location with items stays', (tester) async {

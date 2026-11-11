@@ -50,3 +50,16 @@ String describeDay(
   }
   return formatDate(local, locale: locale);
 }
+
+/// Locale-aware time of day, for example "14:05" or "2:05 PM".
+String formatTime(DateTime date, {Locale? locale}) {
+  final local = date.toLocal();
+  final name = locale == null ? 'en' : _localeName(locale);
+  _ensureDateSymbols(name);
+  try {
+    return DateFormat.jm(name).format(local);
+  } on Object {
+    _ensureDateSymbols('en');
+    return DateFormat.jm('en').format(local);
+  }
+}

@@ -1251,16 +1251,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get historyShowLess => '表示を減らす';
 
   @override
-  String lentStat(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count件を貸出中',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String itemSemanticsStatus(String status) {
     return '状態: $status';
   }
@@ -1380,4 +1370,46 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get restoreBackupFailed => 'Stashlyはバックアップを復元できませんでした。データは変更されていません。';
+
+  @override
+  String get home => 'ホーム';
+
+  @override
+  String get openMenu => 'メニューを開く';
+
+  @override
+  String get greetingMorning => 'おはようございます';
+
+  @override
+  String get greetingAfternoon => 'こんにちは';
+
+  @override
+  String get greetingEvening => 'こんばんは';
+
+  @override
+  String get homeTagline => '持ち物の置き場所が、すぐわかる。';
+
+  @override
+  String get quickActions => 'クイック操作';
+
+  @override
+  String get quickAddHint => '写真・名前・場所';
+
+  @override
+  String get scanLabelHint => 'QRラベルから箱を開く';
+
+  @override
+  String get historyHint => '移動と貸し出しの記録';
+
+  @override
+  String get noActivityYet => 'まだ履歴はありません';
+
+  @override
+  String get noActivityYetMessage => '追加・移動・貸し出し・削除したアイテムがここに表示されます。';
+
+  @override
+  String get couldNotLoadActivity => '履歴を読み込めませんでした';
+
+  @override
+  String get activityInTrash => 'ゴミ箱内';
 }

@@ -36,8 +36,7 @@ void main() {
 
     await tester.pumpWidget(buildTestApp(appDatabase));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Search items'));
-    await tester.pumpAndSettle();
+    await openSearchTab(tester);
 
     expect(find.text('All'), findsOneWidget);
     expect(find.text('#cables'), findsOneWidget);

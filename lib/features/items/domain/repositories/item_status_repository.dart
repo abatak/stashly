@@ -1,4 +1,5 @@
 import '../entities/item.dart';
+import '../entities/item_activity.dart';
 import '../entities/item_event.dart';
 
 /// Lending, missing and found, and the history of what happened to an item.
@@ -21,5 +22,10 @@ abstract interface class ItemStatusRepository {
   /// Newest first; [limit] caps how many events are returned.
   Future<List<ItemEvent>> getHistory(String id, {int? limit});
 
+  /// What happened to any item lately, newest first.
+  Future<List<ItemActivity>> getRecentActivity({int limit = 200});
+
   Future<int> countLentItems();
+
+  Future<int> countMissingItems();
 }

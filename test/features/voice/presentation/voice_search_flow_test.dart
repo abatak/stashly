@@ -35,7 +35,7 @@ void main() {
     await tester.pumpWidget(buildTestApp(appDatabase, speechService: speech));
     await tester.pumpAndSettle();
 
-    await tapAndSettle(tester, find.byTooltip('Search items'));
+    await openSearchTab(tester);
     expect(
       find.text('Search for an item or tag to find where you stored it.'),
       findsOneWidget,

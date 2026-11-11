@@ -342,7 +342,6 @@
   "historyRestored": "Vraćeno iz koša",
   "historyShowAll": "Prikaži sve",
   "historyShowLess": "Prikaži manje",
-  "lentStat": "{count, plural, one{{count} stavka posuđena} few{{count} stavke posuđene} other{{count} stavki posuđeno}}",
   "itemSemanticsStatus": "Status: {status}",
   "enterBorrower": "Upiši kome je stavka posuđena.",
   "couldNotUpdateItem": "Stashly nije mogao ažurirati stavku.",
@@ -376,5 +375,19 @@
   "notABackup": "Ova datoteka nije Stashly backup.",
   "newerBackup": "Ovaj backup je iz novije verzije Stashlyja. Najprije ažuriraj aplikaciju.",
   "createBackupFailed": "Stashly nije mogao napraviti backup.",
-  "restoreBackupFailed": "Stashly nije mogao vratiti backup. Tvoji podaci nisu promijenjeni."
+  "restoreBackupFailed": "Stashly nije mogao vratiti backup. Tvoji podaci nisu promijenjeni.",
+  "home": "Početna",
+  "openMenu": "Otvori izbornik",
+  "greetingMorning": "Dobro jutro",
+  "greetingAfternoon": "Dobar dan",
+  "greetingEvening": "Dobra večer",
+  "homeTagline": "Sve tvoje stvari, točno gdje si ih ostavio.",
+  "quickActions": "Brze radnje",
+  "quickAddHint": "Fotografija, naziv i mjesto",
+  "scanLabelHint": "Otvori kutiju preko QR oznake",
+  "historyHint": "Sva premještanja i posudbe",
+  "noActivityYet": "Još se ništa nije dogodilo",
+  "noActivityYetMessage": "Ovdje će se prikazati dodani, premješteni, posuđeni i obrisani predmeti.",
+  "couldNotLoadActivity": "Povijest se nije mogla učitati",
+  "activityInTrash": "U košu"
 }
