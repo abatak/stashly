@@ -8,6 +8,7 @@ import 'package:stashly/features/items/data/repositories/item_status_repository_
 import 'package:stashly/features/locations/data/datasources/location_local_data_source.dart';
 import 'package:stashly/features/locations/data/repositories/location_repository_impl.dart';
 import 'package:stashly/features/home/presentation/pages/home_page.dart';
+import 'package:stashly/features/locations/presentation/pages/location_list_page.dart';
 import 'package:stashly/features/search/presentation/pages/search_page.dart';
 
 import '../helpers/test_app.dart';
@@ -62,6 +63,38 @@ void main() {
     expect(find.byType(BackButton), findsNothing);
   });
 
+  testWidgets('re-tapping the open tab scrolls its first screen to the top', (
+    tester,
+  ) async {
+    for (var i = 0; i < 25; i++) {
+      await locations.createLocation(name: 'Place ${i + 1}');
+    }
+    await pumpApp(tester);
+    await openLocationsTab(tester);
+
+    ScrollPosition position() => tester
+        .state<ScrollableState>(
+          find
+              .descendant(
+                of: find.byType(LocationListPage),
+                matching: find.byWidgetPredicate(
+                  (widget) =>
+                      widget is Scrollable &&
+                      widget.axisDirection == AxisDirection.down,
+                ),
+              )
+              .first,
+        )
+        .position;
+
+    await tester.drag(find.byType(LocationListPage), const Offset(0, -800));
+    await tester.pumpAndSettle();
+    expect(position().pixels, greaterThan(0));
+
+    await openLocationsTab(tester);
+    expect(position().pixels, 0);
+  });
+
   testWidgets('back on another tab returns Home first', (tester) async {
     await pumpApp(tester);
     await openSearchTab(tester);
@@ -84,18 +117,18 @@ void main() {
     await openHomeTab(tester);
     await tapAndSettle(tester, find.bySemanticsLabel('Scan label. Open a box'));
     expect(find.byTooltip('Flashlight'), findsOneWidget);
-    await tapAndSettle(tester, find.byType(BackButton));
+    await tapAndSettle(tester, find.byType(CloseButton));
 
     await tapAndSettle(
       tester,
       find.bySemanticsLabel('Stash an item. Snap it, name it, place it'),
     );
     expect(find.text('What is it?'), findsOneWidget);
-    await tapAndSettle(tester, find.byType(BackButton));
+    await tapAndSettle(tester, find.byType(CloseButton));
 
     await openQuickAdd(tester);
     expect(find.text('What is it?'), findsOneWidget);
-    await tapAndSettle(tester, find.byType(BackButton));
+    await tapAndSettle(tester, find.byType(CloseButton));
 
     await openSettings(tester);
     expect(find.text('Settings'), findsOneWidget);

@@ -20,6 +20,10 @@
   "getStarted": "Get Started",
   "skipOnboarding": "Skip onboarding",
   "nextPage": "Next page",
+  "previousPage": "Previous page",
+  "@previousPage": {
+    "description": "Accessibility label for the onboarding Back button."
+  },
   "getStartedLabel": "Get started",
   "onboardingRememberTitle": "Remember where everything is.",
   "onboardingRememberDescription": "Keep track of your belongings and exactly where you put them.",

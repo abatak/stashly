@@ -70,6 +70,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get nextPage => 'Page suivante';
 
   @override
+  String get previousPage => 'Page précédente';
+
+  @override
   String get getStartedLabel => 'Commencer';
 
   @override

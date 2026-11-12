@@ -70,6 +70,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get nextPage => 'Nächste Seite';
 
   @override
+  String get previousPage => 'Vorherige Seite';
+
+  @override
   String get getStartedLabel => 'Loslegen';
 
   @override

@@ -192,6 +192,7 @@ Widget buildTestApp(
   LabelPrinter? labelPrinter,
   BackupService? backupService,
   RecentSearchRepository? recentSearchRepository,
+  VoidCallback? onReady,
   Key? key,
 }) {
   final locations = LocationRepositoryImpl(
@@ -244,5 +245,6 @@ Widget buildTestApp(
     backupService: backupService ?? FakeBackupService(),
     recentSearchRepository:
         recentSearchRepository ?? InMemoryRecentSearchRepository(),
+    onReady: onReady,
   );
 }

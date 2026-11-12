@@ -1,6 +1,7 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/navigation/tab_reselect.dart';
 import '../../features/backup/presentation/pages/backup_page.dart';
 import '../../features/history/presentation/pages/history_page.dart';
 import '../../features/home/presentation/pages/home_page.dart';
@@ -53,7 +54,8 @@ GoRouter createAppRouter({required OnboardingProvider onboarding}) {
             routes: [
               GoRoute(
                 path: AppRoutes.home,
-                builder: (context, state) => const HomePage(),
+                builder: (context, state) =>
+                    const ScrollToTopOnReselect(tab: 0, child: HomePage()),
               ),
             ],
           ),
@@ -70,9 +72,12 @@ GoRouter createAppRouter({required OnboardingProvider onboarding}) {
                   final status = parsed == ItemStatus.inPlace ? null : parsed;
                   // Keyed by filter so a shortcut from home applies it even
                   // when the tab is already open.
-                  return SearchPage(
-                    key: ValueKey(status),
-                    initialStatus: status,
+                  return ScrollToTopOnReselect(
+                    tab: 1,
+                    child: SearchPage(
+                      key: ValueKey(status),
+                      initialStatus: status,
+                    ),
                   );
                 },
               ),
@@ -82,7 +87,10 @@ GoRouter createAppRouter({required OnboardingProvider onboarding}) {
             routes: [
               GoRoute(
                 path: AppRoutes.locations,
-                builder: (context, state) => const LocationListPage(),
+                builder: (context, state) => const ScrollToTopOnReselect(
+                  tab: 2,
+                  child: LocationListPage(),
+                ),
                 routes: [
                   GoRoute(
                     path: ':locationId',
@@ -105,7 +113,8 @@ GoRouter createAppRouter({required OnboardingProvider onboarding}) {
             routes: [
               GoRoute(
                 path: AppRoutes.history,
-                builder: (context, state) => const HistoryPage(),
+                builder: (context, state) =>
+                    const ScrollToTopOnReselect(tab: 3, child: HistoryPage()),
               ),
             ],
           ),
@@ -114,21 +123,30 @@ GoRouter createAppRouter({required OnboardingProvider onboarding}) {
       // Must stay before AppRoutes.item so "new" is not read as an item id.
       GoRoute(
         path: AppRoutes.newItem,
-        builder: (context, state) => ItemFormPage(
-          initialLocationId: state.uri.queryParameters['locationId'],
+        pageBuilder: (context, state) => _sheetPage(
+          state,
+          ItemFormPage(
+            initialLocationId: state.uri.queryParameters['locationId'],
+          ),
         ),
       ),
       GoRoute(
         path: AppRoutes.quickAdd,
-        builder: (context, state) => QuickAddPage(
-          initialLocationId: state.uri.queryParameters['locationId'],
+        pageBuilder: (context, state) => _sheetPage(
+          state,
+          QuickAddPage(
+            initialLocationId: state.uri.queryParameters['locationId'],
+          ),
         ),
       ),
       GoRoute(
         path: AppRoutes.editItem,
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           final id = state.pathParameters['itemId']!;
-          return ItemFormPage(key: ValueKey('edit-$id'), itemId: id);
+          return _sheetPage(
+            state,
+            ItemFormPage(key: ValueKey('edit-$id'), itemId: id),
+          );
         },
       ),
       GoRoute(
@@ -140,7 +158,7 @@ GoRouter createAppRouter({required OnboardingProvider onboarding}) {
       ),
       GoRoute(
         path: AppRoutes.scan,
-        builder: (context, state) => const ScanPage(),
+        pageBuilder: (context, state) => _sheetPage(state, const ScanPage()),
       ),
       GoRoute(
         path: AppRoutes.settings,
@@ -159,5 +177,16 @@ GoRouter createAppRouter({required OnboardingProvider onboarding}) {
         builder: (context, state) => const LanguageSettingsPage(),
       ),
     ],
+  );
+}
+
+/// A task that is finished or cancelled rather than navigated through
+/// (adding, editing, scanning): it rises from the bottom on iOS and shows a
+/// close button instead of back.
+Page<void> _sheetPage(GoRouterState state, Widget child) {
+  return MaterialPage<void>(
+    key: state.pageKey,
+    fullscreenDialog: true,
+    child: child,
   );
 }

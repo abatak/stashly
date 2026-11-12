@@ -228,6 +228,12 @@ abstract class AppLocalizations {
   /// **'Next page'**
   String get nextPage;
 
+  /// Accessibility label for the onboarding Back button.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous page'**
+  String get previousPage;
+
   /// No description provided for @getStartedLabel.
   ///
   /// In en, this message translates to:

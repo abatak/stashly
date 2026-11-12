@@ -70,6 +70,9 @@ class AppLocalizationsHr extends AppLocalizations {
   String get nextPage => 'Sljedeća stranica';
 
   @override
+  String get previousPage => 'Prethodna stranica';
+
+  @override
   String get getStartedLabel => 'Započni';
 
   @override

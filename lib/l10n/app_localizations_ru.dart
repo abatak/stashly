@@ -70,6 +70,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get nextPage => 'Следующая страница';
 
   @override
+  String get previousPage => 'Предыдущая страница';
+
+  @override
   String get getStartedLabel => 'Начать';
 
   @override

@@ -5,22 +5,26 @@ import '../../../../core/l10n/app_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/glass_button.dart';
 
-/// Full-width primary action: "Next", and "Get Started" on the last page.
+/// The bottom actions: "Back" from the second page on, and the primary
+/// "Next", which becomes "Get Started" on the last page.
 class OnboardingNavigation extends StatelessWidget {
   const OnboardingNavigation({
+    required this.isFirstPage,
     required this.isLastPage,
+    required this.onBack,
     required this.onNext,
     required this.onGetStarted,
     super.key,
   });
 
+  final bool isFirstPage;
   final bool isLastPage;
+  final VoidCallback onBack;
   final VoidCallback onNext;
   final VoidCallback onGetStarted;
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
     return Padding(
       padding: const EdgeInsets.only(top: AppSpacing.lg, bottom: AppSpacing.sm),
       child: Center(
@@ -29,39 +33,80 @@ class OnboardingNavigation extends StatelessWidget {
           constraints: const BoxConstraints(
             maxWidth: AppSpacing.maxButtonWidth,
           ),
-          child: Semantics(
-            button: true,
-            label: isLastPage ? l10n.getStartedLabel : l10n.nextPage,
-            excludeSemantics: true,
-            child: GlassButton(
-              onPressed: isLastPage ? onGetStarted : onNext,
-              child: AnimatedSwitcher(
+          child: Row(
+            children: [
+              // Slides in from the side rather than popping in.
+              AnimatedSize(
                 duration: motionAware(context, AppSpacing.fade),
-                child: Row(
-                  key: ValueKey(isLastPage),
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Flexible(
-                      child: Text(
-                        isLastPage ? l10n.getStarted : l10n.next,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                curve: Curves.easeOutCubic,
+                child: isFirstPage
+                    ? const SizedBox(height: AppSpacing.buttonHeight)
+                    : Padding(
+                        padding: const EdgeInsetsDirectional.only(
+                          end: AppSpacing.sm,
+                        ),
+                        child: _BackButton(onPressed: onBack),
                       ),
-                    ),
-                    const SizedBox(width: AppSpacing.sm),
-                    Icon(
-                      isLastPage
-                          ? Icons.check_rounded
-                          : Icons.arrow_forward_rounded,
-                      size: AppSpacing.iconSm,
-                    ),
-                  ],
-                ),
               ),
-            ),
+              Expanded(child: _primary(context)),
+            ],
           ),
         ),
       ),
+    );
+  }
+
+  Widget _primary(BuildContext context) {
+    final l10n = context.l10n;
+    return Semantics(
+      button: true,
+      label: isLastPage ? l10n.getStartedLabel : l10n.nextPage,
+      excludeSemantics: true,
+      child: GlassButton(
+        onPressed: isLastPage ? onGetStarted : onNext,
+        child: AnimatedSwitcher(
+          duration: motionAware(context, AppSpacing.fade),
+          child: Row(
+            key: ValueKey(isLastPage),
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Flexible(
+                child: Text(
+                  isLastPage ? l10n.getStarted : l10n.next,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              const SizedBox(width: AppSpacing.sm),
+              Icon(
+                isLastPage ? Icons.check_rounded : Icons.arrow_forward_rounded,
+                size: AppSpacing.iconSm,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _BackButton extends StatelessWidget {
+  const _BackButton({required this.onPressed});
+
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return IconButton.outlined(
+      onPressed: onPressed,
+      tooltip: context.l10n.previousPage,
+      style: IconButton.styleFrom(
+        fixedSize: const Size.square(AppSpacing.buttonHeight),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppSpacing.radiusTile),
+        ),
+      ),
+      icon: const Icon(Icons.arrow_back_rounded),
     );
   }
 }

@@ -52,6 +52,7 @@ dependencies:
   printing: ^5.15.1
   archive: ^4.6.0
   file_selector: ^1.1.0
+  flutter_native_splash: ^2.4.8
 
 dev_dependencies:
   flutter_test:
@@ -80,6 +81,30 @@ flutter_launcher_icons:
   remove_alpha_ios: true
   image_path_ios_dark_transparent: assets/icon/stashly_ios_dark.png
   image_path_ios_tinted_grayscale: assets/icon/stashly_ios_tinted.png
+
+# Launch screen. Images are drawn by tool/generate_splash.py; regenerate
+# with `dart run flutter_native_splash:create`. Colours match
+# AppColors.background, so the first Flutter frame continues it seamlessly.
+flutter_native_splash:
+  color: "#F3F6F6"
+  color_dark: "#0D1416"
+  image: assets/splash/splash_logo.png
+  image_dark: assets/splash/splash_logo_dark.png
+  # Android 12+ allows only a round-masked icon in the middle, so the
+  # wordmark and tagline go in the bottom branding slot there.
+  android_12:
+    image: assets/splash/splash_android12.png
+    image_dark: assets/splash/splash_android12.png
+    color: "#F3F6F6"
+    color_dark: "#0D1416"
+    branding: assets/splash/splash_branding.png
+    branding_dark: assets/splash/splash_branding_dark.png
+  android: true
+  ios: true
+  web: false
+  fullscreen: false
+  ios_content_mode: center
+  android_gravity: center
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

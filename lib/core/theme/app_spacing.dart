@@ -54,4 +54,16 @@ abstract final class AppSpacing {
   static const double pressedScale = 0.98;
   static const Duration fade = Duration(milliseconds: 180);
   static const Duration theme = Duration(milliseconds: 250);
+
+  /// A full page slide, e.g. Next and Back in the onboarding tour.
+  static const Duration pageSlide = Duration(milliseconds: 420);
+
+  /// Fade-through when switching tabs.
+  static const Duration tabSwitch = Duration(milliseconds: 220);
+
+  /// How far the incoming tab grows from while it fades in.
+  static const double tabSwitchScale = 0.985;
+
+  /// Scroll back to the top when the open tab is tapped again.
+  static const Duration scrollToTop = Duration(milliseconds: 380);
 }

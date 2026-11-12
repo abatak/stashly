@@ -70,6 +70,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get nextPage => '下一页';
 
   @override
+  String get previousPage => '上一页';
+
+  @override
   String get getStartedLabel => '开始使用';
 
   @override

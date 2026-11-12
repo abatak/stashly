@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 
 import '../core/accessibility/app_accessibility.dart';
 import '../core/l10n/app_l10n.dart';
+import '../core/navigation/app_scroll_behavior.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_spacing.dart';
 import '../core/state/data_changes.dart';
@@ -59,6 +60,7 @@ class StashlyApp extends StatefulWidget {
     required this.labelPrinter,
     required this.backupService,
     required this.recentSearchRepository,
+    this.onReady,
     super.key,
   });
 
@@ -76,6 +78,10 @@ class StashlyApp extends StatefulWidget {
   final ThemeSettingsRepository themeSettingsRepository;
   final LocaleSettingsRepository localeSettingsRepository;
   final OnboardingRepository onboardingRepository;
+
+  /// Called once, when the settings and onboarding state are loaded and
+  /// the first real screen can be shown. Removes the native splash.
+  final VoidCallback? onReady;
   final SpeechService speechService;
   final CodeScanner codeScanner;
   final LabelPrinter labelPrinter;
@@ -88,6 +94,9 @@ class StashlyApp extends StatefulWidget {
 
 class _StashlyAppState extends State<StashlyApp> {
   late final OnboardingProvider _onboarding;
+  late final ThemeSettingsProvider _theme;
+  late final LocaleSettingsProvider _locale;
+  late final Listenable _loading;
   late final GoRouter _router;
   StreamSubscription<String>? _openedReminders;
 
@@ -95,11 +104,23 @@ class _StashlyAppState extends State<StashlyApp> {
   void initState() {
     super.initState();
     _onboarding = OnboardingProvider(widget.onboardingRepository)..load();
+    _theme = ThemeSettingsProvider(widget.themeSettingsRepository)..load();
+    _locale = LocaleSettingsProvider(widget.localeSettingsRepository)..load();
+    _loading = Listenable.merge([_onboarding, _theme, _locale])
+      ..addListener(_checkReady);
     _router = createAppRouter(onboarding: _onboarding);
     _openedReminders = widget.notificationService.openedItemIds.listen(
       _openItem,
     );
     unawaited(widget.notificationService.takeLaunchItemId().then(_openItem));
+  }
+
+  /// The splash stays until the first screen is known and drawn in the
+  /// saved theme and language, so nothing flashes in between.
+  void _checkReady() {
+    if (!_onboarding.isReady || !_theme.isLoaded || !_locale.isLoaded) return;
+    _loading.removeListener(_checkReady);
+    widget.onReady?.call();
   }
 
   void _openItem(String? itemId) {
@@ -110,8 +131,11 @@ class _StashlyAppState extends State<StashlyApp> {
   @override
   void dispose() {
     _openedReminders?.cancel();
+    _loading.removeListener(_checkReady);
     _router.dispose();
     _onboarding.dispose();
+    _theme.dispose();
+    _locale.dispose();
     super.dispose();
   }
 
@@ -141,14 +165,8 @@ class _StashlyAppState extends State<StashlyApp> {
           create: (_) =>
               AppStartupProvider(widget.startupRepository)..initialize(),
         ),
-        ChangeNotifierProvider(
-          create: (_) =>
-              ThemeSettingsProvider(widget.themeSettingsRepository)..load(),
-        ),
-        ChangeNotifierProvider(
-          create: (_) =>
-              LocaleSettingsProvider(widget.localeSettingsRepository)..load(),
-        ),
+        ChangeNotifierProvider<ThemeSettingsProvider>.value(value: _theme),
+        ChangeNotifierProvider<LocaleSettingsProvider>.value(value: _locale),
         ChangeNotifierProvider<OnboardingProvider>.value(value: _onboarding),
         ChangeNotifierProvider(create: (_) => DataChanges()),
       ],
@@ -182,6 +200,7 @@ class _ThemedApp extends StatelessWidget {
       builder: (context, revealing) => MaterialApp.router(
         title: 'Stashly',
         debugShowCheckedModeBanner: false,
+        scrollBehavior: const AppScrollBehavior(),
         theme: AppTheme.light,
         darkTheme: AppTheme.dark,
         themeMode: themeMode,

@@ -1,37 +1,46 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/widgets/icon_tile.dart';
+import 'onboarding_motion.dart';
 import 'onboarding_scenes.dart';
 
 /// Onboarding artwork: a rounded 4:3 card holding a small scene built from
-/// the app's own pieces, with a soft accent glow and a gentle parallax
-/// while swiping.
+/// the app's own pieces. While swiping, the card shrinks, tilts a little
+/// and its scene drifts against the motion, so the pages feel layered.
 ///
-/// [offset] is how far this page is from the centre (-1 to 1); [focus] is
-/// 1 when the page is fully on screen.
+/// The scene is built once; each frame only moves and repaints the card.
 class OnboardingIllustration extends StatelessWidget {
   const OnboardingIllustration({
     required this.scene,
     required this.semanticLabel,
-    this.focus = 1,
-    this.offset = 0,
+    required this.tone,
+    required this.controller,
+    required this.index,
     super.key,
   });
 
   final OnboardingScene scene;
   final String semanticLabel;
-  final double focus;
-  final double offset;
+  final AppTone tone;
+  final PageController controller;
+  final int index;
 
   static const double _aspectRatio = 4 / 3;
+
+  /// Largest tilt, in radians, a full page away.
+  static const double _tilt = math.pi / 60;
 
   @override
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
-    final scale = reduceMotion ? 1.0 : 0.94 + (0.06 * focus);
     final radius = BorderRadius.circular(AppSpacing.radiusXl);
+    final glow = colors.strong(tone);
+    final sceneView = RepaintBoundary(child: OnboardingSceneView(scene: scene));
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -41,43 +50,105 @@ class OnboardingIllustration extends StatelessWidget {
             .clamp(0.0, constraints.maxHeight * _aspectRatio)
             .toDouble();
         final height = width / _aspectRatio;
-        final shift = reduceMotion ? 0.0 : -offset * width * 0.06;
 
         return Center(
-          child: Transform.scale(
-            scale: scale,
-            child: Semantics(
-              image: true,
-              label: semanticLabel,
-              child: Container(
-                width: width,
-                height: height,
-                decoration: BoxDecoration(
-                  color: colors.surface,
-                  borderRadius: radius,
-                  border: Border.all(color: colors.line),
-                  boxShadow: [
-                    // Accent glow that brightens as the page comes into focus.
-                    BoxShadow(
-                      color: colors.primary.withValues(alpha: 0.22 * focus),
-                      blurRadius: 48,
-                      spreadRadius: -6,
-                      offset: const Offset(0, 18),
-                    ),
-                  ],
-                ),
-                child: ClipRRect(
-                  borderRadius: radius,
-                  child: Transform.translate(
-                    offset: Offset(shift, 0),
-                    child: OnboardingSceneView(scene: scene),
+          child: Semantics(
+            image: true,
+            label: semanticLabel,
+            child: AnimatedBuilder(
+              animation: controller,
+              child: sceneView,
+              builder: (context, scene) {
+                final offset = onboardingOffset(controller, index);
+                final focus = 1 - offset.abs();
+                final card = Container(
+                  width: width,
+                  height: height,
+                  decoration: BoxDecoration(
+                    color: colors.surface,
+                    borderRadius: radius,
+                    border: Border.all(color: colors.line),
+                    boxShadow: [
+                      // Accent glow that brightens as the page comes in.
+                      BoxShadow(
+                        color: glow.withValues(alpha: 0.24 * focus),
+                        blurRadius: 48,
+                        spreadRadius: -6,
+                        offset: const Offset(0, 18),
+                      ),
+                    ],
                   ),
-                ),
-              ),
+                  child: ClipRRect(
+                    borderRadius: radius,
+                    child: reduceMotion
+                        ? scene
+                        : FractionalTranslation(
+                            translation: Offset(-offset * 0.08, 0),
+                            child: scene,
+                          ),
+                  ),
+                );
+                if (reduceMotion) return card;
+                return Transform.rotate(
+                  angle: -offset * _tilt,
+                  child: Transform.scale(
+                    scale: 0.9 + (0.1 * focus),
+                    child: card,
+                  ),
+                );
+              },
             ),
           ),
         );
       },
+    );
+  }
+}
+
+/// A soft glow behind the tour whose colour blends from one page's accent
+/// to the next while swiping.
+class OnboardingBackdrop extends StatelessWidget {
+  const OnboardingBackdrop({
+    required this.controller,
+    required this.tones,
+    super.key,
+  });
+
+  final PageController controller;
+  final List<AppTone> tones;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
+    return IgnorePointer(
+      child: RepaintBoundary(
+        child: AnimatedBuilder(
+          animation: controller,
+          builder: (context, _) {
+            final page = onboardingPage(controller)
+                .clamp(0.0, tones.length - 1.0);
+            final from = page.floor();
+            final to = page.ceil();
+            final color = Color.lerp(
+              colors.strong(tones[from]),
+              colors.strong(tones[to]),
+              page - from,
+            )!;
+            return DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: RadialGradient(
+                  center: const Alignment(0, -0.45),
+                  radius: 0.9,
+                  colors: [
+                    color.withValues(alpha: 0.16),
+                    color.withValues(alpha: 0),
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
+      ),
     );
   }
 }

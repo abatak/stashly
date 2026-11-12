@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_native_splash/flutter_native_splash.dart';
 
 import 'package:path_provider/path_provider.dart';
 
@@ -35,7 +36,9 @@ import 'features/tags/data/repositories/tag_repository_impl.dart';
 import 'features/voice/data/device_speech_service.dart';
 
 void main() {
-  WidgetsFlutterBinding.ensureInitialized();
+  final binding = WidgetsFlutterBinding.ensureInitialized();
+  // The launch screen stays until StashlyApp knows what to show first.
+  FlutterNativeSplash.preserve(widgetsBinding: binding);
 
   final appDatabase = AppDatabase();
   final locationRepository = LocationRepositoryImpl(
@@ -91,6 +94,7 @@ void main() {
       codeScanner: CameraCodeScanner(),
       labelPrinter: PdfLabelPrinter(),
       recentSearchRepository: RecentSearchRepositoryImpl(),
+      onReady: FlutterNativeSplash.remove,
       backupService: ZipBackupService(
         database: appDatabase,
         reminders: reminderService,

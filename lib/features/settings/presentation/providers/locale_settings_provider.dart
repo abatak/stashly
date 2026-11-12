@@ -11,6 +11,10 @@ class LocaleSettingsProvider extends ChangeNotifier {
 
   LocalePreference _preference = LocalePreference.fallback;
   bool _isDisposed = false;
+  bool _isLoaded = false;
+
+  /// The saved choice has been read (or the default kept).
+  bool get isLoaded => _isLoaded;
 
   LocalePreference get preference => _preference;
 
@@ -19,6 +23,7 @@ class LocaleSettingsProvider extends ChangeNotifier {
 
   Future<void> load() async {
     _preference = await _repository.load();
+    _isLoaded = true;
     _notify();
   }
 

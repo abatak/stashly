@@ -36,10 +36,22 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  Finder step(int index) => find.byKey(ValueKey('onboarding-step-$index'));
+
+  /// How much of the whole progress is filled, 0 to 1.
   double progressOf(WidgetTester tester) {
-    return tester
-        .widget<LinearProgressIndicator>(find.byType(LinearProgressIndicator))
-        .value!;
+    var filled = 0.0;
+    for (var index = 0; index < 3; index++) {
+      filled += tester
+          .widget<FractionallySizedBox>(
+            find.descendant(
+              of: step(index),
+              matching: find.byType(FractionallySizedBox),
+            ),
+          )
+          .widthFactor!;
+    }
+    return filled / 3;
   }
 
   testWidgets('a fresh install shows the first onboarding screen', (
@@ -119,6 +131,57 @@ void main() {
     final mid = progressOf(tester);
     expect(mid, greaterThan(1 / 3 + 0.02));
     expect(mid, lessThan(2 / 3));
+  });
+
+  testWidgets('Back appears after the first screen and goes back', (
+    tester,
+  ) async {
+    await pumpOnboarding(tester);
+    expect(find.byTooltip('Previous page'), findsNothing);
+
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text('Your things. Your space.'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Previous page'));
+    await tester.pumpAndSettle();
+    expect(find.text('Find it when you need it.'), findsOneWidget);
+    expect(progressOf(tester), closeTo(2 / 3, 0.02));
+
+    await tester.tap(find.byTooltip('Previous page'));
+    await tester.pumpAndSettle();
+    expect(find.text('Remember where everything is.'), findsOneWidget);
+    expect(find.byTooltip('Previous page'), findsNothing);
+  });
+
+  testWidgets('tapping a progress segment jumps to that screen', (
+    tester,
+  ) async {
+    await pumpOnboarding(tester);
+
+    await tester.tap(step(2));
+    await tester.pumpAndSettle();
+    expect(find.text('Your things. Your space.'), findsOneWidget);
+    expect(find.text('Get Started'), findsOneWidget);
+    expect(find.text('Skip'), findsNothing);
+
+    await tester.tap(step(0));
+    await tester.pumpAndSettle();
+    expect(find.text('Remember where everything is.'), findsOneWidget);
+    expect(find.text('Skip'), findsOneWidget);
+  });
+
+  testWidgets('screen readers hear one progress value', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await pumpOnboarding(tester);
+
+    expect(
+      find.bySemanticsLabel('Onboarding progress, step 1 of 3'),
+      findsOneWidget,
+    );
+    semantics.dispose();
   });
 
   testWidgets('Skip marks onboarding complete and opens the app', (
@@ -217,7 +280,7 @@ void main() {
     expect(find.text('Remember where everything is.'), findsOneWidget);
     expect(find.text('Skip'), findsOneWidget);
     expect(find.text('Next'), findsOneWidget);
-    expect(find.byType(LinearProgressIndicator), findsOneWidget);
+    expect(step(2), findsOneWidget);
   });
 
   testWidgets('onboarding fits a tall phone without overflow', (tester) async {
