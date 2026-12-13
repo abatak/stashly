@@ -36,7 +36,7 @@ void main() {
       final db = await appDatabase.database;
 
       expect(await db.getVersion(), DatabaseMigrations.currentVersion);
-      expect(AppDatabase.schemaVersion, 6);
+      expect(AppDatabase.schemaVersion, 7);
     });
 
     test('creates the locations and items tables with their indexes', () async {
@@ -289,7 +289,7 @@ void main() {
         addTearDown(upgraded.close);
         final db = await upgraded.database;
 
-        expect(await db.getVersion(), 6);
+        expect(await db.getVersion(), DatabaseMigrations.currentVersion);
         final items = await db.query('items', orderBy: 'id');
         expect(items.map((row) => row['status']), ['in_place', 'in_place']);
         expect(items.map((row) => row['deleted_at']), [null, null]);
@@ -307,6 +307,43 @@ void main() {
         );
       },
     );
+
+    test('upgrading version 6 keeps places as ordinary places', () async {
+      final path = p.join(tempDir.path, 'v6.db');
+      final v6 = await databaseFactoryFfi.openDatabase(
+        path,
+        options: OpenDatabaseOptions(
+          version: 6,
+          onCreate: (db, _) => DatabaseMigrations.run(db, from: 1, to: 6),
+        ),
+      );
+      await v6.insert('locations', {
+        'id': 'home',
+        'name': 'Home',
+        'created_at': 0,
+        'updated_at': 0,
+      });
+      await v6.close();
+
+      final upgraded = AppDatabase(
+        path: path,
+        databaseFactory: databaseFactoryFfi,
+      );
+      addTearDown(upgraded.close);
+      final db = await upgraded.database;
+
+      expect(await db.getVersion(), 7);
+      final home = (await db.query('locations')).single;
+      expect(home['name'], 'Home');
+      expect(home['is_move'], 0);
+      expect(home['box_number'], isNull);
+      expect(home['unpacked_at'], isNull);
+      // A place is either a move or not.
+      await expectLater(
+        db.update('locations', {'is_move': 2}),
+        throwsA(isA<DatabaseException>()),
+      );
+    });
 
     test('keeps existing data when reopening at the same version', () async {
       final path = p.join(tempDir.path, 'reopen.db');

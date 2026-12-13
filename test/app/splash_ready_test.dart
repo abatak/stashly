@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stashly/core/database/app_database.dart';
-import 'package:stashly/features/home/presentation/pages/home_page.dart';
-import 'package:stashly/features/settings/domain/theme_preference.dart';
-import 'package:stashly/features/settings/domain/theme_settings_repository.dart';
+import 'package:stashly/features/home/presentation/screens/home_screen.dart';
+import 'package:stashly/features/settings/data/models/theme_preference.dart';
+import 'package:stashly/features/settings/data/repositories/theme_settings_repository.dart';
 
 import '../helpers/test_app.dart';
 import '../helpers/test_database.dart';
@@ -45,7 +45,7 @@ void main() {
     theme.loaded.complete(ThemePreference.dark);
     await tester.pumpAndSettle();
     expect(released, 1);
-    expect(find.byType(HomePage), findsOneWidget);
+    expect(find.byType(HomeScreen), findsOneWidget);
 
     // Later changes do not release it again.
     await tester.pumpWidget(

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../accessibility/app_accessibility.dart';
+import '../utils/app_accessibility.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import 'icon_tile.dart';

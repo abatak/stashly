@@ -2,8 +2,8 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
-import 'package:stashly/features/search/data/recent_search_repository_impl.dart';
-import 'package:stashly/features/search/domain/recent_searches.dart';
+import 'package:stashly/features/search/data/repositories/recent_search_repository_impl.dart';
+import 'package:stashly/features/search/data/repositories/recent_search_repository.dart';
 
 void main() {
   group('RecentSearches.add', () {

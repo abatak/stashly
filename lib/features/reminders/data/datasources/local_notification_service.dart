@@ -5,8 +5,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/timezone.dart' as tz;
 
-import '../../../../core/error/failures.dart';
-import '../../domain/services/notification_service.dart';
+import '../../../../core/errors/failures.dart';
+import 'notification_service.dart';
 
 /// [NotificationService] backed by `flutter_local_notifications`. Create one
 /// instance for the whole app.

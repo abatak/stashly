@@ -5,12 +5,14 @@ import 'package:stashly/features/items/data/repositories/item_repository_impl.da
 import 'package:stashly/features/items/presentation/providers/item_list_provider.dart';
 import 'package:stashly/features/locations/data/datasources/location_local_data_source.dart';
 import 'package:stashly/features/locations/data/repositories/location_repository_impl.dart';
-import 'package:stashly/features/locations/domain/entities/location.dart';
+import 'package:stashly/features/locations/data/models/location.dart';
 import 'package:stashly/features/tags/data/datasources/tag_local_data_source.dart';
 import 'package:stashly/features/tags/data/repositories/tag_repository_impl.dart';
 
 import '../../../helpers/failing_repositories.dart';
 import '../../../helpers/test_database.dart';
+
+import 'package:stashly/core/utils/load_status.dart';
 
 void main() {
   late AppDatabase appDatabase;
@@ -31,13 +33,13 @@ void main() {
   test('starts loading, then shows the items in the location', () async {
     final mouse = await items.createItem(name: 'Mouse', locationId: desk.id);
     final provider = ItemListProvider(items, tags, locationId: desk.id);
-    final statuses = <ItemListStatus>[];
+    final statuses = <LoadStatus>[];
     provider.addListener(() => statuses.add(provider.status));
 
-    expect(provider.status, ItemListStatus.loading);
+    expect(provider.status, LoadStatus.loading);
     await provider.load();
 
-    expect(statuses, [ItemListStatus.loading, ItemListStatus.ready]);
+    expect(statuses, [LoadStatus.loading, LoadStatus.ready]);
     expect(provider.items, [mouse]);
     expect(provider.tagsFor(mouse.id), isEmpty);
   });
@@ -60,7 +62,7 @@ void main() {
 
     await provider.load();
 
-    expect(provider.status, ItemListStatus.ready);
+    expect(provider.status, LoadStatus.ready);
     expect(provider.items, isEmpty);
   });
 
@@ -68,12 +70,12 @@ void main() {
     final provider = ItemListProvider(items, tags, locationId: desk.id);
     await provider.load();
     await items.createItem(name: 'Mouse', locationId: desk.id);
-    final statuses = <ItemListStatus>[];
+    final statuses = <LoadStatus>[];
     provider.addListener(() => statuses.add(provider.status));
 
     await provider.load();
 
-    expect(statuses, [ItemListStatus.ready]);
+    expect(statuses, [LoadStatus.ready]);
     expect(provider.items, hasLength(1));
   });
 
@@ -86,7 +88,7 @@ void main() {
 
     await provider.load();
 
-    expect(provider.status, ItemListStatus.error);
+    expect(provider.status, LoadStatus.error);
     expect(provider.errorMessage, testFailure.message);
   });
 }

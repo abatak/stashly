@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../l10n/app_l10n.dart';
+import '../extensions/app_l10n.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 

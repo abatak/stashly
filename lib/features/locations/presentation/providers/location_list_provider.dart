@@ -1,13 +1,11 @@
 import 'package:flutter/foundation.dart';
 
-import '../../../../core/async/parallel.dart';
-import '../../../../core/error/failures.dart';
-import '../../domain/entities/location.dart';
-import '../../domain/entities/location_contents.dart';
-import '../../domain/entities/location_summary.dart';
-import '../../domain/repositories/location_repository.dart';
-
-enum LocationListStatus { loading, ready, error }
+import '../../../../core/errors/failures.dart';
+import '../../data/models/location.dart';
+import '../../data/models/location_contents.dart';
+import '../../data/models/location_summary.dart';
+import '../../data/repositories/location_repository.dart';
+import '../../../../core/utils/load_status.dart';
 
 /// Outcome of checking whether a location can be deleted.
 sealed class DeletionCheck {
@@ -41,7 +39,7 @@ class LocationListProvider extends ChangeNotifier {
   final LocationRepository _repository;
   final String? locationId;
 
-  LocationListStatus _status = LocationListStatus.loading;
+  LoadStatus _status = LoadStatus.loading;
   String? _errorMessage;
   List<Location> _path = const [];
   List<Location> _children = const [];
@@ -49,7 +47,7 @@ class LocationListProvider extends ChangeNotifier {
   bool _isSaving = false;
   bool _isDisposed = false;
 
-  LocationListStatus get status => _status;
+  LoadStatus get status => _status;
   String? get errorMessage => _errorMessage;
 
   /// Ancestors and the current location, from the root down.
@@ -63,26 +61,24 @@ class LocationListProvider extends ChangeNotifier {
   Location? get currentLocation => _path.isEmpty ? null : _path.last;
 
   Future<void> load() async {
-    _status = LocationListStatus.loading;
+    _status = LoadStatus.loading;
     _errorMessage = null;
     _notify();
 
     try {
       final id = locationId;
-      final (path, summaries) = await parallel2(
-        id == null
-            ? Future.value(const <Location>[])
-            : _repository.getLocationPath(id),
-        _repository.getChildSummaries(id),
-      );
+      final path = id == null
+          ? const <Location>[]
+          : await _repository.getLocationPath(id);
+      final summaries = await _repository.getChildSummaries(id);
       if (id != null && path.isEmpty) {
         throw const NotFoundFailure('This location no longer exists.');
       }
       _path = path;
       _setChildren(summaries);
-      _status = LocationListStatus.ready;
+      _status = LoadStatus.ready;
     } on Failure catch (failure) {
-      _status = LocationListStatus.error;
+      _status = LoadStatus.error;
       _errorMessage = failure.message;
     }
     _notify();
@@ -136,7 +132,7 @@ class LocationListProvider extends ChangeNotifier {
     try {
       _setChildren(await _repository.getChildSummaries(locationId));
     } on Failure catch (failure) {
-      _status = LocationListStatus.error;
+      _status = LoadStatus.error;
       _errorMessage = failure.message;
     }
     _notify();

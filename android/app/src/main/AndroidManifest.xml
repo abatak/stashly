@@ -34,6 +34,10 @@
             <!-- Stashly QR labels (stashly://open/locations/<id>) open the
                  location when scanned with the phone's camera app. -->
             <meta-data android:name="flutter_deeplinking_enabled" android:value="true"/>
+            <!-- App-icon shortcuts and Google Assistant App Actions. -->
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
@@ -41,6 +45,18 @@
                 <data android:scheme="stashly" android:host="open"/>
             </intent-filter>
         </activity>
+        <!-- Home-screen widget: search, or stash a new item. -->
+        <receiver
+            android:name=".StashlyWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/stashly_widget_info" />
+        </receiver>
         <!-- Deliver scheduled item reminders (flutter_local_notifications). -->
         <receiver
             android:exported="false"

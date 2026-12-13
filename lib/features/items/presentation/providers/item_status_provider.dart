@@ -1,12 +1,11 @@
 import 'package:flutter/foundation.dart';
 
-import '../../../../core/error/failures.dart';
-import '../../domain/entities/item.dart';
-import '../../domain/entities/item_event.dart';
-import '../../domain/repositories/item_repository.dart';
-import '../../domain/repositories/item_status_repository.dart';
-
-enum ItemStatusLoad { loading, ready, error }
+import '../../../../core/errors/failures.dart';
+import '../../data/models/item.dart';
+import '../../data/models/item_event.dart';
+import '../../data/repositories/item_repository.dart';
+import '../../data/repositories/item_status_repository.dart';
+import '../../../../core/utils/load_status.dart';
 
 /// The item's status (in place, lent, missing) and its history.
 class ItemStatusProvider extends ChangeNotifier {
@@ -24,7 +23,7 @@ class ItemStatusProvider extends ChangeNotifier {
   /// How many history events show before "Show all".
   final int historyPreview;
 
-  ItemStatusLoad _load = ItemStatusLoad.loading;
+  LoadStatus _load = LoadStatus.loading;
   Item? _item;
   List<ItemEvent> _history = const [];
   bool _hasMoreHistory = false;
@@ -33,7 +32,7 @@ class ItemStatusProvider extends ChangeNotifier {
   String? _errorMessage;
   bool _disposed = false;
 
-  ItemStatusLoad get load => _load;
+  LoadStatus get load => _load;
   Item? get item => _item;
   List<ItemEvent> get history => _history;
   bool get hasMoreHistory => _hasMoreHistory;
@@ -52,10 +51,10 @@ class ItemStatusProvider extends ChangeNotifier {
       _history = _hasMoreHistory
           ? events.take(historyPreview).toList()
           : events;
-      _load = ItemStatusLoad.ready;
+      _load = LoadStatus.ready;
       _errorMessage = null;
     } on Failure catch (failure) {
-      _load = ItemStatusLoad.error;
+      _load = LoadStatus.error;
       _errorMessage = failure.message;
     }
     _notify();

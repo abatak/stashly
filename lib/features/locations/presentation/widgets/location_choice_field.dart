@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/accessibility/app_accessibility.dart';
-import '../../../../core/l10n/app_l10n.dart';
+import '../../../../core/utils/app_accessibility.dart';
+import '../../../../core/extensions/app_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../domain/entities/location.dart';
-import '../../domain/location_path_format.dart';
+import '../../data/models/location.dart';
+import '../../data/models/location_path_format.dart';
 
 /// Tappable location value on add/edit forms.
 class LocationChoiceField extends StatelessWidget {

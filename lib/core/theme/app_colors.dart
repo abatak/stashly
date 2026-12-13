@@ -27,6 +27,7 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.scrim,
     required this.navFill,
     required this.cardShadowColor,
+    required this.cardHighlight,
     required this.navShadowColor,
     required this.fabShadowColor,
   });
@@ -75,16 +76,22 @@ class AppColors extends ThemeExtension<AppColors> {
   /// The floating navigation bar.
   final Color navFill;
   final Color cardShadowColor;
+
+  /// A 1px light edge along the top of cards. Dark cards have no shadow to
+  /// lift them, so this separates them from the page; clear in light mode.
+  final Color cardHighlight;
   final Color navShadowColor;
   final Color fabShadowColor;
 
-  /// A hairline lift for cards in light mode; dark cards sit flat.
+  /// A hairline lift for cards in light mode; in dark mode a light top
+  /// edge instead, since shadows don't show on a dark page.
   List<BoxShadow> get cardShadow => [
     BoxShadow(
       color: cardShadowColor,
       blurRadius: 2,
       offset: const Offset(0, 1),
     ),
+    BoxShadow(color: cardHighlight, offset: const Offset(0, -1)),
   ];
 
   List<BoxShadow> get navShadow => [
@@ -126,19 +133,20 @@ class AppColors extends ThemeExtension<AppColors> {
     scrim: Color(0x52000000),
     navFill: Color(0xF5FFFFFF),
     cardShadowColor: Color(0x0D0E1A1C),
+    cardHighlight: Color(0x00FFFFFF),
     navShadowColor: Color(0x1F0E1A1C),
     fabShadowColor: Color(0x4D087680),
   );
 
-  /// Deep green-black page, luminous teal accent.
+  /// Deep green-black page, cards a clear step lighter, luminous teal accent.
   static const dark = AppColors(
     primary: Color(0xFF5ED3DB),
     onPrimary: Color(0xFF05292C),
     primarySoft: Color(0x245ED3DB),
     background: Color(0xFF0D1416),
-    surface: Color(0xFF151E21),
-    raised: Color(0xFF1E2A2E),
-    line: Color(0xFF25333A),
+    surface: Color(0xFF172125),
+    raised: Color(0xFF212E33),
+    line: Color(0xFF2B3A40),
     textPrimary: Color(0xFFEAF1F2),
     textSecondary: Color(0xFF97A8AD),
     error: Color(0xFFFF8E7E),
@@ -151,8 +159,9 @@ class AppColors extends ThemeExtension<AppColors> {
     violet: Color(0xFFB4A7FF),
     violetSoft: Color(0x26B4A7FF),
     scrim: Color(0x80000000),
-    navFill: Color(0xF0151E21),
+    navFill: Color(0xF0172125),
     cardShadowColor: Color(0x00000000),
+    cardHighlight: Color(0x14FFFFFF),
     navShadowColor: Color(0x73000000),
     fabShadowColor: Color(0x475ED3DB),
   );
@@ -180,6 +189,7 @@ class AppColors extends ThemeExtension<AppColors> {
     Color? scrim,
     Color? navFill,
     Color? cardShadowColor,
+    Color? cardHighlight,
     Color? navShadowColor,
     Color? fabShadowColor,
   }) {
@@ -205,6 +215,7 @@ class AppColors extends ThemeExtension<AppColors> {
       scrim: scrim ?? this.scrim,
       navFill: navFill ?? this.navFill,
       cardShadowColor: cardShadowColor ?? this.cardShadowColor,
+      cardHighlight: cardHighlight ?? this.cardHighlight,
       navShadowColor: navShadowColor ?? this.navShadowColor,
       fabShadowColor: fabShadowColor ?? this.fabShadowColor,
     );
@@ -236,6 +247,7 @@ class AppColors extends ThemeExtension<AppColors> {
       scrim: mix(scrim, other.scrim),
       navFill: mix(navFill, other.navFill),
       cardShadowColor: mix(cardShadowColor, other.cardShadowColor),
+      cardHighlight: mix(cardHighlight, other.cardHighlight),
       navShadowColor: mix(navShadowColor, other.navShadowColor),
       fabShadowColor: mix(fabShadowColor, other.fabShadowColor),
     );

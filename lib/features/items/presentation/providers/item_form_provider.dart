@@ -1,12 +1,11 @@
 import 'package:flutter/foundation.dart';
 
-import '../../../../core/error/failures.dart';
-import '../../../locations/domain/entities/location.dart';
-import '../../../locations/domain/repositories/location_repository.dart';
-import '../../domain/entities/item.dart';
-import '../../domain/repositories/item_repository.dart';
-
-enum ItemFormStatus { loading, ready, error }
+import '../../../../core/errors/failures.dart';
+import '../../../locations/data/models/location.dart';
+import '../../../locations/data/repositories/location_repository.dart';
+import '../../data/models/item.dart';
+import '../../data/repositories/item_repository.dart';
+import '../../../../core/utils/load_status.dart';
 
 /// Backs the add and edit item screens. Editing when [itemId] is set.
 class ItemFormProvider extends ChangeNotifier {
@@ -22,7 +21,7 @@ class ItemFormProvider extends ChangeNotifier {
   final String? itemId;
   final String? initialLocationId;
 
-  ItemFormStatus _status = ItemFormStatus.loading;
+  LoadStatus _status = LoadStatus.loading;
   String? _errorMessage;
   Item? _existingItem;
   List<Location> _locationPath = const [];
@@ -30,7 +29,7 @@ class ItemFormProvider extends ChangeNotifier {
   bool _isDisposed = false;
 
   bool get isEditing => itemId != null;
-  ItemFormStatus get status => _status;
+  LoadStatus get status => _status;
   String? get errorMessage => _errorMessage;
   Item? get existingItem => _existingItem;
   bool get isSaving => _isSaving;
@@ -41,7 +40,7 @@ class ItemFormProvider extends ChangeNotifier {
       _locationPath.isEmpty ? null : _locationPath.last;
 
   Future<void> load() async {
-    _status = ItemFormStatus.loading;
+    _status = LoadStatus.loading;
     _errorMessage = null;
     _notify();
 
@@ -59,9 +58,9 @@ class ItemFormProvider extends ChangeNotifier {
       _locationPath = locationId == null
           ? const []
           : await _locationRepository.getLocationPath(locationId);
-      _status = ItemFormStatus.ready;
+      _status = LoadStatus.ready;
     } on Failure catch (failure) {
-      _status = ItemFormStatus.error;
+      _status = LoadStatus.error;
       _errorMessage = failure.message;
     }
     _notify();

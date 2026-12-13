@@ -4,13 +4,13 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stashly/core/database/app_database.dart';
-import 'package:stashly/core/formatting/date_formatting.dart';
-import 'package:stashly/core/l10n/localize_failure.dart';
-import 'package:stashly/core/error/failures.dart';
-import 'package:stashly/features/settings/data/locale_settings_repository_impl.dart';
-import 'package:stashly/features/settings/domain/locale_preference.dart';
+import 'package:stashly/core/extensions/date_time_extensions.dart';
+import 'package:stashly/core/errors/localize_failure.dart';
+import 'package:stashly/core/errors/failures.dart';
+import 'package:stashly/features/settings/data/repositories/locale_settings_repository_impl.dart';
+import 'package:stashly/features/settings/data/models/locale_preference.dart';
 import 'package:stashly/features/settings/presentation/providers/locale_settings_provider.dart';
-import 'package:stashly/l10n/app_localizations.dart';
+import 'package:stashly/core/localizations/app_localizations.dart';
 
 import '../../helpers/test_app.dart';
 import '../../helpers/test_database.dart';
@@ -40,7 +40,7 @@ void main() {
   });
 
   test('ARB files share the same message keys', () {
-    final dir = Directory('lib/l10n');
+    final dir = Directory('lib/core/localizations');
     final files = dir
         .listSync()
         .whereType<File>()
@@ -91,13 +91,13 @@ void main() {
 
   test('dates format with the active locale', () {
     final date = DateTime(2026, 9, 27);
-    expect(formatDate(date, locale: const Locale('en')), contains('2026'));
-    expect(formatDate(date, locale: const Locale('de')), contains('2026'));
-    expect(formatDate(date, locale: const Locale('zh')), contains('2026'));
-    expect(formatDate(date, locale: const Locale('ja')), contains('2026'));
+    expect(date.toDateLabel(locale: const Locale('en')), contains('2026'));
+    expect(date.toDateLabel(locale: const Locale('de')), contains('2026'));
+    expect(date.toDateLabel(locale: const Locale('zh')), contains('2026'));
+    expect(date.toDateLabel(locale: const Locale('ja')), contains('2026'));
     expect(
-      formatDate(date, locale: const Locale('en')),
-      isNot(formatDate(date, locale: const Locale('de'))),
+      date.toDateLabel(locale: const Locale('en')),
+      isNot(date.toDateLabel(locale: const Locale('de'))),
     );
   });
 

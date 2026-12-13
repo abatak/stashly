@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../core/formatting/date_formatting.dart';
-import '../../../../core/l10n/app_l10n.dart';
-import '../../../../core/layout/insets.dart';
+import '../../../../core/extensions/date_time_extensions.dart';
+import '../../../../core/extensions/app_l10n.dart';
+import '../../../../core/utils/insets.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/icon_tile.dart';
 import '../../../../core/widgets/page_sections.dart';
 import '../../../../core/widgets/status_message.dart';
-import '../../../items/domain/entities/item.dart';
+import '../../../items/data/models/item.dart';
 import '../providers/search_discover_provider.dart';
 import '../providers/search_provider.dart';
 import 'search_filter_bar.dart';
@@ -207,7 +207,7 @@ class _AttentionRow extends StatelessWidget {
     if (until == null) return l10n.lentToNamed(person);
     return l10n.lentToUntil(
       person,
-      formatDate(until, locale: Localizations.localeOf(context)),
+      until.toDateLabel(locale: Localizations.localeOf(context)),
     );
   }
 

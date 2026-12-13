@@ -1,8 +1,9 @@
 import 'dart:io';
 
-import 'package:stashly/core/error/failures.dart';
+import 'package:stashly/core/errors/failures.dart';
 import 'package:stashly/features/items/data/datasources/item_photo_local_data_source.dart';
-import 'package:stashly/features/items/domain/services/photo_picker.dart';
+import 'package:stashly/features/items/data/datasources/photo_labeler.dart';
+import 'package:stashly/features/items/data/datasources/photo_picker.dart';
 
 /// Returns queued results instead of opening the camera or gallery.
 /// With nothing queued it behaves as if the user cancelled.
@@ -56,4 +57,18 @@ class InMemoryItemPhotoDataSource implements ItemPhotoLocalDataSource {
   @override
   Future<void> deleteFoldersExcept(Set<String> itemIds) async => files
       .removeWhere((reference) => !itemIds.contains(reference.split('/')[1]));
+}
+
+/// Suggests fixed names, or none.
+class FakePhotoLabeler implements PhotoLabeler {
+  FakePhotoLabeler([this.names = const []]);
+
+  List<String> names;
+  final labelled = <String>[];
+
+  @override
+  Future<List<String>> suggestNames(String imagePath) async {
+    labelled.add(imagePath);
+    return names;
+  }
 }

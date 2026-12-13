@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts for the home-screen widget. -->
+<resources>
+    <string name="widget_description">查找你的物品，或收纳新物品</string>
+    <string name="widget_search_hint">钥匙、数据线、护照…</string>
+    <string name="widget_stash">收纳</string>
+    <string name="widget_search_description">搜索你的物品</string>
+    <string name="widget_stash_description">收纳新物品</string>
+    <string name="shortcut_search">搜索</string>
+</resources>

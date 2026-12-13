@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/l10n/app_l10n.dart';
+import '../../../../core/extensions/app_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../voice/domain/services/speech_service.dart';
+import '../../../voice/data/datasources/speech_service.dart';
 import '../../../voice/presentation/widgets/voice_text_field.dart';
 import 'tag_chips.dart';
 

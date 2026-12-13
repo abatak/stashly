@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../core/l10n/app_l10n.dart';
+import '../../../../core/extensions/app_l10n.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../items/domain/entities/item.dart';
+import '../../../items/data/models/item.dart';
 import '../providers/search_discover_provider.dart';
 import '../providers/search_provider.dart';
 

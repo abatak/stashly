@@ -3,14 +3,15 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../app/router/app_routes.dart';
-import '../../../../core/accessibility/app_accessibility.dart';
-import '../../../../core/l10n/app_l10n.dart';
-import '../../../../core/l10n/localize_failure.dart';
+import '../../../../core/extensions/app_l10n.dart';
+import '../../../../core/errors/localize_failure.dart';
 import '../../../../core/widgets/icon_tile.dart';
 import '../../../../core/widgets/status_message.dart';
-import '../../../items/domain/entities/item.dart';
+import '../../../items/data/models/item.dart';
 import '../providers/home_overview_provider.dart';
 import 'home_stat_cards.dart';
+import '../../../../core/utils/load_status.dart';
+import '../../../../core/widgets/accessible_progress.dart';
 
 /// Item, place, lent and missing counts; each opens the matching list.
 class HomeOverviewSection extends StatelessWidget {
@@ -20,10 +21,10 @@ class HomeOverviewSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final status = context.select((HomeOverviewProvider p) => p.status);
-    if (status == HomeOverviewStatus.loading) {
+    if (status == LoadStatus.loading) {
       return AccessibleProgress(label: l10n.loading);
     }
-    if (status == HomeOverviewStatus.error) {
+    if (status == LoadStatus.error) {
       final provider = context.read<HomeOverviewProvider>();
       return StatusMessage(
         icon: Icons.error_outline,

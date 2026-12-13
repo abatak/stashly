@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts for the home-screen widget. -->
+<resources>
+    <string name="widget_description">Найдите вещи или уберите новую</string>
+    <string name="widget_search_hint">Ключи, кабели, паспорт…</string>
+    <string name="widget_stash">Убрать</string>
+    <string name="widget_search_description">Искать вещи</string>
+    <string name="widget_stash_description">Убрать новую вещь</string>
+    <string name="shortcut_search">Поиск</string>
+</resources>

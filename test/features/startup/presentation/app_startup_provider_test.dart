@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:stashly/core/error/failures.dart';
-import 'package:stashly/features/startup/domain/repositories/app_startup_repository.dart';
+import 'package:stashly/core/errors/failures.dart';
+import 'package:stashly/features/startup/data/repositories/app_startup_repository.dart';
 import 'package:stashly/features/startup/presentation/providers/app_startup_provider.dart';
 
 class _FakeStartupRepository implements AppStartupRepository {

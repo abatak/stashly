@@ -1,14 +1,16 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 
-import '../../../../core/error/failures.dart';
-import '../../../locations/domain/entities/location.dart';
-import '../../../locations/domain/repositories/location_repository.dart';
-import '../../../reminders/domain/services/reminder_service.dart';
-import '../../../tags/domain/repositories/tag_repository.dart';
-import '../../domain/repositories/item_repository.dart';
-import '../../domain/services/photo_picker.dart';
-
-enum QuickAddStatus { loading, ready, error }
+import '../../../../core/errors/failures.dart';
+import '../../../locations/data/models/location.dart';
+import '../../../locations/data/repositories/location_repository.dart';
+import '../../../reminders/data/repositories/reminder_service.dart';
+import '../../../tags/data/repositories/tag_repository.dart';
+import '../../data/repositories/item_repository.dart';
+import '../../data/datasources/photo_labeler.dart';
+import '../../data/datasources/photo_picker.dart';
+import '../../../../core/utils/load_status.dart';
 
 /// Creates an item and optionally its tags, photo and reminder in one step.
 class QuickAddProvider extends ChangeNotifier {
@@ -19,6 +21,7 @@ class QuickAddProvider extends ChangeNotifier {
     this._photoPicker,
     this._reminders, {
     this.initialLocationId,
+    this._labeler,
   });
 
   final ItemRepository _items;
@@ -26,19 +29,21 @@ class QuickAddProvider extends ChangeNotifier {
   final TagRepository _tags;
   final PhotoPicker _photoPicker;
   final ReminderService _reminders;
+  final PhotoLabeler? _labeler;
   final String? initialLocationId;
 
-  QuickAddStatus _status = QuickAddStatus.loading;
+  LoadStatus _status = LoadStatus.loading;
   String? _errorMessage;
   List<Location> _locationPath = const [];
   List<String> _tagNames = const [];
   String? _pickedPhotoPath;
+  List<String> _nameSuggestions = const [];
   DateTime? _reminderAt;
   String? _reminderMessage;
   bool _isSaving = false;
   bool _isDisposed = false;
 
-  QuickAddStatus get status => _status;
+  LoadStatus get status => _status;
   String? get errorMessage => _errorMessage;
   List<Location> get locationPath => _locationPath;
   Location? get selectedLocation =>
@@ -48,12 +53,15 @@ class QuickAddProvider extends ChangeNotifier {
 
   /// The picked image, shown as a preview until the item is saved.
   String? get pickedPhotoPath => _pickedPhotoPath;
-  bool get hasReminder => _reminderAt != null;
+
+  /// Names recognised in the picked photo, best first; tapping one fills
+  /// in the item name.
+  List<String> get nameSuggestions => _nameSuggestions;
   DateTime? get reminderAt => _reminderAt;
   bool get isSaving => _isSaving;
 
   Future<void> load() async {
-    _status = QuickAddStatus.loading;
+    _status = LoadStatus.loading;
     _errorMessage = null;
     _notify();
     try {
@@ -61,9 +69,9 @@ class QuickAddProvider extends ChangeNotifier {
       _locationPath = locationId == null
           ? const []
           : await _locations.getLocationPath(locationId);
-      _status = QuickAddStatus.ready;
+      _status = LoadStatus.ready;
     } on Failure catch (failure) {
-      _status = QuickAddStatus.error;
+      _status = LoadStatus.error;
       _errorMessage = failure.message;
     }
     _notify();
@@ -101,15 +109,28 @@ class QuickAddProvider extends ChangeNotifier {
       final path = await _photoPicker.pickPhoto(source);
       if (path == null) return null;
       _pickedPhotoPath = path;
+      _nameSuggestions = const [];
       _notify();
+      unawaited(_suggestNames(path));
       return null;
     } on Failure catch (failure) {
       return failure.message;
     }
   }
 
+  Future<void> _suggestNames(String path) async {
+    final labeler = _labeler;
+    if (labeler == null) return;
+    final names = await labeler.suggestNames(path);
+    // Ignore an answer for a photo that was replaced or removed meanwhile.
+    if (_pickedPhotoPath != path) return;
+    _nameSuggestions = names;
+    _notify();
+  }
+
   void clearPhoto() {
     _pickedPhotoPath = null;
+    _nameSuggestions = const [];
     _notify();
   }
 

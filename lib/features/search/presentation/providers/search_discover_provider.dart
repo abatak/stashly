@@ -1,13 +1,12 @@
 import 'package:flutter/foundation.dart';
 
-import '../../../../core/async/parallel.dart';
-import '../../../../core/error/failures.dart';
-import '../../../items/domain/entities/item.dart';
-import '../../../items/domain/repositories/item_repository.dart';
-import '../../../locations/domain/repositories/location_repository.dart';
-import '../../../tags/domain/entities/tag_usage.dart';
-import '../../../tags/domain/repositories/tag_repository.dart';
-import '../../domain/recent_searches.dart';
+import '../../../../core/errors/failures.dart';
+import '../../../items/data/models/item.dart';
+import '../../../items/data/repositories/item_repository.dart';
+import '../../../locations/data/repositories/location_repository.dart';
+import '../../../tags/data/models/tag_usage.dart';
+import '../../../tags/data/repositories/tag_repository.dart';
+import '../../data/repositories/recent_search_repository.dart';
 import 'search_provider.dart';
 
 /// What the Search tab shows before anything is typed: recent searches,
@@ -47,11 +46,9 @@ class SearchDiscoverProvider extends ChangeNotifier {
     _recentSearches = await _recent.load();
     _notify();
     try {
-      final (tags, lent, missing) = await parallel3(
-        _tags.getTagUsage(),
-        _items.searchItems('', status: ItemStatus.lent),
-        _items.searchItems('', status: ItemStatus.missing),
-      );
+      final tags = await _tags.getTagUsage();
+      final lent = await _items.searchItems('', status: ItemStatus.lent);
+      final missing = await _items.searchItems('', status: ItemStatus.missing);
       final attentionItems = [...lent, ...missing].take(attentionLimit);
       final paths = await _locations.getLocationPaths({
         for (final item in attentionItems) item.locationId,

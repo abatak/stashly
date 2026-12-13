@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../core/l10n/app_l10n.dart';
+import '../../../../core/extensions/app_l10n.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/icon_tile.dart';
 import '../../../../core/widgets/page_sections.dart';
-import '../../../locations/domain/entities/location.dart';
-import '../../../locations/domain/entities/location_summary.dart';
-import '../../../locations/presentation/room_templates.dart';
+import '../../../locations/data/models/location.dart';
+import '../../../locations/data/models/location_summary.dart';
+import '../../../locations/presentation/widgets/room_templates.dart';
 import '../providers/home_overview_provider.dart';
+import '../../../../core/utils/load_status.dart';
 
 /// The top-level places as a row of cards that scrolls sideways, or a
 /// nudge to add the first one.
@@ -32,7 +33,7 @@ class HomeSpacesSection extends StatelessWidget {
     final l10n = context.l10n;
     final spaces = context.select((HomeOverviewProvider p) => p.spaces);
     final status = context.select((HomeOverviewProvider p) => p.status);
-    if (status != HomeOverviewStatus.ready) return const SizedBox.shrink();
+    if (status != LoadStatus.ready) return const SizedBox.shrink();
     final width =
         _cardWidth * MediaQuery.textScalerOf(context).scale(1).clamp(1, 1.4);
 

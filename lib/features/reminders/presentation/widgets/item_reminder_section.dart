@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../core/l10n/app_l10n.dart';
-import '../../../../core/l10n/localize_failure.dart';
+import '../../../../core/extensions/app_l10n.dart';
+import '../../../../core/errors/localize_failure.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/confirm_delete_dialog.dart';
 import '../../../../core/widgets/feedback_messages.dart';
 import '../providers/item_reminder_provider.dart';
 import 'reminder_editor.dart';
+import '../../../../core/utils/load_status.dart';
 
 /// The item's reminder with actions to add, edit or remove it.
 class ItemReminderSection extends StatelessWidget {
@@ -24,23 +25,23 @@ class ItemReminderSection extends StatelessWidget {
     final status = context.select((ItemReminderProvider p) => p.status);
     final reminder = context.select((ItemReminderProvider p) => p.reminder);
     final isBusy = context.select((ItemReminderProvider p) => p.isBusy);
-    final canAct = enabled && !isBusy && status == ItemReminderStatus.ready;
+    final canAct = enabled && !isBusy && status == LoadStatus.ready;
     final textTheme = Theme.of(context).textTheme;
 
     final String value;
     final List<Widget> actions;
     switch (status) {
-      case ItemReminderStatus.loading:
+      case LoadStatus.loading:
         value = l10n.loadingEllipsis;
         actions = const [];
-      case ItemReminderStatus.error:
+      case LoadStatus.error:
         value = provider.errorMessage == null
             ? l10n.couldNotLoadReminder
             : localizeMessage(l10n, provider.errorMessage);
         actions = [
           TextButton(onPressed: provider.load, child: Text(l10n.tryAgain)),
         ];
-      case ItemReminderStatus.ready when reminder == null:
+      case LoadStatus.ready when reminder == null:
         value = l10n.noReminder;
         actions = [
           TextButton.icon(
@@ -49,7 +50,7 @@ class ItemReminderSection extends StatelessWidget {
             label: Text(l10n.addReminder),
           ),
         ];
-      case ItemReminderStatus.ready:
+      case LoadStatus.ready:
         final time = describeReminderTime(context, reminder!.scheduledAt);
         value = reminder.scheduledAt.isAfter(DateTime.now())
             ? time

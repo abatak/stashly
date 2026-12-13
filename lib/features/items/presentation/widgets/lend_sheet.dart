@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/formatting/date_formatting.dart';
-import '../../../../core/l10n/app_l10n.dart';
+import '../../../../core/extensions/date_time_extensions.dart';
+import '../../../../core/extensions/app_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/glass_input.dart';
 
@@ -132,7 +132,7 @@ class _LendSheetState extends State<_LendSheet> {
                           until == null
                               ? l10n.returnByNone
                               : l10n.lentUntilDate(
-                                  formatDate(until, locale: locale),
+                                  until.toDateLabel(locale: locale),
                                 ),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts for the home-screen widget. -->
+<resources>
+    <string name="widget_description">Retrouvez vos affaires ou rangez-en une nouvelle</string>
+    <string name="widget_search_hint">Clés, câbles, passeport…</string>
+    <string name="widget_stash">Ranger</string>
+    <string name="widget_search_description">Rechercher vos affaires</string>
+    <string name="widget_stash_description">Ranger un nouvel objet</string>
+    <string name="shortcut_search">Rechercher</string>
+</resources>

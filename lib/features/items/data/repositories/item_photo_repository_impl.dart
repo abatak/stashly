@@ -3,11 +3,11 @@ import 'dart:io';
 
 import 'package:path_provider/path_provider.dart';
 
-import '../../../../core/database/database_errors.dart';
-import '../../../../core/database/record_metadata.dart';
-import '../../../../core/error/failures.dart';
-import '../../domain/entities/item_photo.dart';
-import '../../domain/repositories/item_photo_repository.dart';
+import '../../../../core/errors/database_errors.dart';
+import '../../../../core/utils/record_metadata.dart';
+import '../../../../core/errors/failures.dart';
+import '../models/item_photo.dart';
+import 'item_photo_repository.dart';
 import '../datasources/item_gallery_local_data_source.dart';
 import '../datasources/item_photo_local_data_source.dart';
 

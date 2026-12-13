@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-import '../../domain/onboarding_repository.dart';
+import '../../data/repositories/onboarding_repository.dart';
 
 /// Loads and updates whether the first-launch tour has been finished.
 class OnboardingProvider extends ChangeNotifier {

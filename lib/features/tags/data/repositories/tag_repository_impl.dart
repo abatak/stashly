@@ -1,11 +1,11 @@
 import 'package:sqflite/sqflite.dart';
 
-import '../../../../core/database/database_errors.dart';
-import '../../../../core/database/record_metadata.dart';
-import '../../../../core/error/failures.dart';
-import '../../domain/entities/tag.dart';
-import '../../domain/repositories/tag_repository.dart';
-import '../../domain/entities/tag_usage.dart';
+import '../../../../core/errors/database_errors.dart';
+import '../../../../core/utils/record_metadata.dart';
+import '../../../../core/errors/failures.dart';
+import '../models/tag.dart';
+import 'tag_repository.dart';
+import '../models/tag_usage.dart';
 import '../datasources/tag_local_data_source.dart';
 
 class TagRepositoryImpl implements TagRepository {

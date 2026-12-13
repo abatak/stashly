@@ -4,11 +4,13 @@ import 'package:stashly/features/items/data/datasources/item_local_data_source.d
 import 'package:stashly/features/items/data/repositories/item_repository_impl.dart';
 import 'package:stashly/features/locations/data/datasources/location_local_data_source.dart';
 import 'package:stashly/features/locations/data/repositories/location_repository_impl.dart';
-import 'package:stashly/features/locations/domain/entities/location.dart';
+import 'package:stashly/features/locations/data/models/location.dart';
 import 'package:stashly/features/locations/presentation/providers/location_list_provider.dart';
 
 import '../../../helpers/failing_repositories.dart';
 import '../../../helpers/test_database.dart';
+
+import 'package:stashly/core/utils/load_status.dart';
 
 void main() {
   late AppDatabase appDatabase;
@@ -28,13 +30,13 @@ void main() {
     test('goes from loading to ready with root locations', () async {
       final home = await repository.createLocation(name: 'Home');
       final provider = LocationListProvider(repository);
-      final statuses = <LocationListStatus>[];
+      final statuses = <LoadStatus>[];
       provider.addListener(() => statuses.add(provider.status));
 
-      expect(provider.status, LocationListStatus.loading);
+      expect(provider.status, LoadStatus.loading);
       await provider.load();
 
-      expect(statuses, [LocationListStatus.loading, LocationListStatus.ready]);
+      expect(statuses, [LoadStatus.loading, LoadStatus.ready]);
       expect(provider.currentLocation, isNull);
       expect(provider.path, isEmpty);
       expect(provider.children, [home]);
@@ -65,7 +67,7 @@ void main() {
 
       await provider.load();
 
-      expect(provider.status, LocationListStatus.ready);
+      expect(provider.status, LoadStatus.ready);
       expect(provider.children, isEmpty);
     });
 
@@ -74,7 +76,7 @@ void main() {
 
       await provider.load();
 
-      expect(provider.status, LocationListStatus.error);
+      expect(provider.status, LoadStatus.error);
       expect(provider.errorMessage, 'This location no longer exists.');
     });
 
@@ -83,7 +85,7 @@ void main() {
 
       await provider.load();
 
-      expect(provider.status, LocationListStatus.error);
+      expect(provider.status, LoadStatus.error);
       expect(provider.errorMessage, 'Boom.');
     });
   });

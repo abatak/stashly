@@ -1,18 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../core/accessibility/app_accessibility.dart';
-import '../../../../core/l10n/app_l10n.dart';
-import '../../../../core/l10n/localize_failure.dart';
+import '../../../../core/utils/app_accessibility.dart';
+import '../../../../core/extensions/app_l10n.dart';
+import '../../../../core/errors/localize_failure.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/status_message.dart';
-import '../../../items/domain/entities/item.dart';
+import '../../../items/data/models/item.dart';
 import '../../../items/presentation/providers/item_list_provider.dart';
 import '../../../items/presentation/widgets/item_tile.dart';
-import '../../domain/entities/location.dart';
+import '../../data/models/location.dart';
 import '../providers/location_list_provider.dart';
 import 'location_tile.dart';
+import '../../../../core/utils/load_status.dart';
+import '../../../../core/widgets/accessible_progress.dart';
 
 /// Sub-locations and items stored directly inside a (non-root) location.
 class LocationContentsView extends StatelessWidget {
@@ -39,9 +41,9 @@ class LocationContentsView extends StatelessWidget {
     final items = context.select((ItemListProvider p) => p.items);
 
     switch (itemStatus) {
-      case ItemListStatus.loading:
+      case LoadStatus.loading:
         return AccessibleProgress(label: l10n.loading);
-      case ItemListStatus.error:
+      case LoadStatus.error:
         final itemProvider = context.read<ItemListProvider>();
         return StatusMessage(
           icon: Icons.error_outline,
@@ -51,7 +53,7 @@ class LocationContentsView extends StatelessWidget {
           onAction: itemProvider.load,
           isError: true,
         );
-      case ItemListStatus.ready:
+      case LoadStatus.ready:
         break;
     }
 

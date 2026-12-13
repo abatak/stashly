@@ -3,8 +3,8 @@ import 'dart:developer' as developer;
 import 'package:sqflite/sqflite.dart';
 
 import '../../../../core/database/app_database.dart';
-import '../../../../core/error/failures.dart';
-import '../../domain/repositories/app_startup_repository.dart';
+import '../../../../core/errors/failures.dart';
+import 'app_startup_repository.dart';
 
 class AppStartupRepositoryImpl implements AppStartupRepository {
   AppStartupRepositoryImpl(this._database, {this._housekeeping});

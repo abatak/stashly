@@ -4,14 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../core/l10n/app_l10n.dart';
+import '../../../../core/extensions/app_l10n.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/feedback_messages.dart';
-import '../../../locations/domain/entities/location.dart';
-import '../../../locations/domain/location_path_format.dart';
-import '../../domain/location_label_code.dart';
-import '../../domain/services/label_printer.dart';
+import '../../../locations/data/models/location.dart';
+import '../../../locations/data/models/location_path_format.dart';
+import '../../data/models/location_label_code.dart';
+import '../../data/datasources/label_printer.dart';
 import 'location_label_card.dart';
 
 /// Shows the printable QR label for the last location in [path].

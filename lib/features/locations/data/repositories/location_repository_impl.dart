@@ -1,12 +1,12 @@
 import 'package:sqflite/sqflite.dart';
 
-import '../../../../core/database/database_errors.dart';
-import '../../../../core/database/record_metadata.dart';
-import '../../../../core/error/failures.dart';
-import '../../domain/entities/location.dart';
-import '../../domain/entities/location_contents.dart';
-import '../../domain/repositories/location_repository.dart';
-import '../../domain/entities/location_summary.dart';
+import '../../../../core/errors/database_errors.dart';
+import '../../../../core/utils/record_metadata.dart';
+import '../../../../core/errors/failures.dart';
+import '../models/location.dart';
+import '../models/location_contents.dart';
+import 'location_repository.dart';
+import '../models/location_summary.dart';
 import '../datasources/location_local_data_source.dart';
 
 class LocationRepositoryImpl implements LocationRepository {

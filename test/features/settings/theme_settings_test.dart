@@ -2,8 +2,8 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:stashly/features/settings/data/theme_settings_repository_impl.dart';
-import 'package:stashly/features/settings/domain/theme_preference.dart';
+import 'package:stashly/features/settings/data/repositories/theme_settings_repository_impl.dart';
+import 'package:stashly/features/settings/data/models/theme_preference.dart';
 import 'package:stashly/features/settings/presentation/providers/theme_settings_provider.dart';
 import 'package:stashly/core/database/app_database.dart';
 

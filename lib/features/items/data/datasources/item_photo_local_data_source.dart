@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
-import '../../../../core/database/record_metadata.dart';
+import '../../../../core/utils/record_metadata.dart';
 
 /// The picked file is missing, empty or not an image Stashly accepts.
 class InvalidPhotoException implements Exception {

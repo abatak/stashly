@@ -1,10 +1,9 @@
 import 'package:flutter/foundation.dart';
 
-import '../../../../core/error/failures.dart';
-import '../../../items/domain/entities/item_activity.dart';
-import '../../../items/domain/repositories/item_status_repository.dart';
-
-enum HistoryStatus { loading, ready, error }
+import '../../../../core/errors/failures.dart';
+import '../../../items/data/models/item_activity.dart';
+import '../../../items/data/repositories/item_status_repository.dart';
+import '../../../../core/utils/load_status.dart';
 
 /// What happened to any item lately, for the app-wide history screen.
 class HistoryProvider extends ChangeNotifier {
@@ -12,12 +11,12 @@ class HistoryProvider extends ChangeNotifier {
 
   final ItemStatusRepository _repository;
 
-  HistoryStatus _status = HistoryStatus.loading;
+  LoadStatus _status = LoadStatus.loading;
   String? _errorMessage;
   List<ItemActivity> _entries = const [];
   bool _isDisposed = false;
 
-  HistoryStatus get status => _status;
+  LoadStatus get status => _status;
   String? get errorMessage => _errorMessage;
 
   /// Newest first.
@@ -25,16 +24,16 @@ class HistoryProvider extends ChangeNotifier {
 
   /// Shows the loading state only when nothing has been loaded yet.
   Future<void> load() async {
-    if (_status != HistoryStatus.ready) {
-      _status = HistoryStatus.loading;
+    if (_status != LoadStatus.ready) {
+      _status = LoadStatus.loading;
       _errorMessage = null;
       _notify();
     }
     try {
       _entries = await _repository.getRecentActivity();
-      _status = HistoryStatus.ready;
+      _status = LoadStatus.ready;
     } on Failure catch (failure) {
-      _status = HistoryStatus.error;
+      _status = LoadStatus.error;
       _errorMessage = failure.message;
     }
     _notify();

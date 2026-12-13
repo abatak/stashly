@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts for the home-screen widget. -->
+<resources>
+    <string name="widget_description">Finde deine Sachen oder verstaue etwas Neues</string>
+    <string name="widget_search_hint">Schlüssel, Kabel, Reisepass suchen…</string>
+    <string name="widget_stash">Verstauen</string>
+    <string name="widget_search_description">Deine Sachen durchsuchen</string>
+    <string name="widget_stash_description">Neuen Gegenstand verstauen</string>
+    <string name="shortcut_search">Suchen</string>
+</resources>

@@ -16,20 +16,27 @@ abstract final class AppRoutes {
   static const String trash = '/settings/trash';
   static const String backup = '/settings/backup';
 
+  /// The first-launch tour again, opened from Settings.
+  static const String tour = '/settings/tour';
+
   static String locationPath(String locationId) => '/locations/$locationId';
+
+  /// Opened by the home-screen widget (stashly://open/stash): Home with
+  /// Quick add on top, so closing it lands on Home.
+  static const String stashLink = '/stash';
+  static const String stashQuery = 'stash';
+  static const String homeWithStash = '/?$stashQuery=1';
+
+  /// Moving mode, inside the Places tab.
+  static const String movingSegment = 'moving';
+  static const String moving = '/locations/$movingSegment';
+
+  static String movePath(String moveId) => '$moving/$moveId';
 
   static String newItemPath({required String locationId}) => Uri(
     path: newItem,
     queryParameters: {'locationId': locationId},
   ).toString();
-
-  static String quickAddPath({String? locationId}) {
-    if (locationId == null) return quickAdd;
-    return Uri(
-      path: quickAdd,
-      queryParameters: {'locationId': locationId},
-    ).toString();
-  }
 
   static String itemPath(String itemId) => '/items/$itemId';
 

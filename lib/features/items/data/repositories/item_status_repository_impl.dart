@@ -1,10 +1,10 @@
-import '../../../../core/database/database_errors.dart';
-import '../../../../core/database/record_metadata.dart';
-import '../../../../core/error/failures.dart';
-import '../../domain/entities/item.dart';
-import '../../domain/entities/item_activity.dart';
-import '../../domain/entities/item_event.dart';
-import '../../domain/repositories/item_status_repository.dart';
+import '../../../../core/errors/database_errors.dart';
+import '../../../../core/utils/record_metadata.dart';
+import '../../../../core/errors/failures.dart';
+import '../models/item.dart';
+import '../models/item_activity.dart';
+import '../models/item_event.dart';
+import 'item_status_repository.dart';
 import '../datasources/item_event_local_data_source.dart';
 import '../datasources/item_local_data_source.dart';
 

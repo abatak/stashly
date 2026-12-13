@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../core/formatting/date_formatting.dart';
-import '../../../../core/l10n/app_l10n.dart';
+import '../../../../core/extensions/date_time_extensions.dart';
+import '../../../../core/extensions/app_l10n.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../domain/entities/item_event.dart';
-import '../item_event_description.dart';
+import '../../data/models/item_event.dart';
+import 'item_event_description.dart';
 import '../providers/item_status_provider.dart';
 
 /// Timeline of what happened to the item, newest first.
@@ -66,8 +66,7 @@ class _HistoryEntry extends StatelessWidget {
       l10n: l10n,
       locale: locale,
     );
-    final when = describeDay(
-      event.at,
+    final when = event.at.toDayLabel(
       now: DateTime.now(),
       l10n: l10n,
       locale: locale,

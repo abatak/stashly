@@ -23,9 +23,11 @@ typedef DatabaseMigration = Future<void> Function(DatabaseExecutor db);
 ///   `item_events` history and `item_photos` for several photos per item.
 ///   Existing photos become each item's first photo; every item starts
 ///   "in place".
+/// * 7 - moving mode: `locations.is_move` marks a move, its boxes carry a
+///   `box_number` and `unpacked_at`. Existing places are neither.
 abstract final class DatabaseMigrations {
   static const int baselineVersion = 1;
-  static const int currentVersion = 6;
+  static const int currentVersion = 7;
 
   static final Map<int, DatabaseMigration> _steps = {
     2: _createLocationsAndItems,
@@ -33,6 +35,7 @@ abstract final class DatabaseMigrations {
     4: _createReminders,
     5: _createTags,
     6: _addTrashStatusHistoryAndPhotos,
+    7: _addMovingBoxes,
   };
 
   /// Applies every step after [from] up to and including [to], in order.
@@ -193,5 +196,14 @@ abstract final class DatabaseMigrations {
       SELECT lower(hex(randomblob(16))), id, photo_path, 0, updated_at
       FROM items WHERE photo_path IS NOT NULL
     ''');
+  }
+
+  static Future<void> _addMovingBoxes(DatabaseExecutor db) async {
+    await db.execute(
+      'ALTER TABLE locations ADD COLUMN is_move INTEGER NOT NULL DEFAULT 0 '
+      'CHECK (is_move IN (0, 1))',
+    );
+    await db.execute('ALTER TABLE locations ADD COLUMN box_number INTEGER');
+    await db.execute('ALTER TABLE locations ADD COLUMN unpacked_at INTEGER');
   }
 }

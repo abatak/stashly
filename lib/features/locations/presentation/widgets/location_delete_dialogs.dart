@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/l10n/app_l10n.dart';
+import '../../../../core/extensions/app_l10n.dart';
 import '../../../../core/widgets/confirm_delete_dialog.dart';
-import '../../domain/entities/location.dart';
-import '../../domain/entities/location_contents.dart';
+import '../../data/models/location.dart';
+import '../../data/models/location_contents.dart';
 import '../../../../core/widgets/adaptive_dialog_action.dart';
 
 /// Resolves to true only when the user confirms the deletion. Trashed

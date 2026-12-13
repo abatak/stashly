@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../core/formatting/date_formatting.dart';
-import '../../../../core/l10n/app_l10n.dart';
-import '../../../../core/l10n/localize_failure.dart';
+import '../../../../core/extensions/date_time_extensions.dart';
+import '../../../../core/extensions/app_l10n.dart';
+import '../../../../core/errors/localize_failure.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../domain/entities/item.dart';
+import '../../data/models/item.dart';
 import '../providers/item_status_provider.dart';
 import 'item_status_actions.dart';
+import '../../../../core/utils/load_status.dart';
 
 /// Whether the item is in place, lent out or missing, with the matching
 /// actions.
@@ -26,7 +27,7 @@ class ItemStatusSection extends StatelessWidget {
     final load = context.select((ItemStatusProvider p) => p.load);
     final item = context.select((ItemStatusProvider p) => p.item);
     final isBusy = context.select((ItemStatusProvider p) => p.isBusy);
-    final canAct = enabled && !isBusy && load == ItemStatusLoad.ready;
+    final canAct = enabled && !isBusy && load == LoadStatus.ready;
     final provider = context.read<ItemStatusProvider>();
 
     final label = Text(
@@ -34,19 +35,19 @@ class ItemStatusSection extends StatelessWidget {
       style: textTheme.labelLarge?.copyWith(color: colors.textSecondary),
     );
 
-    if (load == ItemStatusLoad.error || item == null) {
+    if (load == LoadStatus.error || item == null) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           label,
           const SizedBox(height: AppSpacing.xs),
           Text(
-            load == ItemStatusLoad.loading
+            load == LoadStatus.loading
                 ? l10n.loadingEllipsis
                 : localizeMessage(l10n, provider.errorMessage),
             style: textTheme.bodyLarge,
           ),
-          if (load == ItemStatusLoad.error)
+          if (load == LoadStatus.error)
             TextButton(onPressed: provider.reload, child: Text(l10n.tryAgain)),
         ],
       );
@@ -103,8 +104,8 @@ class ItemStatusSection extends StatelessWidget {
               padding: const EdgeInsets.only(top: AppSpacing.xs),
               child: Text(
                 overdue
-                    ? l10n.overdueSince(formatDate(until, locale: locale))
-                    : l10n.lentUntilDate(formatDate(until, locale: locale)),
+                    ? l10n.overdueSince(until.toDateLabel(locale: locale))
+                    : l10n.lentUntilDate(until.toDateLabel(locale: locale)),
                 style: textTheme.bodyMedium?.copyWith(
                   color: overdue ? colors.error : colors.textSecondary,
                 ),

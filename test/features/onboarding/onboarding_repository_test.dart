@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:stashly/features/onboarding/data/onboarding_repository_impl.dart';
+import 'package:stashly/features/onboarding/data/repositories/onboarding_repository_impl.dart';
 import 'package:stashly/features/onboarding/presentation/providers/onboarding_provider.dart';
 
 void main() {

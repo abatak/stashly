@@ -11,6 +11,8 @@ import 'package:stashly/features/tags/data/repositories/tag_repository_impl.dart
 import '../../../helpers/failing_repositories.dart';
 import '../../../helpers/test_database.dart';
 
+import 'package:stashly/core/utils/load_status.dart';
+
 void main() {
   late AppDatabase appDatabase;
   late ItemRepositoryImpl items;
@@ -38,7 +40,7 @@ void main() {
 
     await overview.load();
 
-    expect(overview.status, HomeOverviewStatus.ready);
+    expect(overview.status, LoadStatus.ready);
     expect(overview.itemCount, 0);
     expect(overview.locationCount, 0);
     expect(overview.spaces, isEmpty);
@@ -110,7 +112,7 @@ void main() {
 
     await overview.load();
 
-    expect(overview.status, HomeOverviewStatus.error);
+    expect(overview.status, LoadStatus.error);
     expect(overview.errorMessage, testFailure.message);
     overview.dispose();
   });

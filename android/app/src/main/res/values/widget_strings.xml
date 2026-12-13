@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts for the home-screen widget. -->
+<resources>
+    <string name="widget_name" translatable="false">Stashly</string>
+    <string name="widget_description">Find your things or stash a new one</string>
+    <string name="widget_search_hint">Find keys, cables, passport…</string>
+    <string name="widget_stash">Stash</string>
+    <string name="widget_search_description">Search your things</string>
+    <string name="widget_stash_description">Stash a new item</string>
+    <string name="shortcut_search">Search</string>
+</resources>

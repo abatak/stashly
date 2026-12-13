@@ -2,19 +2,21 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:stashly/core/database/app_database.dart';
 import 'package:stashly/features/items/data/datasources/item_local_data_source.dart';
 import 'package:stashly/features/items/data/repositories/item_repository_impl.dart';
-import 'package:stashly/features/items/domain/entities/item.dart';
-import 'package:stashly/features/items/domain/repositories/item_repository.dart';
+import 'package:stashly/features/items/data/models/item.dart';
+import 'package:stashly/features/items/data/repositories/item_repository.dart';
 import 'package:stashly/features/items/presentation/providers/item_details_provider.dart';
 import 'package:stashly/features/locations/data/datasources/location_local_data_source.dart';
 import 'package:stashly/features/locations/data/repositories/location_repository_impl.dart';
-import 'package:stashly/features/locations/domain/entities/location.dart';
+import 'package:stashly/features/locations/data/models/location.dart';
 import 'package:stashly/features/reminders/data/datasources/reminder_local_data_source.dart';
 import 'package:stashly/features/reminders/data/repositories/reminder_repository_impl.dart';
-import 'package:stashly/features/reminders/domain/services/reminder_service.dart';
+import 'package:stashly/features/reminders/data/repositories/reminder_service.dart';
 
 import '../../../helpers/failing_repositories.dart';
 import '../../../helpers/fake_notifications.dart';
 import '../../../helpers/test_database.dart';
+
+import 'package:stashly/core/utils/load_status.dart';
 
 void main() {
   late AppDatabase appDatabase;
@@ -76,11 +78,11 @@ void main() {
 
   test('loads the item and the full path of its location', () async {
     final provider = createProvider();
-    expect(provider.status, ItemDetailsStatus.loading);
+    expect(provider.status, LoadStatus.loading);
 
     await provider.load();
 
-    expect(provider.status, ItemDetailsStatus.ready);
+    expect(provider.status, LoadStatus.ready);
     expect(provider.item, adapter);
     expect(provider.locationPath, [home, office]);
   });
@@ -90,7 +92,7 @@ void main() {
 
     await provider.load();
 
-    expect(provider.status, ItemDetailsStatus.error);
+    expect(provider.status, LoadStatus.error);
     expect(provider.errorMessage, 'This item no longer exists.');
   });
 
@@ -99,7 +101,7 @@ void main() {
 
     await provider.load();
 
-    expect(provider.status, ItemDetailsStatus.error);
+    expect(provider.status, LoadStatus.error);
     expect(provider.errorMessage, testFailure.message);
   });
 
@@ -127,7 +129,7 @@ void main() {
 
     await provider.load();
 
-    expect(provider.status, ItemDetailsStatus.ready);
+    expect(provider.status, LoadStatus.ready);
     expect(provider.item!.name, 'USB-C HDMI Adapter');
     expect(provider.item!.notes, isNull);
   });

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/l10n/app_l10n.dart';
-import '../../../../core/l10n/localize_failure.dart';
+import '../../../../core/extensions/app_l10n.dart';
+import '../../../../core/errors/localize_failure.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/adaptive_dialog_action.dart';
 

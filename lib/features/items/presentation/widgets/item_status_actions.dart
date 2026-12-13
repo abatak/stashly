@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../core/l10n/app_l10n.dart';
-import '../../../../core/l10n/localize_failure.dart';
+import '../../../../core/extensions/app_l10n.dart';
+import '../../../../core/errors/localize_failure.dart';
 import '../../../../core/widgets/adaptive_dialog_action.dart';
 import '../../../../core/widgets/feedback_messages.dart';
 import '../../../locations/presentation/widgets/location_picker_sheet.dart';
 import '../../../reminders/presentation/providers/item_reminder_provider.dart';
-import '../../domain/entities/item.dart';
+import '../../data/models/item.dart';
 import '../providers/item_details_provider.dart';
 import '../providers/item_status_provider.dart';
 import 'lend_sheet.dart';

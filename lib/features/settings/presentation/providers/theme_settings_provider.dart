@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../domain/theme_preference.dart';
-import '../../domain/theme_settings_repository.dart';
+import '../../data/models/theme_preference.dart';
+import '../../data/repositories/theme_settings_repository.dart';
 
 /// Holds the saved appearance choice and maps it to [ThemeMode].
 class ThemeSettingsProvider extends ChangeNotifier {

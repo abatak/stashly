@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stashly/core/theme/app_theme.dart';
 import 'package:stashly/core/widgets/confirm_delete_dialog.dart';
-import 'package:stashly/l10n/app_localizations.dart';
+import 'package:stashly/core/localizations/app_localizations.dart';
 
 void main() {
   Future<bool?> openDialog(WidgetTester tester) async {

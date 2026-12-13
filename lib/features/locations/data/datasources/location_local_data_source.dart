@@ -1,7 +1,7 @@
 import '../../../../core/database/app_database.dart';
-import '../../domain/entities/location.dart';
-import '../../domain/entities/location_contents.dart';
-import '../../domain/entities/location_summary.dart';
+import '../models/location.dart';
+import '../models/location_contents.dart';
+import '../models/location_summary.dart';
 
 /// SQLite access for the `locations` table. Throws sqflite exceptions;
 /// the repository translates them into failures.

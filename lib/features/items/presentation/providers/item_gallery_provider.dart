@@ -1,11 +1,10 @@
 import 'package:flutter/foundation.dart';
 
-import '../../../../core/error/failures.dart';
-import '../../domain/entities/item_photo.dart';
-import '../../domain/repositories/item_photo_repository.dart';
-import '../../domain/services/photo_picker.dart';
-
-enum ItemGalleryStatus { loading, ready, error }
+import '../../../../core/errors/failures.dart';
+import '../../data/models/item_photo.dart';
+import '../../data/repositories/item_photo_repository.dart';
+import '../../data/datasources/photo_picker.dart';
+import '../../../../core/utils/load_status.dart';
 
 /// A photo with its file on this device, or null when the file is gone.
 class GalleryPhoto {
@@ -13,8 +12,6 @@ class GalleryPhoto {
 
   final ItemPhoto photo;
   final String? file;
-
-  bool get isMissing => file == null;
 }
 
 /// The item's photos, cover first, and adding, removing or reordering them.
@@ -25,13 +22,13 @@ class ItemGalleryProvider extends ChangeNotifier {
   final PhotoPicker _picker;
   final String itemId;
 
-  ItemGalleryStatus _status = ItemGalleryStatus.loading;
+  LoadStatus _status = LoadStatus.loading;
   List<GalleryPhoto> _gallery = const [];
   String? _errorMessage;
   bool _isBusy = false;
   bool _disposed = false;
 
-  ItemGalleryStatus get status => _status;
+  LoadStatus get status => _status;
   List<GalleryPhoto> get photos => _gallery;
   String? get errorMessage => _errorMessage;
   bool get isBusy => _isBusy;
@@ -47,10 +44,10 @@ class ItemGalleryProvider extends ChangeNotifier {
         for (final photo in photos)
           GalleryPhoto(photo: photo, file: files[photo.path]),
       ];
-      _status = ItemGalleryStatus.ready;
+      _status = LoadStatus.ready;
       _errorMessage = null;
     } on Failure catch (failure) {
-      _status = ItemGalleryStatus.error;
+      _status = LoadStatus.error;
       _errorMessage = failure.message;
     }
     _notify();

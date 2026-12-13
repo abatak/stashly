@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stashly/core/database/app_database.dart';
 import 'package:stashly/features/items/data/datasources/item_event_local_data_source.dart';
@@ -7,9 +8,9 @@ import 'package:stashly/features/items/data/repositories/item_repository_impl.da
 import 'package:stashly/features/items/data/repositories/item_status_repository_impl.dart';
 import 'package:stashly/features/locations/data/datasources/location_local_data_source.dart';
 import 'package:stashly/features/locations/data/repositories/location_repository_impl.dart';
-import 'package:stashly/features/home/presentation/pages/home_page.dart';
-import 'package:stashly/features/locations/presentation/pages/location_list_page.dart';
-import 'package:stashly/features/search/presentation/pages/search_page.dart';
+import 'package:stashly/features/home/presentation/screens/home_screen.dart';
+import 'package:stashly/features/locations/presentation/screens/location_list_screen.dart';
+import 'package:stashly/features/search/presentation/screens/search_screen.dart';
 
 import '../helpers/test_app.dart';
 import '../helpers/test_database.dart';
@@ -50,7 +51,7 @@ void main() {
     expect(find.text('Shelf'), findsOneWidget);
 
     await openSearchTab(tester);
-    expect(find.byType(SearchPage), findsOneWidget);
+    expect(find.byType(SearchScreen), findsOneWidget);
 
     // Coming back shows Garage again, not the root list.
     await openLocationsTab(tester);
@@ -76,7 +77,7 @@ void main() {
         .state<ScrollableState>(
           find
               .descendant(
-                of: find.byType(LocationListPage),
+                of: find.byType(LocationListScreen),
                 matching: find.byWidgetPredicate(
                   (widget) =>
                       widget is Scrollable &&
@@ -87,7 +88,7 @@ void main() {
         )
         .position;
 
-    await tester.drag(find.byType(LocationListPage), const Offset(0, -800));
+    await tester.drag(find.byType(LocationListScreen), const Offset(0, -800));
     await tester.pumpAndSettle();
     expect(position().pixels, greaterThan(0));
 
@@ -98,11 +99,40 @@ void main() {
   testWidgets('back on another tab returns Home first', (tester) async {
     await pumpApp(tester);
     await openSearchTab(tester);
-    expect(find.byType(SearchPage), findsOneWidget);
+    expect(find.byType(SearchScreen), findsOneWidget);
 
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    expect(find.byType(HomePage), findsOneWidget);
+    expect(find.byType(HomeScreen), findsOneWidget);
+  });
+
+  testWidgets('back on Home asks again before closing the app', (tester) async {
+    var closed = 0;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'SystemNavigator.pop') closed++;
+        return null;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
+    await pumpApp(tester);
+
+    await tester.binding.handlePopRoute();
+    await tester.pump();
+    expect(find.byType(HomeScreen), findsOneWidget);
+    expect(find.text('Press back again to exit'), findsOneWidget);
+    expect(closed, 0);
+
+    await tester.binding.handlePopRoute();
+    await tester.pump();
+    expect(closed, 1);
+    await tester.pumpAndSettle();
   });
 
   testWidgets('home opens places, scan, quick add and settings', (

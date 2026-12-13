@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/l10n/app_l10n.dart';
+import '../../../../core/extensions/app_l10n.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/icon_tile.dart';
-import '../../domain/entities/item.dart';
+import '../../data/models/item.dart';
 
 /// "Lent to Ana" or "Missing"; null for items that are in place.
 String? itemStatusLabel(Item item, AppLocalizations l10n) {

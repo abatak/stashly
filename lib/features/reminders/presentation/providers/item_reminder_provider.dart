@@ -1,10 +1,9 @@
 import 'package:flutter/foundation.dart';
 
-import '../../../../core/error/failures.dart';
-import '../../domain/entities/reminder.dart';
-import '../../domain/services/reminder_service.dart';
-
-enum ItemReminderStatus { loading, ready, error }
+import '../../../../core/errors/failures.dart';
+import '../../data/models/reminder.dart';
+import '../../data/repositories/reminder_service.dart';
+import '../../../../core/utils/load_status.dart';
 
 /// The reminder shown on one item's details screen.
 class ItemReminderProvider extends ChangeNotifier {
@@ -13,28 +12,28 @@ class ItemReminderProvider extends ChangeNotifier {
   final ReminderService _service;
   final String itemId;
 
-  ItemReminderStatus _status = ItemReminderStatus.loading;
+  LoadStatus _status = LoadStatus.loading;
   String? _errorMessage;
   Reminder? _reminder;
   bool _isBusy = false;
   bool _isDisposed = false;
 
-  ItemReminderStatus get status => _status;
+  LoadStatus get status => _status;
   String? get errorMessage => _errorMessage;
   Reminder? get reminder => _reminder;
   bool get isBusy => _isBusy;
 
   Future<void> load() async {
-    if (_status != ItemReminderStatus.ready) {
-      _status = ItemReminderStatus.loading;
+    if (_status != LoadStatus.ready) {
+      _status = LoadStatus.loading;
       _errorMessage = null;
       _notify();
     }
     try {
       _reminder = await _service.getReminderForItem(itemId);
-      _status = ItemReminderStatus.ready;
+      _status = LoadStatus.ready;
     } on Failure catch (failure) {
-      _status = ItemReminderStatus.error;
+      _status = LoadStatus.error;
       _errorMessage = failure.message;
     }
     _notify();

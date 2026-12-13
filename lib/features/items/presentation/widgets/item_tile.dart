@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 
-import '../../domain/entities/item.dart';
+import '../../data/models/item.dart';
 import 'item_status_badge.dart';
 import 'item_thumbnail.dart';
-import '../../../../core/accessibility/app_accessibility.dart';
-import '../../../../core/l10n/app_l10n.dart';
+import '../../../../core/utils/app_accessibility.dart';
+import '../../../../core/extensions/app_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/glass_card.dart';
-import '../../../tags/domain/entities/tag.dart';
+import '../../../tags/data/models/tag.dart';
 import '../../../tags/presentation/widgets/tag_chips.dart';
 
 class ItemTile extends StatelessWidget {

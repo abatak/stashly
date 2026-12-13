@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-import '../l10n/app_l10n.dart';
-import '../l10n/localize_failure.dart';
+import '../extensions/app_l10n.dart';
+import '../errors/localize_failure.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 

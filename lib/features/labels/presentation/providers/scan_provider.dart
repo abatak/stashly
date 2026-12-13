@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
 
-import '../../../../core/error/failures.dart';
-import '../../../locations/domain/repositories/location_repository.dart';
-import '../../domain/location_label_code.dart';
+import '../../../../core/errors/failures.dart';
+import '../../../locations/data/repositories/location_repository.dart';
+import '../../data/models/location_label_code.dart';
 import '../scanner/code_scanner.dart';
 
 enum ScanStatus {

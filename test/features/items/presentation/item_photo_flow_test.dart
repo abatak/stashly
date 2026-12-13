@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stashly/core/database/app_database.dart';
-import 'package:stashly/core/error/failures.dart';
+import 'package:stashly/core/errors/failures.dart';
 import 'package:stashly/features/items/data/datasources/item_local_data_source.dart';
 import 'package:stashly/features/items/data/repositories/item_repository_impl.dart';
 import 'package:stashly/features/items/presentation/widgets/item_photo_section.dart';

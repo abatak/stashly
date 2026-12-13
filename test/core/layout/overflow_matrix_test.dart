@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:stashly/features/moving/data/datasources/move_local_data_source.dart';
+import 'package:stashly/features/moving/data/repositories/move_repository_impl.dart';
 import 'package:go_router/go_router.dart';
 import 'package:stashly/app/router/app_routes.dart';
 import 'package:stashly/core/database/app_database.dart';
@@ -12,7 +14,7 @@ import 'package:stashly/features/items/data/repositories/item_status_repository_
 import 'package:stashly/features/locations/data/datasources/location_local_data_source.dart';
 import 'package:stashly/features/locations/data/repositories/location_repository_impl.dart';
 import 'package:stashly/features/locations/presentation/widgets/location_choice_field.dart';
-import 'package:stashly/features/settings/domain/locale_preference.dart';
+import 'package:stashly/features/settings/data/models/locale_preference.dart';
 import 'package:stashly/features/tags/data/datasources/tag_local_data_source.dart';
 import 'package:stashly/features/tags/data/repositories/tag_repository_impl.dart';
 
@@ -64,6 +66,7 @@ void main() {
   late String itemId;
   late String ladderId;
   late String garageId;
+  late String moveId;
 
   setUp(() async {
     appDatabase = createInMemoryAppDatabase();
@@ -111,6 +114,16 @@ void main() {
       name: 'Folding ladder',
       locationId: shelf.id,
     )).id;
+    final moves = MoveRepositoryImpl(MoveLocalDataSource(appDatabase));
+    moveId = await moves.createMove(
+      name: 'Moving to the new apartment on the other side of the city',
+      boxCount: 12,
+      boxName: (n) => 'Kitchen things and fragile glasses, box $n',
+    );
+    await moves.setUnpacked(
+      (await moves.getBoxes(moveId)).first.id,
+      unpacked: true,
+    );
     shelfId = shelf.id;
     garageId = garage.id;
     itemId = item.id;
@@ -233,7 +246,10 @@ void main() {
             'item details': AppRoutes.itemPath(itemId),
             'edit item': AppRoutes.editItemPath(itemId),
             'new item': AppRoutes.newItemPath(locationId: shelfId),
-            'quick add': AppRoutes.quickAddPath(locationId: shelfId),
+            'quick add': Uri(
+              path: AppRoutes.quickAdd,
+              queryParameters: {'locationId': shelfId},
+            ).toString(),
             'locations tab': AppRoutes.locations,
             'history': AppRoutes.history,
             'missing search': AppRoutes.searchPath(status: 'missing'),
@@ -242,6 +258,9 @@ void main() {
             'backup': AppRoutes.backup,
             'lent search': AppRoutes.searchPath(status: 'lent'),
             'language': AppRoutes.language,
+            'tour again': AppRoutes.tour,
+            'moving mode': AppRoutes.moving,
+            'move': AppRoutes.movePath(moveId),
             'missing item': AppRoutes.itemPath('missing'),
             'missing location': AppRoutes.locationPath('missing'),
           };
@@ -288,7 +307,7 @@ void main() {
           tester.view.resetViewInsets();
 
           // Location picker sheet, then with the keyboard up for filtering.
-          await go(tester, AppRoutes.quickAddPath());
+          await go(tester, AppRoutes.quickAdd);
           await tester.ensureVisible(find.byType(LocationChoiceField));
           await tester.tap(find.byType(LocationChoiceField));
           await tester.pumpAndSettle();
@@ -337,6 +356,7 @@ void main() {
             'places': AppRoutes.locations,
             'search': AppRoutes.search,
             'history': AppRoutes.history,
+            'moving mode': AppRoutes.moving,
           }.entries) {
             await go(tester, entry.value);
             expectNoOverflow(tester, '$tag ${entry.key}');

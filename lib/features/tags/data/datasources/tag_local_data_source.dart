@@ -1,8 +1,8 @@
 import 'package:sqflite/sqflite.dart';
 
 import '../../../../core/database/app_database.dart';
-import '../../domain/entities/tag.dart';
-import '../../domain/entities/tag_usage.dart';
+import '../models/tag.dart';
+import '../models/tag_usage.dart';
 
 /// SQLite access for `tags` and `item_tags`. Throws sqflite exceptions;
 /// the repository translates them into failures.

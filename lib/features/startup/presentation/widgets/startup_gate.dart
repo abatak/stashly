@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../core/accessibility/app_accessibility.dart';
-import '../../../../core/l10n/app_l10n.dart';
-import '../../../../core/l10n/localize_failure.dart';
+import '../../../../core/extensions/app_l10n.dart';
+import '../../../../core/errors/localize_failure.dart';
 import '../../../../core/widgets/status_message.dart';
 import '../providers/app_startup_provider.dart';
+import '../../../../core/widgets/accessible_progress.dart';
 
 /// Shows [child] once local storage is ready; until then a loading screen,
 /// or an error with a retry when storage could not be opened.

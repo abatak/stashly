@@ -1,8 +1,8 @@
 import 'package:sqflite/sqflite.dart';
 
 import '../../../../core/database/app_database.dart';
-import '../../domain/entities/item.dart';
-import '../../domain/entities/item_event.dart';
+import '../models/item.dart';
+import '../models/item_event.dart';
 import 'item_event_local_data_source.dart';
 
 /// SQLite access for the `items` table. Throws sqflite exceptions;

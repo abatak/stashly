@@ -1,12 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stashly/core/database/app_database.dart';
-import 'package:stashly/core/error/failures.dart';
+import 'package:stashly/core/errors/failures.dart';
 import 'package:stashly/features/items/data/datasources/item_gallery_local_data_source.dart';
 import 'package:stashly/features/items/data/datasources/item_local_data_source.dart';
 import 'package:stashly/features/items/data/repositories/item_photo_repository_impl.dart';
 import 'package:stashly/features/items/data/repositories/item_repository_impl.dart';
-import 'package:stashly/features/items/domain/entities/item.dart';
-import 'package:stashly/features/items/domain/repositories/item_photo_repository.dart';
+import 'package:stashly/features/items/data/models/item.dart';
+import 'package:stashly/features/items/data/repositories/item_photo_repository.dart';
 import 'package:stashly/features/locations/data/datasources/location_local_data_source.dart';
 import 'package:stashly/features/locations/data/repositories/location_repository_impl.dart';
 
@@ -50,7 +50,7 @@ void main() {
 
     final stored = await photos.getItemPhotos(drill.id);
     expect(stored.map((p) => p.id), [first.id, second.id]);
-    expect(stored.first.isCover, isTrue);
+    expect(stored.first.position, 0);
     expect(await cover(), first.path);
   });
 

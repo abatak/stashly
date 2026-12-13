@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../l10n/app_l10n.dart';
+import '../extensions/app_l10n.dart';
 import 'adaptive_dialog_action.dart';
 
 /// Asks the user to confirm a destructive action.

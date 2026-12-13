@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/formatting/date_formatting.dart';
-import '../../../../core/l10n/app_l10n.dart';
+import '../../../../core/extensions/date_time_extensions.dart';
+import '../../../../core/extensions/app_l10n.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/glass_card.dart';
-import '../../../items/domain/entities/item_activity.dart';
-import '../../../items/presentation/item_event_description.dart';
+import '../../../items/data/models/item_activity.dart';
+import '../../../items/presentation/widgets/item_event_description.dart';
 
 /// One history event: what happened, to which item and when.
 class ActivityTile extends StatelessWidget {
@@ -26,7 +26,7 @@ class ActivityTile extends StatelessWidget {
       l10n: l10n,
       locale: locale,
     );
-    final time = formatTime(activity.event.at, locale: locale);
+    final time = activity.event.at.toTimeLabel(locale: locale);
     final trashed = activity.isTrashed ? l10n.activityInTrash : null;
 
     return GlassCard(

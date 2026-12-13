@@ -1,14 +1,13 @@
 import 'package:flutter/foundation.dart';
 
-import '../../../../core/database/record_metadata.dart';
-import '../../../../core/error/failures.dart';
-import '../../../items/domain/entities/item.dart';
-import '../../../items/domain/repositories/item_repository.dart';
-import '../../../locations/domain/location_path_format.dart';
-import '../../../locations/domain/repositories/location_repository.dart';
-import '../../../reminders/domain/services/reminder_service.dart';
-
-enum TrashStatus { loading, ready, error }
+import '../../../../core/utils/record_metadata.dart';
+import '../../../../core/errors/failures.dart';
+import '../../../items/data/models/item.dart';
+import '../../../items/data/repositories/item_repository.dart';
+import '../../../locations/data/models/location_path_format.dart';
+import '../../../locations/data/repositories/location_repository.dart';
+import '../../../reminders/data/repositories/reminder_service.dart';
+import '../../../../core/utils/load_status.dart';
 
 /// A trashed item with what the list shows about it.
 class TrashedItem {
@@ -39,13 +38,13 @@ class TrashProvider extends ChangeNotifier {
   final ReminderService _reminders;
   final Clock _clock;
 
-  TrashStatus _status = TrashStatus.loading;
+  LoadStatus _status = LoadStatus.loading;
   List<TrashedItem> _trashed = const [];
   String? _errorMessage;
   bool _isBusy = false;
   bool _disposed = false;
 
-  TrashStatus get status => _status;
+  LoadStatus get status => _status;
   List<TrashedItem> get trashed => _trashed;
   String? get errorMessage => _errorMessage;
   bool get isBusy => _isBusy;
@@ -65,10 +64,10 @@ class TrashProvider extends ChangeNotifier {
             daysLeft: _daysLeft(item.deletedAt!, now),
           ),
       ];
-      _status = TrashStatus.ready;
+      _status = LoadStatus.ready;
       _errorMessage = null;
     } on Failure catch (failure) {
-      _status = TrashStatus.error;
+      _status = LoadStatus.error;
       _errorMessage = failure.message;
     }
     _notify();

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/widgets/glass_input.dart';
-import '../../domain/services/speech_service.dart';
+import '../../data/datasources/speech_service.dart';
 import '../providers/voice_input_controller.dart';
 import 'voice_input_button.dart';
 

@@ -4,7 +4,7 @@ import 'package:stashly/features/items/data/datasources/item_gallery_local_data_
 import 'package:stashly/features/items/data/datasources/item_local_data_source.dart';
 import 'package:stashly/features/items/data/repositories/item_photo_repository_impl.dart';
 import 'package:stashly/features/items/data/repositories/item_repository_impl.dart';
-import 'package:stashly/features/items/domain/entities/item.dart';
+import 'package:stashly/features/items/data/models/item.dart';
 import 'package:stashly/features/locations/data/datasources/location_local_data_source.dart';
 import 'package:stashly/features/locations/data/repositories/location_repository_impl.dart';
 import 'package:stashly/features/tags/data/datasources/tag_local_data_source.dart';

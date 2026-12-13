@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/formatting/date_formatting.dart';
-import '../../../../core/l10n/app_l10n.dart';
-import '../../domain/entities/reminder.dart';
+import '../../../../core/extensions/date_time_extensions.dart';
+import '../../../../core/extensions/app_l10n.dart';
+import '../../data/models/reminder.dart';
 
 /// What the user chose in [showReminderEditor].
 class ReminderDraft {
@@ -100,7 +100,7 @@ String describeReminderTime(BuildContext context, DateTime scheduledAt) {
     TimeOfDay.fromDateTime(local),
     alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
   );
-  return '${describeDay(local, now: DateTime.now(), l10n: l10n, locale: locale)}, $time';
+  return '${local.toDayLabel(now: DateTime.now(), l10n: l10n, locale: locale)}, $time';
 }
 
 class _ConfirmReminderDialog extends StatefulWidget {

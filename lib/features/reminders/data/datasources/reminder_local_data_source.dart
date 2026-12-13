@@ -1,5 +1,5 @@
 import '../../../../core/database/app_database.dart';
-import '../../domain/entities/reminder.dart';
+import '../models/reminder.dart';
 
 /// SQLite access for the `reminders` table. Throws sqflite exceptions;
 /// the repository translates them into failures.

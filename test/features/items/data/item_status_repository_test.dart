@@ -1,15 +1,15 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stashly/core/database/app_database.dart';
-import 'package:stashly/core/error/failures.dart';
+import 'package:stashly/core/errors/failures.dart';
 import 'package:stashly/features/items/data/datasources/item_event_local_data_source.dart';
 import 'package:stashly/features/items/data/datasources/item_local_data_source.dart';
 import 'package:stashly/features/items/data/repositories/item_repository_impl.dart';
 import 'package:stashly/features/items/data/repositories/item_status_repository_impl.dart';
-import 'package:stashly/features/items/domain/entities/item.dart';
-import 'package:stashly/features/items/domain/entities/item_event.dart';
+import 'package:stashly/features/items/data/models/item.dart';
+import 'package:stashly/features/items/data/models/item_event.dart';
 import 'package:stashly/features/locations/data/datasources/location_local_data_source.dart';
 import 'package:stashly/features/locations/data/repositories/location_repository_impl.dart';
-import 'package:stashly/features/locations/domain/entities/location.dart';
+import 'package:stashly/features/locations/data/models/location.dart';
 
 import '../../../helpers/test_database.dart';
 

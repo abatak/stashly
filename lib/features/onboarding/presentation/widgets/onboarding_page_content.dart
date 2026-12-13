@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../onboarding_slides.dart';
+import 'onboarding_slides.dart';
 import 'onboarding_illustration.dart';
 import 'onboarding_motion.dart';
 

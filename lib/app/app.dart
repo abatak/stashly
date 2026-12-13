@@ -1,43 +1,47 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
-import '../core/accessibility/app_accessibility.dart';
-import '../core/l10n/app_l10n.dart';
-import '../core/navigation/app_scroll_behavior.dart';
+import '../core/utils/app_accessibility.dart';
+import '../core/extensions/app_l10n.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_spacing.dart';
-import '../core/state/data_changes.dart';
+import '../core/services/data_changes.dart';
 import '../core/theme/app_theme.dart';
 import '../core/theme/theme_transition.dart';
-import '../features/backup/domain/backup_service.dart';
-import '../features/items/domain/repositories/item_photo_repository.dart';
-import '../features/items/domain/repositories/item_repository.dart';
-import '../features/items/domain/repositories/item_status_repository.dart';
-import '../features/items/domain/services/item_share.dart';
-import '../features/items/domain/services/photo_picker.dart';
-import '../features/labels/domain/services/label_printer.dart';
+import '../features/backup/data/datasources/backup_service.dart';
+import '../features/items/data/repositories/item_photo_repository.dart';
+import '../features/items/data/repositories/item_repository.dart';
+import '../features/items/data/repositories/item_status_repository.dart';
+import '../features/items/data/datasources/item_share.dart';
+import '../features/items/data/datasources/photo_labeler.dart';
+import '../features/items/data/datasources/photo_picker.dart';
+import '../features/labels/data/datasources/label_printer.dart';
 import '../features/labels/presentation/scanner/code_scanner.dart';
-import '../features/locations/domain/repositories/location_repository.dart';
-import '../features/onboarding/domain/onboarding_repository.dart';
+import '../features/locations/data/repositories/location_repository.dart';
+import '../features/moving/data/repositories/move_repository.dart';
+import '../features/onboarding/data/repositories/onboarding_repository.dart';
 import '../features/onboarding/presentation/providers/onboarding_provider.dart';
 import '../features/reminders/data/datasources/local_notification_service.dart';
-import '../features/reminders/domain/repositories/reminder_repository.dart';
-import '../features/reminders/domain/services/notification_service.dart';
-import '../features/reminders/domain/services/reminder_service.dart';
-import '../features/settings/domain/locale_settings_repository.dart';
-import '../features/settings/domain/theme_settings_repository.dart';
+import '../features/reminders/data/repositories/reminder_repository.dart';
+import '../features/reminders/data/datasources/notification_service.dart';
+import '../features/reminders/data/repositories/reminder_service.dart';
+import '../features/settings/data/repositories/locale_settings_repository.dart';
+import '../features/settings/data/repositories/theme_settings_repository.dart';
 import '../features/settings/presentation/providers/locale_settings_provider.dart';
 import '../features/settings/presentation/providers/theme_settings_provider.dart';
-import '../features/startup/domain/repositories/app_startup_repository.dart';
+import '../features/startup/data/repositories/app_startup_repository.dart';
 import '../features/startup/presentation/providers/app_startup_provider.dart';
-import '../features/tags/domain/repositories/tag_repository.dart';
-import '../features/voice/domain/services/speech_service.dart';
-import '../features/search/domain/recent_searches.dart';
+import '../features/tags/data/repositories/tag_repository.dart';
+import '../features/voice/data/datasources/speech_service.dart';
+import '../features/search/data/repositories/recent_search_repository.dart';
+import 'splash/splash_overlay.dart';
 import 'router/app_router.dart';
 import 'router/app_routes.dart';
+import '../core/widgets/accessible_progress.dart';
 
 class StashlyApp extends StatefulWidget {
   const StashlyApp({
@@ -47,6 +51,7 @@ class StashlyApp extends StatefulWidget {
     required this.itemStatusRepository,
     required this.itemPhotoRepository,
     required this.photoPicker,
+    required this.photoLabeler,
     required this.reminderService,
     required this.reminderRepository,
     required this.tagRepository,
@@ -60,7 +65,9 @@ class StashlyApp extends StatefulWidget {
     required this.labelPrinter,
     required this.backupService,
     required this.recentSearchRepository,
+    required this.moveRepository,
     this.onReady,
+    this.animatedSplash = false,
     super.key,
   });
 
@@ -70,6 +77,7 @@ class StashlyApp extends StatefulWidget {
   final ItemStatusRepository itemStatusRepository;
   final ItemPhotoRepository itemPhotoRepository;
   final PhotoPicker photoPicker;
+  final PhotoLabeler photoLabeler;
   final ReminderService reminderService;
   final ReminderRepository reminderRepository;
   final TagRepository tagRepository;
@@ -82,11 +90,16 @@ class StashlyApp extends StatefulWidget {
   /// Called once, when the settings and onboarding state are loaded and
   /// the first real screen can be shown. Removes the native splash.
   final VoidCallback? onReady;
+
+  /// Continues the native launch screen with [SplashOverlay], which
+  /// animates the name and tagline in. Off in tests.
+  final bool animatedSplash;
   final SpeechService speechService;
   final CodeScanner codeScanner;
   final LabelPrinter labelPrinter;
   final BackupService backupService;
   final RecentSearchRepository recentSearchRepository;
+  final MoveRepository moveRepository;
 
   @override
   State<StashlyApp> createState() => _StashlyAppState();
@@ -97,6 +110,10 @@ class _StashlyAppState extends State<StashlyApp> {
   late final ThemeSettingsProvider _theme;
   late final LocaleSettingsProvider _locale;
   late final Listenable _loading;
+
+  /// Turns true when [SplashOverlay] may start, right as the native
+  /// launch screen goes away.
+  final ValueNotifier<bool> _splashStart = ValueNotifier(false);
   late final GoRouter _router;
   StreamSubscription<String>? _openedReminders;
 
@@ -120,7 +137,24 @@ class _StashlyAppState extends State<StashlyApp> {
   void _checkReady() {
     if (!_onboarding.isReady || !_theme.isLoaded || !_locale.isLoaded) return;
     _loading.removeListener(_checkReady);
-    widget.onReady?.call();
+    if (!widget.animatedSplash) {
+      widget.onReady?.call();
+      return;
+    }
+    // The overlay's first frame must already show the launch image, or the
+    // icon would blink as the native screen hands over.
+    // Above MaterialApp there is no MediaQuery; ask the platform directly,
+    // as the launch screen does.
+    final brightness =
+        WidgetsBinding.instance.platformDispatcher.platformBrightness;
+    final logo = AssetImage(SplashOverlay.logoFor(brightness));
+    unawaited(
+      precacheImage(logo, context).whenComplete(() {
+        if (!mounted) return;
+        widget.onReady?.call();
+        _splashStart.value = true;
+      }),
+    );
   }
 
   void _openItem(String? itemId) {
@@ -132,6 +166,7 @@ class _StashlyAppState extends State<StashlyApp> {
   void dispose() {
     _openedReminders?.cancel();
     _loading.removeListener(_checkReady);
+    _splashStart.dispose();
     _router.dispose();
     _onboarding.dispose();
     _theme.dispose();
@@ -150,6 +185,7 @@ class _StashlyAppState extends State<StashlyApp> {
         ),
         Provider<ItemPhotoRepository>.value(value: widget.itemPhotoRepository),
         Provider<PhotoPicker>.value(value: widget.photoPicker),
+        Provider<PhotoLabeler>.value(value: widget.photoLabeler),
         Provider<ReminderService>.value(value: widget.reminderService),
         Provider<ReminderRepository>.value(value: widget.reminderRepository),
         Provider<TagRepository>.value(value: widget.tagRepository),
@@ -161,6 +197,7 @@ class _StashlyAppState extends State<StashlyApp> {
         Provider<RecentSearchRepository>.value(
           value: widget.recentSearchRepository,
         ),
+        Provider<MoveRepository>.value(value: widget.moveRepository),
         ChangeNotifierProvider(
           create: (_) =>
               AppStartupProvider(widget.startupRepository)..initialize(),
@@ -174,6 +211,7 @@ class _StashlyAppState extends State<StashlyApp> {
         router: _router,
         reminderService: widget.reminderService,
         notificationService: widget.notificationService,
+        splashStart: widget.animatedSplash ? _splashStart : null,
       ),
     );
   }
@@ -184,11 +222,15 @@ class _ThemedApp extends StatelessWidget {
     required this.router,
     required this.reminderService,
     required this.notificationService,
+    this.splashStart,
   });
 
   final GoRouter router;
   final ReminderService reminderService;
   final NotificationService notificationService;
+
+  /// Set when the animated splash is shown over the app.
+  final ValueListenable<bool>? splashStart;
 
   @override
   Widget build(BuildContext context) {
@@ -200,7 +242,7 @@ class _ThemedApp extends StatelessWidget {
       builder: (context, revealing) => MaterialApp.router(
         title: 'Stashly',
         debugShowCheckedModeBanner: false,
-        scrollBehavior: const AppScrollBehavior(),
+        scrollBehavior: const _AppScrollBehavior(),
         theme: AppTheme.light,
         darkTheme: AppTheme.dark,
         themeMode: themeMode,
@@ -231,6 +273,9 @@ class _ThemedApp extends StatelessWidget {
           if (!onboardingReady) {
             body = AccessibleProgress(label: l10n.loading);
           }
+          if (splashStart case final start?) {
+            body = SplashOverlay(start: start, child: body);
+          }
           // Large text stays supported up to 2x; beyond that layouts would
           // only show a few words per line. Side insets keep content clear of
           // the notch in landscape.
@@ -245,4 +290,15 @@ class _ThemedApp extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Scrolling for the whole app: platform physics as usual, and dragging a
+/// list closes the keyboard, so results under it can be reached.
+class _AppScrollBehavior extends MaterialScrollBehavior {
+  const _AppScrollBehavior();
+
+  @override
+  ScrollViewKeyboardDismissBehavior getKeyboardDismissBehavior(
+    BuildContext context,
+  ) => ScrollViewKeyboardDismissBehavior.onDrag;
 }

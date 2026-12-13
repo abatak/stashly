@@ -3,8 +3,8 @@ import 'dart:developer' as developer;
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 
-import '../../../../core/error/failures.dart';
-import '../../domain/services/photo_picker.dart';
+import '../../../../core/errors/failures.dart';
+import 'photo_picker.dart';
 
 /// [PhotoPicker] backed by the system camera and photo picker.
 ///

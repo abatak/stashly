@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 
-import '../../../../core/error/failures.dart';
-import '../../domain/backup_service.dart';
+import '../../../../core/errors/failures.dart';
+import '../../data/datasources/backup_service.dart';
 
 /// What the backup screen is busy with, for its progress text.
 enum BackupWork { none, backingUp, checking, restoring }

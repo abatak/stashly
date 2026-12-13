@@ -2,16 +2,15 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
-import '../../../../core/async/parallel.dart';
-import '../../../../core/error/failures.dart';
-import '../../../items/domain/entities/item.dart';
-import '../../../items/domain/repositories/item_photo_repository.dart';
-import '../../../items/domain/repositories/item_repository.dart';
-import '../../../items/presentation/cover_photo_files.dart';
-import '../../../locations/domain/entities/location.dart';
-import '../../../locations/domain/repositories/location_repository.dart';
-import '../../../tags/domain/entities/tag.dart';
-import '../../../tags/domain/repositories/tag_repository.dart';
+import '../../../../core/errors/failures.dart';
+import '../../../items/data/models/item.dart';
+import '../../../items/data/repositories/item_photo_repository.dart';
+import '../../../items/data/repositories/item_repository.dart';
+import '../../../items/presentation/providers/cover_photo_files.dart';
+import '../../../locations/data/models/location.dart';
+import '../../../locations/data/repositories/location_repository.dart';
+import '../../../tags/data/models/tag.dart';
+import '../../../tags/data/repositories/tag_repository.dart';
 
 /// A matching item, where it is stored, and its tags.
 class ItemSearchResult {
@@ -197,11 +196,9 @@ class SearchProvider extends ChangeNotifier {
       );
       final ids = {for (final item in items) item.id};
       final locationIds = {for (final item in items) item.locationId};
-      final (paths, tags, photoFiles) = await parallel3(
-        _locationRepository.getLocationPaths(locationIds),
-        _tagRepository.getTagsForItems(ids),
-        loadCoverPhotoFiles(_photos, items),
-      );
+      final paths = await _locationRepository.getLocationPaths(locationIds);
+      final tags = await _tagRepository.getTagsForItems(ids);
+      final photoFiles = await loadCoverPhotoFiles(_photos, items);
       if (searchId != _latestSearchId) return;
 
       _results = [

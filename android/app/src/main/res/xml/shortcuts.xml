@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Long-press shortcuts on the app icon, and Google Assistant App Actions:
+     "Hey Google, find my passport on Stashly" opens Search with the thing's
+     name (actions.intent.GET_THING). -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <capability android:name="actions.intent.GET_THING">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="com.antoniobatak.stashly.MainActivity"
+            android:targetPackage="com.antoniobatak.stashly">
+            <url-template android:value="stashly://open/search{?q}" />
+            <parameter
+                android:name="thing.name"
+                android:key="q" />
+        </intent>
+    </capability>
+
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_search"
+        android:shortcutId="search"
+        android:shortcutLongLabel="@string/widget_search_description"
+        android:shortcutShortLabel="@string/shortcut_search">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="stashly://open/search"
+            android:targetClass="com.antoniobatak.stashly.MainActivity"
+            android:targetPackage="com.antoniobatak.stashly" />
+    </shortcut>
+
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_stash"
+        android:shortcutId="stash"
+        android:shortcutLongLabel="@string/widget_stash_description"
+        android:shortcutShortLabel="@string/widget_stash">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="stashly://open/stash"
+            android:targetClass="com.antoniobatak.stashly.MainActivity"
+            android:targetPackage="com.antoniobatak.stashly" />
+    </shortcut>
+</shortcuts>

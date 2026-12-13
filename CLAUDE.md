@@ -8,14 +8,17 @@ Local-first Flutter app (Android + iOS) for remembering where physical belonging
 - State: `provider` + `ChangeNotifier` (no other state libraries)
 - Routing: `go_router` (all routes in `lib/app/router/`)
 - Storage: `sqflite` (schema and migrations in `lib/core/database/`), photos under app documents
-- Localisation: 7 languages (en, de, fr, hr, ja, ru, zh) in `lib/l10n/*.arb`. Every new string goes into all 7 files.
+- Localisation: 7 languages (en, de, fr, hr, ja, ru, zh) in `lib/core/localizations/*.arb`. Every new string goes into all 7 files.
 
 ## Layout
 
-- `lib/core/`: theme (`AppColors`, `AppSpacing`, `AppTheme`), shared glass widgets, accessibility helpers, database, failures
-- `lib/features/<feature>/{data,domain,presentation}`: Widget → Provider → Repository interface → Repository impl → Data source
+Feature-first with Presentation, Data and Core, and **no domain layer**. Full description in [docs/architecture.md](docs/architecture.md).
+
+- `lib/app/`: dependency injection (`app.dart`), GoRouter (`router/`), tab shell, splash
+- `lib/core/`: `constants`, `database` (sqflite connection and migrations), `errors` (`Failure`), `extensions` (`context.l10n`, `DateTime` labels), `services` (`DataChanges`), `theme` (`AppColors`, `AppSpacing`, `AppTheme`), `utils` (`LoadStatus`, record ids and clock, `motionAware`, insets), `widgets` (shared glass widgets)
+- `lib/features/<feature>/data/{models,datasources,repositories}` and `presentation/{providers,screens,widgets}`: Widget → Provider → Repository interface → Repository impl → Data source
 - `lib/main.dart` wires dependencies by hand; `lib/app/app.dart` exposes them through `MultiProvider`
-- `test/helpers/` has the in-memory database, fake services and `test_app.dart`
+- `test/` mirrors `lib/`; `test/helpers/` has the in-memory database, fake services and `test_app.dart`
 
 ## Commands
 
@@ -35,13 +38,4 @@ flutter test          # must pass, including test/core/layout/overflow_matrix_te
 
 ## Project rules
 
-@.cursor/rules/00-general.mdc
-@.cursor/rules/01-arhitecture.mdc
-@.cursor/rules/02-state_managment.mdc
-@.cursor/rules/03-widgets-ui.mdc
-@.cursor/rules/04-database.mdc
-@.cursor/rules/05-error-handling.mdc
-@.cursor/rules/06-performance.mdc
-@.cursor/rules/07-theme.mdc
-@.cursor/rules/08-testing.mdc
-@.cursor/rules/09-security.mdc
+@docs/architecture_rules.md

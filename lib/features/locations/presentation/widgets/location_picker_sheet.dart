@@ -4,18 +4,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../core/accessibility/app_accessibility.dart';
-import '../../../../core/l10n/app_l10n.dart';
-import '../../../../core/l10n/localize_failure.dart';
+import '../../../../core/utils/app_accessibility.dart';
+import '../../../../core/extensions/app_l10n.dart';
+import '../../../../core/errors/localize_failure.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/status_message.dart';
-import '../../../voice/domain/services/speech_service.dart';
+import '../../../voice/data/datasources/speech_service.dart';
 import '../../../voice/presentation/widgets/voice_text_field.dart';
-import '../../domain/entities/location.dart';
-import '../../domain/repositories/location_repository.dart';
-import '../../domain/location_path_format.dart';
+import '../../data/models/location.dart';
+import '../../data/repositories/location_repository.dart';
+import '../../data/models/location_path_format.dart';
 import '../providers/location_list_provider.dart';
+import '../../../../core/utils/load_status.dart';
+import '../../../../core/widgets/accessible_progress.dart';
 
 /// Lets the user browse the location hierarchy and choose a location,
 /// starting at [initialLocationId] or at the root level.
@@ -143,13 +145,13 @@ class _PickerLevel extends StatelessWidget {
               ),
               const SliverToBoxAdapter(child: Divider(height: 1)),
               switch (status) {
-                LocationListStatus.loading => SliverToBoxAdapter(
+                LoadStatus.loading => SliverToBoxAdapter(
                   child: Padding(
                     padding: const EdgeInsets.all(AppSpacing.lg),
                     child: AccessibleProgress(label: l10n.loading),
                   ),
                 ),
-                LocationListStatus.error => SliverToBoxAdapter(
+                LoadStatus.error => SliverToBoxAdapter(
                   child: StatusMessage(
                     icon: Icons.error_outline,
                     title: l10n.couldNotLoadLocations,
@@ -162,7 +164,7 @@ class _PickerLevel extends StatelessWidget {
                     isError: true,
                   ),
                 ),
-                LocationListStatus.ready => _PickerChildren(
+                LoadStatus.ready => _PickerChildren(
                   key: ValueKey(
                     context.read<LocationListProvider>().locationId,
                   ),
@@ -180,7 +182,7 @@ class _PickerLevel extends StatelessWidget {
             AppSpacing.md + MediaQuery.paddingOf(context).bottom,
           ),
           child: FilledButton(
-            onPressed: current == null || status != LocationListStatus.ready
+            onPressed: current == null || status != LoadStatus.ready
                 ? null
                 : () {
                     unawaited(HapticFeedback.selectionClick());

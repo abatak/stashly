@@ -1,5 +1,7 @@
 /// Spacing, radius and motion scale for Stashly.
 abstract final class AppSpacing {
+  /// Hairline gap, for example between a title and its caption.
+  static const double xxs = 2;
   static const double xs = 4;
   static const double sm = 8;
   static const double md = 16;
@@ -17,6 +19,9 @@ abstract final class AppSpacing {
   static const double radiusXl = 26;
 
   static const double iconSm = 20;
+
+  /// Line width of a small progress spinner inside a button.
+  static const double spinnerStroke = 2;
 
   /// Rounded square behind a row or card icon.
   static const double iconTile = 40;
@@ -66,4 +71,13 @@ abstract final class AppSpacing {
 
   /// Scroll back to the top when the open tab is tapped again.
   static const Duration scrollToTop = Duration(milliseconds: 380);
+
+  /// The whole animated splash, from still icon to faded out.
+  static const Duration splash = Duration(milliseconds: 1900);
+
+  /// With reduced motion: how long the finished splash stays, unmoving.
+  static const Duration splashReducedHold = Duration(milliseconds: 800);
+
+  /// After Back on Home, how long a second Back still closes the app.
+  static const Duration exitConfirm = Duration(seconds: 2);
 }

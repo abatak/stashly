@@ -3,13 +3,14 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../core/accessibility/app_accessibility.dart';
-import '../../../../core/l10n/app_l10n.dart';
+import '../../../../core/utils/app_accessibility.dart';
+import '../../../../core/extensions/app_l10n.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../providers/item_gallery_provider.dart';
 import 'item_thumbnail.dart';
 import 'photo_viewer.dart';
+import '../../../../core/widgets/accessible_progress.dart';
 
 /// The item's photos: swipe between them, tap to view full screen, and add,
 /// remove or choose the cover.

@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../core/l10n/app_l10n.dart';
-import '../../../../core/l10n/localize_failure.dart';
+import '../../../../core/extensions/app_l10n.dart';
+import '../../../../core/errors/localize_failure.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/feedback_messages.dart';
-import '../../domain/entities/tag.dart';
+import '../../data/models/tag.dart';
 import '../providers/item_tags_provider.dart';
 import 'tag_editor.dart';
+import '../../../../core/utils/load_status.dart';
 
 class ItemTagsSection extends StatelessWidget {
   const ItemTagsSection({required this.enabled, super.key});
@@ -22,7 +23,7 @@ class ItemTagsSection extends StatelessWidget {
     final status = context.select((ItemTagsProvider p) => p.status);
     final tags = context.select((ItemTagsProvider p) => p.tags);
     final isBusy = context.select((ItemTagsProvider p) => p.isBusy);
-    final canAct = enabled && !isBusy && status == ItemTagsStatus.ready;
+    final canAct = enabled && !isBusy && status == LoadStatus.ready;
     final textTheme = Theme.of(context).textTheme;
     final colors = AppColors.of(context);
 
@@ -35,11 +36,11 @@ class ItemTagsSection extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.xs),
         switch (status) {
-          ItemTagsStatus.loading => Text(
+          LoadStatus.loading => Text(
             l10n.loadingEllipsis,
             style: textTheme.bodyLarge,
           ),
-          ItemTagsStatus.error => Column(
+          LoadStatus.error => Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
@@ -51,11 +52,11 @@ class ItemTagsSection extends StatelessWidget {
               TextButton(onPressed: provider.load, child: Text(l10n.tryAgain)),
             ],
           ),
-          ItemTagsStatus.ready when tags.isEmpty && !canAct => Text(
+          LoadStatus.ready when tags.isEmpty && !canAct => Text(
             l10n.noTagsYet,
             style: textTheme.bodyLarge,
           ),
-          ItemTagsStatus.ready => TagEditor(
+          LoadStatus.ready => TagEditor(
             names: [for (final tag in tags) tag.name],
             enabled: canAct,
             onAdd: (name) => _add(context, name),

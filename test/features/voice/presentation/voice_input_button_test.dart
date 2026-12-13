@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:stashly/core/theme/app_theme.dart';
-import 'package:stashly/features/voice/domain/services/speech_service.dart';
+import 'package:stashly/features/voice/data/datasources/speech_service.dart';
 import 'package:stashly/features/voice/presentation/widgets/voice_text_field.dart';
-import 'package:stashly/l10n/app_localizations.dart';
+import 'package:stashly/core/localizations/app_localizations.dart';
 
 import '../../../helpers/fake_speech.dart';
 

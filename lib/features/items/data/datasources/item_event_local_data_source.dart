@@ -3,8 +3,8 @@ import 'dart:convert';
 import 'package:sqflite/sqflite.dart';
 
 import '../../../../core/database/app_database.dart';
-import '../../domain/entities/item_activity.dart';
-import '../../domain/entities/item_event.dart';
+import '../models/item_activity.dart';
+import '../models/item_event.dart';
 
 /// SQLite access for `item_events`, the item history.
 ///

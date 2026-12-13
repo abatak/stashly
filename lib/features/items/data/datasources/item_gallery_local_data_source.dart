@@ -1,7 +1,7 @@
 import 'package:sqflite/sqflite.dart';
 
 import '../../../../core/database/app_database.dart';
-import '../../domain/entities/item_photo.dart';
+import '../models/item_photo.dart';
 
 /// SQLite access for `item_photos`, an item's ordered photos.
 ///

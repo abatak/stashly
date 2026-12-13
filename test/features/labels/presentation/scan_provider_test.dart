@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stashly/core/database/app_database.dart';
-import 'package:stashly/features/labels/domain/location_label_code.dart';
+import 'package:stashly/features/labels/data/models/location_label_code.dart';
 import 'package:stashly/features/labels/presentation/providers/scan_provider.dart';
 import 'package:stashly/features/labels/presentation/scanner/code_scanner.dart';
 import 'package:stashly/features/locations/data/datasources/location_local_data_source.dart';

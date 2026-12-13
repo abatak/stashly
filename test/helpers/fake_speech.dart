@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:stashly/core/error/failures.dart';
-import 'package:stashly/features/voice/domain/services/speech_service.dart';
+import 'package:stashly/core/errors/failures.dart';
+import 'package:stashly/features/voice/data/datasources/speech_service.dart';
 
 /// In-memory speech recognizer for tests. Does not touch the microphone.
 class FakeSpeechService implements SpeechService {

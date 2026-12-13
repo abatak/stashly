@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts for the home-screen widget. -->
+<resources>
+    <string name="widget_description">Pronađi svoje stvari ili spremi novu</string>
+    <string name="widget_search_hint">Ključevi, kabeli, putovnica…</string>
+    <string name="widget_stash">Spremi</string>
+    <string name="widget_search_description">Pretraži svoje stvari</string>
+    <string name="widget_stash_description">Spremi novi predmet</string>
+    <string name="shortcut_search">Traži</string>
+</resources>

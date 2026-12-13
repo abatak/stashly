@@ -1,13 +1,12 @@
 import 'package:flutter/foundation.dart';
 
-import '../../../../core/error/failures.dart';
-import '../../../locations/domain/entities/location.dart';
-import '../../../locations/domain/repositories/location_repository.dart';
-import '../../../reminders/domain/services/reminder_service.dart';
-import '../../domain/entities/item.dart';
-import '../../domain/repositories/item_repository.dart';
-
-enum ItemDetailsStatus { loading, ready, error }
+import '../../../../core/errors/failures.dart';
+import '../../../locations/data/models/location.dart';
+import '../../../locations/data/repositories/location_repository.dart';
+import '../../../reminders/data/repositories/reminder_service.dart';
+import '../../data/models/item.dart';
+import '../../data/repositories/item_repository.dart';
+import '../../../../core/utils/load_status.dart';
 
 /// One item together with the full path of the location it is stored in.
 /// Its photos are handled by `ItemGalleryProvider`.
@@ -24,14 +23,14 @@ class ItemDetailsProvider extends ChangeNotifier {
   final ReminderService _reminderService;
   final String itemId;
 
-  ItemDetailsStatus _status = ItemDetailsStatus.loading;
+  LoadStatus _status = LoadStatus.loading;
   String? _errorMessage;
   Item? _item;
   List<Location> _locationPath = const [];
   bool _isBusy = false;
   bool _isDisposed = false;
 
-  ItemDetailsStatus get status => _status;
+  LoadStatus get status => _status;
   String? get errorMessage => _errorMessage;
   Item? get item => _item;
 
@@ -42,8 +41,8 @@ class ItemDetailsProvider extends ChangeNotifier {
 
   /// Shows the loading state only when nothing has been loaded yet.
   Future<void> load() async {
-    if (_status != ItemDetailsStatus.ready) {
-      _status = ItemDetailsStatus.loading;
+    if (_status != LoadStatus.ready) {
+      _status = LoadStatus.loading;
       _errorMessage = null;
       _notify();
     }
@@ -57,9 +56,9 @@ class ItemDetailsProvider extends ChangeNotifier {
         item.locationId,
       );
       _item = item;
-      _status = ItemDetailsStatus.ready;
+      _status = LoadStatus.ready;
     } on Failure catch (failure) {
-      _status = ItemDetailsStatus.error;
+      _status = LoadStatus.error;
       _errorMessage = failure.message;
     }
     _notify();

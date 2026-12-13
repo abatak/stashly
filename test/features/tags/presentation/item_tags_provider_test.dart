@@ -11,6 +11,8 @@ import 'package:stashly/features/tags/presentation/providers/item_tags_provider.
 import '../../../helpers/failing_repositories.dart';
 import '../../../helpers/test_database.dart';
 
+import 'package:stashly/core/utils/load_status.dart';
+
 void main() {
   late AppDatabase appDatabase;
   late TagRepositoryImpl tags;
@@ -47,7 +49,7 @@ void main() {
 
     await provider.load();
 
-    expect(provider.status, ItemTagsStatus.error);
+    expect(provider.status, LoadStatus.error);
     expect(provider.errorMessage, testFailure.message);
     provider.dispose();
   });

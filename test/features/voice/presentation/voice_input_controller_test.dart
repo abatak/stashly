@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:stashly/core/error/failures.dart';
-import 'package:stashly/features/voice/domain/services/speech_service.dart';
+import 'package:stashly/core/errors/failures.dart';
+import 'package:stashly/features/voice/data/datasources/speech_service.dart';
 import 'package:stashly/features/voice/presentation/providers/voice_input_controller.dart';
 
 import '../../../helpers/fake_speech.dart';

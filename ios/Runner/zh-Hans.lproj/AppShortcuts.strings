@@ -1,0 +1,5 @@
+/* Siri phrases for Stashly. */
+"Find something in ${applicationName}" = "在${applicationName}中查找东西";
+"Where is something in ${applicationName}" = "在${applicationName}中东西在哪里";
+"Ask ${applicationName} where something is" = "问${applicationName}东西在哪里";
+"Search ${applicationName}" = "搜索${applicationName}";

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/accessibility/app_accessibility.dart';
-import '../../../../core/l10n/app_l10n.dart';
+import '../../../../core/utils/app_accessibility.dart';
+import '../../../../core/extensions/app_l10n.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/glass_card.dart';
-import '../../../locations/domain/location_path_format.dart';
+import '../../../locations/data/models/location_path_format.dart';
 import '../../../tags/presentation/widgets/tag_chips.dart';
 import '../../../items/presentation/widgets/item_status_badge.dart';
 import '../../../items/presentation/widgets/item_thumbnail.dart';

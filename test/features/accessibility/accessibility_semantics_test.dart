@@ -3,12 +3,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:stashly/core/theme/app_theme.dart';
 import 'package:stashly/core/widgets/confirm_delete_dialog.dart';
 import 'package:stashly/core/widgets/glass_button.dart';
-import 'package:stashly/features/items/domain/entities/item.dart';
+import 'package:stashly/features/items/data/models/item.dart';
 import 'package:stashly/features/items/presentation/widgets/item_tile.dart';
-import 'package:stashly/features/locations/domain/entities/location.dart';
+import 'package:stashly/features/locations/data/models/location.dart';
 import 'package:stashly/features/locations/presentation/widgets/location_tile.dart';
-import 'package:stashly/features/tags/domain/entities/tag.dart';
-import 'package:stashly/l10n/app_localizations.dart';
+import 'package:stashly/features/tags/data/models/tag.dart';
+import 'package:stashly/core/localizations/app_localizations.dart';
 
 Widget _app(Widget home) {
   return MaterialApp(

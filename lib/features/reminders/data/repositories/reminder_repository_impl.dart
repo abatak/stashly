@@ -1,10 +1,10 @@
 import 'package:sqflite/sqflite.dart';
 
-import '../../../../core/database/database_errors.dart';
-import '../../../../core/database/record_metadata.dart';
-import '../../../../core/error/failures.dart';
-import '../../domain/entities/reminder.dart';
-import '../../domain/repositories/reminder_repository.dart';
+import '../../../../core/errors/database_errors.dart';
+import '../../../../core/utils/record_metadata.dart';
+import '../../../../core/errors/failures.dart';
+import '../models/reminder.dart';
+import 'reminder_repository.dart';
 import '../datasources/reminder_local_data_source.dart';
 
 class ReminderRepositoryImpl implements ReminderRepository {

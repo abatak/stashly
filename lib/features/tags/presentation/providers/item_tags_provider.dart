@@ -1,10 +1,9 @@
 import 'package:flutter/foundation.dart';
 
-import '../../../../core/error/failures.dart';
-import '../../domain/entities/tag.dart';
-import '../../domain/repositories/tag_repository.dart';
-
-enum ItemTagsStatus { loading, ready, error }
+import '../../../../core/errors/failures.dart';
+import '../../data/models/tag.dart';
+import '../../data/repositories/tag_repository.dart';
+import '../../../../core/utils/load_status.dart';
 
 /// Tags assigned to one item.
 class ItemTagsProvider extends ChangeNotifier {
@@ -13,28 +12,28 @@ class ItemTagsProvider extends ChangeNotifier {
   final TagRepository _repository;
   final String itemId;
 
-  ItemTagsStatus _status = ItemTagsStatus.loading;
+  LoadStatus _status = LoadStatus.loading;
   String? _errorMessage;
   List<Tag> _tags = const [];
   bool _isBusy = false;
   bool _isDisposed = false;
 
-  ItemTagsStatus get status => _status;
+  LoadStatus get status => _status;
   String? get errorMessage => _errorMessage;
   List<Tag> get tags => _tags;
   bool get isBusy => _isBusy;
 
   Future<void> load() async {
-    if (_status != ItemTagsStatus.ready) {
-      _status = ItemTagsStatus.loading;
+    if (_status != LoadStatus.ready) {
+      _status = LoadStatus.loading;
       _errorMessage = null;
       _notify();
     }
     try {
       _tags = await _repository.getTagsForItem(itemId);
-      _status = ItemTagsStatus.ready;
+      _status = LoadStatus.ready;
     } on Failure catch (failure) {
-      _status = ItemTagsStatus.error;
+      _status = LoadStatus.error;
       _errorMessage = failure.message;
     }
     _notify();

@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 
-import '../../../../core/error/failures.dart';
-import '../../domain/repositories/app_startup_repository.dart';
+import '../../../../core/errors/failures.dart';
+import '../../data/repositories/app_startup_repository.dart';
 
 enum AppStartupStatus { idle, loading, ready, error }
 

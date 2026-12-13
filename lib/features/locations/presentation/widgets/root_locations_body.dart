@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../core/l10n/app_l10n.dart';
-import '../../../../core/layout/insets.dart';
+import '../../../../core/extensions/app_l10n.dart';
+import '../../../../core/utils/insets.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/icon_tile.dart';
 import '../../../../core/widgets/page_sections.dart';
-import '../../domain/entities/location.dart';
+import '../../../moving/presentation/widgets/moving_entry.dart';
+import '../../data/models/location.dart';
 import '../providers/location_list_provider.dart';
-import '../room_templates.dart';
+import 'room_templates.dart';
 import 'location_tile.dart';
 import 'nested_address_art.dart';
 import 'room_template_grid.dart';
@@ -82,6 +83,8 @@ class RootLocationsBody extends StatelessWidget {
               onRename: () => onRenameLocation(location),
               onDelete: () => onDeleteLocation(location),
             ),
+        const SizedBox(height: AppSpacing.md),
+        padded(const MovingEntry()),
         const SizedBox(height: AppSpacing.lg - 2),
         padded(
           SectionHeader(children.isEmpty ? l10n.startWithARoom : l10n.addARoom),

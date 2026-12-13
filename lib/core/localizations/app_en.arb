@@ -1,0 +1,1146 @@
+{
+  "@@locale": "en",
+  "appTitle": "Stashly",
+  "settings": "Settings",
+  "appearance": "Appearance",
+  "language": "Language",
+  "search": "Search",
+  "locations": "Locations",
+  "items": "Items",
+  "item": "Item",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "themeSystemSubtitle": "Match the device appearance",
+  "themeLightSubtitle": "Soft light surfaces",
+  "themeDarkSubtitle": "Deep charcoal surfaces",
+  "skip": "Skip",
+  "next": "Next",
+  "getStarted": "Get Started",
+  "skipOnboarding": "Skip onboarding",
+  "nextPage": "Next page",
+  "previousPage": "Previous page",
+  "splashTaglineStash": "Stash it anywhere",
+  "@splashTaglineStash": {
+    "description": "First line of the tagline on the launch screen, under the app name."
+  },
+  "splashTaglineFind": "Find it in seconds",
+  "@splashTaglineFind": {
+    "description": "Second line of the tagline on the launch screen."
+  },
+  "@previousPage": {
+    "description": "Accessibility label for the onboarding Back button."
+  },
+  "getStartedLabel": "Get started",
+  "onboardingRememberTitle": "Remember where everything is.",
+  "onboardingRememberDescription": "Keep track of your belongings and exactly where you put them.",
+  "onboardingRememberImageLabel": "A winter jacket stored at home, in the bedroom wardrobe on the top shelf",
+  "onboardingFindTitle": "Find it when you need it.",
+  "onboardingFindDescription": "Search your items, browse locations, and get straight to where they are stored.",
+  "onboardingFindImageLabel": "A search for a passport shows it in the office, desk, top drawer",
+  "onboardingSpaceTitle": "Your things. Your space.",
+  "onboardingSpaceDescription": "Keep everything organized, easy to find, and always within reach.",
+  "onboardingSpaceImageLabel": "An overview with counts of items, places, lent and missing things, and cards for the bedroom and garage",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "save": "Save",
+  "add": "Add",
+  "ok": "OK",
+  "remove": "Remove",
+  "tryAgain": "Try again",
+  "loading": "Loading",
+  "loadingEllipsis": "Loading…",
+  "notNow": "Not now",
+  "openSettings": "Open Settings",
+  "share": "Share",
+  "edit": "Edit",
+  "move": "Move",
+  "rename": "Rename",
+  "name": "Name",
+  "notes": "Notes",
+  "location": "Location",
+  "tags": "Tags",
+  "reminder": "Reminder",
+  "today": "Today",
+  "tomorrow": "Tomorrow",
+  "searchItems": "Search items",
+  "searchHint": "Enter an item name, location, or tag",
+  "clearSearch": "Clear search",
+  "searchYourItems": "Search your items",
+  "searchYourItemsMessage": "Search for an item or tag to find where you stored it.",
+  "noItemsFound": "No items found",
+  "tryAnotherTagOrSearch": "Try another tag or search.",
+  "tryDifferentSearchTerm": "Try a different search term.",
+  "searchDidNotWork": "Search didn’t work",
+  "searching": "Searching",
+  "noLocationsYet": "No locations yet",
+  "addLocation": "Add location",
+  "addItem": "Add item",
+  "nothingAddedYet": "Nothing added yet",
+  "startByAddingFirstItem": "Start by adding your first item.",
+  "couldNotLoadLocations": "Couldn’t load locations",
+  "couldNotLoadItems": "Couldn’t load items",
+  "couldNotLoadYourSpace": "Couldn’t load your space",
+  "couldNotLoadThisItem": "Couldn’t load this item",
+  "couldNotOpenThisItem": "Couldn’t open this item",
+  "couldNotStartNewItem": "Couldn’t start a new item",
+  "nothingInsideYetMessage": "Add an item stored here, or a smaller spot inside it like a shelf, drawer or box.",
+  "noSmallerSpots": "No smaller spots inside yet.",
+  "noItemsHereYet": "No items here yet. Add your first item to this location.",
+  "newLocation": "New location",
+  "renameLocation": "Rename location",
+  "locationNameHint": "e.g. Bedroom, Wardrobe, Top shelf",
+  "deleteLocationMessage": "This location is empty. This cannot be undone.",
+  "chooseALocation": "Choose a location",
+  "opensLocationPicker": "Opens the location picker",
+  "goUpToAllLocations": "Go up to all locations",
+  "upOneLevel": "Up one level",
+  "showAllLocations": "Show all locations",
+  "openLocationToChoose": "Open a location to choose it",
+  "createLocationFirst": "Create a location from the Locations screen first.",
+  "youCanStoreHere": "You can store the item right here.",
+  "searchThisLevel": "Search this level",
+  "searchThisLevelHint": "Office or Desk",
+  "noMatchingLocations": "No matching locations",
+  "noMatchingLocationsMessage": "Try another name, then tap a location to choose it.",
+  "opensThisLocation": "Opens this location",
+  "newItem": "New item",
+  "editItem": "Edit item",
+  "saveItem": "Save item",
+  "saveChanges": "Save changes",
+  "itemName": "Item name",
+  "itemNameHint": "e.g. HDMI adapter",
+  "notesOptional": "Notes (optional)",
+  "notesHint": "e.g. USB-C to HDMI",
+  "whatIsIt": "What is it?",
+  "whereIsIt": "Where is it?",
+  "shareItem": "Share item",
+  "deleteItemMessage": "It moves to the trash. You can restore it for 30 days.",
+  "couldNotShareItem": "Stashly could not share this item.",
+  "added": "Added",
+  "lastUpdated": "Last updated",
+  "locationUnavailable": "Location unavailable",
+  "addPhoto": "Add photo",
+  "removePhoto": "Remove photo",
+  "takePhoto": "Take photo",
+  "chooseFromGallery": "Choose from gallery",
+  "photoNotFound": "Photo not found",
+  "updatingPhoto": "Updating photo",
+  "photoCannotBeShown": "This photo can’t be shown",
+  "removePhotoTitle": "Remove photo?",
+  "removePhotoMessage": "The photo will be deleted from Stashly. The item stays.",
+  "photoRemoved": "Photo removed.",
+  "photoAdded": "Photo added",
+  "addReminder": "Add reminder",
+  "editReminder": "Edit reminder",
+  "deleteReminder": "Delete reminder",
+  "removeReminder": "Remove reminder",
+  "noReminder": "No reminder",
+  "couldNotLoadReminder": "Couldn’t load the reminder.",
+  "removeReminderTitle": "Remove reminder?",
+  "removeReminderMessage": "You won’t be notified about this item.",
+  "reminderRemoved": "Reminder removed.",
+  "chooseTimeInFuture": "Choose a time in the future.",
+  "messageOptional": "Message (optional)",
+  "reminderMessageHint": "For example: Take it to the office",
+  "saveReminder": "Save reminder",
+  "stashlyReminder": "Stashly Reminder",
+  "shareLocationLabel": "Location:",
+  "shareNotesLabel": "Notes:",
+  "remindersChannel": "Reminders",
+  "remindersChannelDescription": "Reminders you set for your items.",
+  "startVoiceInput": "Start voice input",
+  "stopVoiceInput": "Stop voice input",
+  "processingVoiceInput": "Processing voice input",
+  "voiceInputUnavailable": "Voice input unavailable",
+  "microphonePermissionNeeded": "Microphone permission needed",
+  "voiceInputFailed": "Voice input failed",
+  "microphonePermissionTitle": "Microphone permission is required",
+  "microphonePermissionBody": "Voice input needs the microphone. You can keep typing instead.",
+  "listening": "Listening",
+  "listeningEllipsis": "Listening…",
+  "addTag": "Add tag",
+  "addTagHint": "e.g. cables",
+  "noTagsYet": "No tags yet",
+  "couldNotLoadTags": "Couldn’t load the tags.",
+  "somethingWentWrong": "Something went wrong.",
+  "couldNotOpenStorage": "Stashly could not open its local storage.",
+  "couldNotStartUp": "Stashly could not start up.",
+  "itemNoLongerExists": "This item no longer exists.",
+  "locationNoLongerExists": "This location no longer exists.",
+  "reminderNoLongerExists": "This reminder no longer exists.",
+  "enterItemName": "Enter a name for the item.",
+  "enterLocationName": "Enter a name for the location.",
+  "enterTagName": "Enter a tag name.",
+  "tagNameTooLong": "Tag names can be at most 32 characters.",
+  "tagAlreadyExists": "A tag with this name already exists.",
+  "selectedLocationGone": "The selected location no longer exists.",
+  "cannotMoveLocationInsideItself": "A location cannot be moved inside itself.",
+  "moveOrDeleteInsideFirst": "Move or delete everything inside this location first.",
+  "locationNameExistsHere": "A location with this name already exists here.",
+  "parentLocationGone": "The selected parent location no longer exists.",
+  "notificationsDisabled": "Notifications are disabled. Enable notifications in Settings to receive reminders.",
+  "cameraAccessRequired": "Camera access is required to take a photo. You can allow access in Settings or choose a photo from your gallery.",
+  "photoAccessRequired": "Photo access is required to choose a photo. You can allow access in Settings or take a photo instead.",
+  "noCameraAvailable": "No camera is available. Choose a photo from your gallery instead.",
+  "invalidImage": "This image can’t be used. Choose a different photo.",
+  "couldNotGetPhoto": "Stashly could not get the photo.",
+  "invalidPhotoFile": "This photo can’t be used. Choose a different one.",
+  "microphonePermissionMessage": "Microphone permission is required for voice input.",
+  "speechUnavailableMessage": "Voice input isn’t available on this device. You can still type.",
+  "speechFailedMessage": "Stashly couldn’t hear that. Try again or type instead.",
+  "remindersUnavailable": "Reminders aren’t available on this device right now.",
+  "couldNotUpdateReminderNotification": "Stashly could not update the reminder notification. Try again.",
+  "couldNotSaveItem": "Stashly could not save the item.",
+  "couldNotLoadItem": "Stashly could not load the item.",
+  "couldNotLoadItemsGeneric": "Stashly could not load the items.",
+  "couldNotSearchItems": "Stashly could not search your items.",
+  "couldNotMoveItem": "Stashly could not move the item.",
+  "couldNotDeleteItem": "Stashly could not delete the item.",
+  "couldNotSavePhoto": "Stashly could not save the photo.",
+  "couldNotLoadPhoto": "Stashly could not load the photo.",
+  "couldNotSaveLocation": "Stashly could not save the location.",
+  "couldNotLoadLocation": "Stashly could not load the location.",
+  "couldNotLoadLocationsGeneric": "Stashly could not load the locations.",
+  "couldNotDeleteLocation": "Stashly could not delete the location.",
+  "couldNotCheckLocationContents": "Stashly could not check what is in this location.",
+  "couldNotSaveTag": "Stashly could not save the tag.",
+  "couldNotLoadTagsGeneric": "Stashly could not load your tags.",
+  "couldNotLoadItemTags": "Stashly could not load the tags.",
+  "couldNotSaveTags": "Stashly could not save the tags.",
+  "couldNotRemoveTag": "Stashly could not remove the tag.",
+  "couldNotSaveReminder": "Stashly could not save the reminder.",
+  "couldNotLoadReminderGeneric": "Stashly could not load the reminder.",
+  "couldNotLoadReminders": "Stashly could not load your reminders.",
+  "couldNotRemoveReminder": "Stashly could not remove the reminder.",
+  "onboardingProgress": "Onboarding progress, step {step} of {total}",
+  "@onboardingProgress": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteNamed": "Delete “{name}”?",
+  "@deleteNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cannotDeleteNamed": "Can’t delete “{name}”",
+  "@cannotDeleteNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deletedNamed": "Deleted “{name}”.",
+  "@deletedNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "movedToNamed": "Moved to “{name}”.",
+  "@movedToNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "newLocationIn": "New location in {name}",
+  "@newLocationIn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingInsideNamed": "Nothing inside “{name}” yet",
+  "@nothingInsideNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noLocationsInsideNamed": "No locations inside “{name}”",
+  "@noLocationsInsideNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "storeInNamed": "Store in “{name}”",
+  "@storeInNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "goUpToNamed": "Go up to {name}",
+  "@goUpToNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "openNamed": "Open {name}",
+  "@openNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "optionsForNamed": "Options for {name}",
+  "@optionsForNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "renameNamed": "Rename {name}",
+  "@renameNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteNamedAction": "Delete {name}",
+  "@deleteNamedAction": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteItem": "Delete item",
+  "shareNamed": "Share {name}",
+  "@shareNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editNamed": "Edit {name}",
+  "@editNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "moveNamed": "Move {name}",
+  "@moveNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addPhotoOf": "Add photo of {name}",
+  "@addPhotoOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "photoOf": "Photo of {name}",
+  "@photoOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "photoOfIn": "Photo of {name} stored in {location}",
+  "@photoOfIn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "removeTagNamed": "Remove {name} tag",
+  "@removeTagNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rememberItem": "Remember: {name}",
+  "@rememberItem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationItem": "Item: {name}",
+  "@notificationItem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationLocation": "Location: {path}",
+  "@notificationLocation": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderSetFor": "Reminder set for {time}.",
+  "@reminderSetFor": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderPassed": "{time} (passed)",
+  "@reminderPassed": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderSemantics": "Reminder. {value}",
+  "@reminderSemantics": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderSemanticsWithMessage": "Reminder. {value}. {message}",
+  "@reminderSemanticsWithMessage": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "listeningWithText": "Listening, {text}",
+  "@listeningWithText": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "locationChoiceLabel": "{label}, {value}",
+  "@locationChoiceLabel": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "detailLabelValue": "{label}: {value}",
+  "@detailLabelValue": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "statCardLabel": "{value} {label}",
+  "@statCardLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "itemSemanticsLocation": "Location: {path}",
+  "@itemSemanticsLocation": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "itemSemanticsNotes": "Notes: {notes}",
+  "@itemSemanticsNotes": {
+    "placeholders": {
+      "notes": {
+        "type": "String"
+      }
+    }
+  },
+  "itemSemanticsTags": "Tags: {tags}",
+  "@itemSemanticsTags": {
+    "placeholders": {
+      "tags": {
+        "type": "String"
+      }
+    }
+  },
+  "itemSemanticsAdded": "Added {date}",
+  "@itemSemanticsAdded": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "contentsAnd": "{first} and {second}",
+  "@contentsAnd": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "locationNotEmptyBody": "It still contains {contents}. Move or delete them first, then try again.",
+  "@locationNotEmptyBody": {
+    "placeholders": {
+      "contents": {
+        "type": "String"
+      }
+    }
+  },
+  "itemCount": "{count, plural, one{1 item} other{{count} items}}",
+  "@itemCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "locationCount": "{count, plural, one{1 location} other{{count} locations}}",
+  "@locationCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "placeCount": "{count, plural, one{1 place} other{{count} places}}",
+  "@placeCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchResultsFound": "{count, plural, one{1 result found} other{{count} results found}}",
+  "@searchResultsFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remindMeOn": "Remind me on",
+  "remindMeAt": "Remind me at",
+  "namedSelected": "{name} selected.",
+  "@namedSelected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "scanLabel": "Scan label",
+  "@scanLabel": {
+    "description": "Opens the QR scanner that finds a location from a printed label."
+  },
+  "scanHint": "Point the camera at a Stashly QR label",
+  "scanChecking": "Checking label…",
+  "scanNotStashlyTitle": "Not a Stashly label",
+  "scanNotStashlyMessage": "Only QR labels made in Stashly open a location. Try another label.",
+  "scanLocationMissingTitle": "This location no longer exists",
+  "scanLocationMissingMessage": "It was probably deleted after the label was printed.",
+  "scanErrorTitle": "Couldn’t open this label",
+  "cameraPermissionTitle": "Camera access needed",
+  "cameraPermissionBody": "Allow camera access in Settings to scan QR labels.",
+  "cameraUnavailableTitle": "Camera isn’t available",
+  "cameraUnavailableBody": "You can still find things with search or by browsing locations.",
+  "flashlight": "Flashlight",
+  "qrLabel": "QR label",
+  "@qrLabel": {
+    "description": "Action that shows the printable QR label for a location."
+  },
+  "qrLabelHint": "Print it and stick it on the box or shelf. Scanning it opens this location.",
+  "printLabel": "Print",
+  "shareLabelPdf": "Share PDF",
+  "labelCaption": "Scan with Stashly",
+  "@labelCaption": {
+    "description": "Short text printed under the QR code on a paper label."
+  },
+  "labelFailed": "Couldn’t create the label. Try again.",
+  "scanAgain": "Scan again",
+  "movedToTrashNamed": "Moved “{name}” to the trash.",
+  "@movedToTrashNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "restoredNamed": "Restored “{name}”.",
+  "@restoredNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "undo": "Undo",
+  "trash": "Trash",
+  "trashSubtitle": "Deleted items, kept for 30 days",
+  "trashEmptyTitle": "The trash is empty",
+  "trashEmptyMessage": "Deleted items stay here for 30 days, then they are removed for good.",
+  "trashInfo": "Items here are deleted for good 30 days after you delete them.",
+  "trashDaysLeft": "{count, plural, =0{Removed today} one{1 day left} other{{count} days left}}",
+  "@trashDaysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "restore": "Restore",
+  "restoreNamed": "Restore “{name}”",
+  "@restoreNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteForever": "Delete forever",
+  "deleteForeverNamed": "Delete “{name}” forever",
+  "@deleteForeverNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteForeverTitle": "Delete “{name}” forever?",
+  "@deleteForeverTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteForeverMessage": "Its photos, tags, reminders and history are deleted too. This cannot be undone.",
+  "deletedForeverNamed": "Deleted “{name}” for good.",
+  "@deletedForeverNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "emptyTrash": "Empty trash",
+  "emptyTrashTitle": "Empty the trash?",
+  "emptyTrashMessage": "{count, plural, one{1 item is} other{{count} items are}} deleted for good. This cannot be undone.",
+  "@emptyTrashMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trashEmptied": "Trash emptied.",
+  "couldNotLoadTrash": "Couldn’t load the trash",
+  "dataSection": "Data",
+  "deleteLocationTrashedNote": "{count, plural, one{1 item from it in the trash is} other{{count} items from it in the trash are}} deleted for good too.",
+  "@deleteLocationTrashedNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "couldNotRestoreItem": "Stashly couldn’t restore the item.",
+  "couldNotLoadTrashMessage": "Stashly couldn’t load the trash.",
+  "itemStatus": "{status, select, lent{Lent out} missing{Missing} other{In place}}",
+  "@itemStatus": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "statusTitle": "Status",
+  "lendItem": "Lend",
+  "lendTitle": "Lend “{name}”",
+  "@lendTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "lentToLabel": "Who has it?",
+  "lentToHint": "Name",
+  "returnBy": "Due back",
+  "returnByNone": "No return date",
+  "clearReturnDate": "Remove return date",
+  "remindOnReturnDate": "Remind me that day",
+  "lentToNamed": "Lent to {person}",
+  "@lentToNamed": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
+  },
+  "lentUntilDate": "Due back {date}",
+  "@lentUntilDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "overdueSince": "Overdue since {date}",
+  "@overdueSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "markReturned": "It’s back",
+  "markMissing": "Can’t find it",
+  "markFound": "Found it",
+  "foundWhereTitle": "Where was it?",
+  "foundSamePlace": "Where it belongs",
+  "foundElsewhere": "Somewhere else…",
+  "statusLentMessage": "Lent “{name}” to {person}.",
+  "@statusLentMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "person": {
+        "type": "String"
+      }
+    }
+  },
+  "statusReturnedMessage": "“{name}” is back.",
+  "@statusReturnedMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "statusMissingMessage": "Marked “{name}” as missing.",
+  "@statusMissingMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "statusFoundMessage": "Glad you found “{name}”!",
+  "@statusFoundMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "lendReminderMessage": "Get “{name}” back from {person}",
+  "@lendReminderMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "person": {
+        "type": "String"
+      }
+    }
+  },
+  "historyTitle": "History",
+  "historyCreated": "Added to {path}",
+  "@historyCreated": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "historyCreatedNoPath": "Added",
+  "historyMoved": "Moved to {path}",
+  "@historyMoved": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "historyMovedFrom": "from {path}",
+  "@historyMovedFrom": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "historyLent": "Lent to {person}",
+  "@historyLent": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
+  },
+  "historyReturned": "Returned",
+  "historyMissing": "Marked as missing",
+  "historyFound": "Found again",
+  "historyTrashed": "Moved to the trash",
+  "historyRestored": "Restored from the trash",
+  "historyShowAll": "Show all",
+  "historyShowLess": "Show less",
+  "itemSemanticsStatus": "Status: {status}",
+  "@itemSemanticsStatus": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "enterBorrower": "Enter who has the item.",
+  "couldNotUpdateItem": "Stashly couldn’t update the item.",
+  "couldNotLoadHistory": "Stashly couldn’t load the history.",
+  "photoPosition": "Photo {index} of {total}",
+  "@photoPosition": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "coverPhoto": "Cover",
+  "setAsCover": "Make cover",
+  "coverChanged": "Cover photo changed.",
+  "closePhotoViewer": "Close photo",
+  "maxPhotosReached": "This item already has 8 photos.",
+  "backupTitle": "Backup & restore",
+  "backupSubtitle": "Save everything to one file, or restore it",
+  "backupIntro": "Stashly keeps everything on this device. A backup puts it all in one file you can keep somewhere safe.",
+  "createBackupTitle": "Make a backup",
+  "createBackupBody": "All locations, items, photos and history in one file. Save it to Files or a cloud drive, or send it to yourself.",
+  "createBackup": "Make backup",
+  "lastBackupOn": "Last backup: {date}",
+  "@lastBackupOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "noBackupYet": "No backup yet",
+  "backupCreated": "Backup created.",
+  "backingUp": "Making backup…",
+  "restoreBackupTitle": "Restore a backup",
+  "restoreBackupBody": "Replaces everything in Stashly with the contents of a backup file.",
+  "chooseBackup": "Choose backup file",
+  "checkingBackup": "Checking backup…",
+  "restoringBackup": "Restoring…",
+  "restoreConfirmTitle": "Restore the backup from {date}?",
+  "@restoreConfirmTitle": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreConfirmMessage": "It contains {items} and {photos}. Everything currently in Stashly is replaced. This cannot be undone.",
+  "@restoreConfirmMessage": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      },
+      "photos": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreConfirm": "Restore",
+  "backupRestored": "Backup restored.",
+  "photoCount": "{count, plural, one{1 photo} other{{count} photos}}",
+  "@photoCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notABackup": "This file isn’t a Stashly backup.",
+  "newerBackup": "This backup is from a newer version of Stashly. Update the app first.",
+  "createBackupFailed": "Stashly couldn’t create the backup.",
+  "restoreBackupFailed": "Stashly couldn’t restore the backup. Your data was not changed.",
+  "home": "Home",
+  "noActivityYet": "Nothing has happened yet",
+  "noActivityYetMessage": "Added, moved, lent and deleted items will show up here.",
+  "couldNotLoadActivity": "Couldn’t load the history",
+  "activityInTrash": "In the trash",
+  "navHome": "Home",
+  "navSearch": "Search",
+  "navPlaces": "Places",
+  "navHistory": "History",
+  "stashAnItem": "Stash an item",
+  "ageNow": "now",
+  "ageMinutes": "{count}m",
+  "@ageMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ageHours": "{count}h",
+  "@ageHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ageDays": "{count}d",
+  "@ageDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeSearchHint": "Find keys, cables, passport…",
+  "stashAnItemHint": "Snap it, name it, place it",
+  "scanLabelShort": "Open a box",
+  "statItemsShort": "Items",
+  "statPlacesShort": "Places",
+  "statLentShort": "Lent out",
+  "statMissingShort": "Missing",
+  "yourSpaces": "Your spaces",
+  "seeAll": "See all",
+  "spaceSummary": "{items} · {spots}",
+  "@spaceSummary": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      },
+      "spots": {
+        "type": "String"
+      }
+    }
+  },
+  "spotCount": "{count, plural, =1{1 spot} other{{count} spots}}",
+  "@spotCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recentlyStashed": "Recently stashed",
+  "addFirstPlace": "Add your first place",
+  "addFirstPlaceHint": "Rooms, cupboards and boxes become addresses for your things.",
+  "roomBedroom": "Bedroom",
+  "roomLivingRoom": "Living room",
+  "roomKitchen": "Kitchen",
+  "roomGarage": "Garage",
+  "roomOffice": "Office",
+  "roomStorage": "Storage",
+  "settingsTooltip": "Settings",
+  "filterAll": "All",
+  "filterHasPhoto": "Has photo",
+  "recentSearches": "Recent",
+  "clearRecentSearches": "Clear",
+  "removeRecentSearch": "Remove “{query}” from recent",
+  "@removeRecentSearch": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "browseByTag": "Browse by tag",
+  "needsAttention": "Needs attention",
+  "lentToUntil": "Lent to {person} · due {date}",
+  "@lentToUntil": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "missingLastIn": "Missing · last in {place}",
+  "@missingLastIn": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "placesSubtitle": "Where your things live",
+  "exampleSpot": "Wardrobe · Top shelf",
+  "mapOutYourHome": "Map out your home",
+  "mapOutYourHomeMessage": "Places hold rooms, rooms hold spots — so every item gets an exact address you can find again.",
+  "startWithARoom": "Start with a room",
+  "addARoom": "Add a room",
+  "addRoomNamed": "Add {name}",
+  "@addRoomNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "customLocation": "Custom location",
+  "addedNamed": "Added “{name}”.",
+  "@addedNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "exampleItemJacket": "Winter jacket",
+  "exampleItemPassport": "Passport",
+  "exampleFindPath": "Office → Desk → Top drawer",
+  "aboutApp": "About Stashly",
+  "helpSection": "Help",
+  "replayTour": "Watch the intro again",
+  "@replayTour": {"description": "Settings row that opens the first-launch tour again."},
+  "replayTourSubtitle": "A quick tour of what Stashly can do",
+  "pressBackAgainToExit": "Press back again to exit",
+  "@pressBackAgainToExit": {"description": "Shown on Home after Back on Android; a second Back within two seconds closes the app."},
+  "aboutDeveloper": "Developer",
+  "aboutVersion": "Version",
+  "aboutReleaseYear": "Release year",
+  "close": "Close",
+  "movingMode": "Moving mode",
+  "movingIntroTitle": "Moving house?",
+  "movingIntroMessage": "Number your boxes, print all their labels in one go and tick them off as you unpack.",
+  "startMove": "Start a move",
+  "yourMoves": "Your moves",
+  "moveName": "Name of the move",
+  "defaultMoveName": "My move",
+  "numberOfBoxes": "Number of boxes",
+  "createMove": "Create",
+  "moveBoxName": "Box {number}",
+  "@moveBoxName": {
+    "description": "Name of a numbered moving box.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "moveProgress": "{unpacked} of {total} unpacked",
+  "@moveProgress": {
+    "placeholders": {
+      "unpacked": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "printAllLabels": "Print all labels",
+  "shareAllLabels": "Share labels as PDF",
+  "addBoxes": "Add boxes",
+  "howManyBoxes": "How many boxes?",
+  "boxUnpacked": "{name}, unpacked",
+  "@boxUnpacked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "boxNotUnpacked": "{name}, not unpacked yet",
+  "@boxNotUnpacked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "removeEmptyBoxes": "Remove empty boxes",
+  "removeEmptyBoxesMessage": "Unpacked boxes with nothing left inside are removed. When no boxes are left, the move is removed too.",
+  "boxesRemoved": "{count, plural, one{1 box removed} other{{count} boxes removed}}",
+  "@boxesRemoved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moveDone": "Everything is unpacked. Welcome home!",
+  "emptyBox": "Empty",
+  "couldNotLoadMoves": "Stashly could not load your moves.",
+  "moveNameRequired": "Enter a name for the move.",
+  "moveBoxCountInvalid": "Choose between 1 and 100 boxes.",
+  "moveTooManyBoxes": "A move can have up to 300 boxes.",
+  "couldNotSaveMove": "Stashly could not save the move.",
+  "openMovingMode": "Open moving mode",
+  "fewerBoxes": "Fewer boxes",
+  "moreBoxes": "More boxes",
+  "preparingLabels": "Preparing labels…",
+  "looksLike": "Looks like:",
+  "useAsName": "Use “{name}” as the name",
+  "@useAsName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
+}

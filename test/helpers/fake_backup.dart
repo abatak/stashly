@@ -1,6 +1,6 @@
-import 'package:stashly/core/error/failures.dart';
-import 'package:stashly/features/backup/domain/backup_manifest.dart';
-import 'package:stashly/features/backup/domain/backup_service.dart';
+import 'package:stashly/core/errors/failures.dart';
+import 'package:stashly/features/backup/data/models/backup_manifest.dart';
+import 'package:stashly/features/backup/data/datasources/backup_service.dart';
 
 /// Records backup calls without touching files; widget tests can't do real
 /// file I/O or isolates.

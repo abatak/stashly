@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
-import '../../core/accessibility/app_accessibility.dart';
-import '../../core/navigation/tab_reselect.dart';
-import '../../core/state/data_changes.dart';
+import '../../core/utils/app_accessibility.dart';
+import '../../core/extensions/app_l10n.dart';
+import 'tab_reselect.dart';
+import '../../core/services/data_changes.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../features/startup/presentation/widgets/startup_gate.dart';
 import '../router/app_routes.dart';
@@ -23,6 +25,9 @@ class AppShell extends StatefulWidget {
 
 class _AppShellState extends State<AppShell> {
   final _reselect = TabReselect();
+
+  /// When Back was last pressed on Home, for "press back again to exit".
+  DateTime? _homeBackAt;
 
   @override
   void dispose() {
@@ -60,6 +65,34 @@ class _AppShellState extends State<AppShell> {
     shell.goBranch(index, initialLocation: reselected);
   }
 
+  /// Back with nothing left to close: another tab returns to Home; on
+  /// Android, Home asks for a second Back before closing the app, so one
+  /// accidental press doesn't throw the user out.
+  void _onBack() {
+    if (widget.navigationShell.currentIndex != 0) {
+      _select(0);
+      return;
+    }
+    final messenger = ScaffoldMessenger.of(context);
+    final now = DateTime.now();
+    final last = _homeBackAt;
+    if (last != null && now.difference(last) < AppSpacing.exitConfirm) {
+      _homeBackAt = null;
+      messenger.hideCurrentSnackBar();
+      SystemNavigator.pop();
+      return;
+    }
+    _homeBackAt = now;
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(context.l10n.pressBackAgainToExit),
+          duration: AppSpacing.exitConfirm,
+        ),
+      );
+  }
+
   @override
   Widget build(BuildContext context) {
     // Read, not watched: tabs listen for taps themselves.
@@ -71,12 +104,13 @@ class _AppShellState extends State<AppShell> {
 
   Widget _buildShell(BuildContext context) {
     final shell = widget.navigationShell;
+    // iOS has no system Back on Home, so only Android confirms leaving.
+    final confirmExit = Theme.of(context).platform == TargetPlatform.android;
     return StartupGate(
-      // Back on another tab returns to Home before leaving the app.
       child: PopScope(
-        canPop: shell.currentIndex == 0,
+        canPop: shell.currentIndex == 0 && !confirmExit,
         onPopInvokedWithResult: (didPop, _) {
-          if (!didPop) _select(0);
+          if (!didPop) _onBack();
         },
         child: Scaffold(
           // The bar floats over the pages; their scroll padding includes it.

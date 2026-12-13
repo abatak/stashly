@@ -1,15 +1,15 @@
-import 'package:stashly/core/error/failures.dart';
-import 'package:stashly/features/items/domain/entities/item.dart';
-import 'package:stashly/features/items/domain/repositories/item_repository.dart';
-import 'package:stashly/features/locations/domain/entities/location.dart';
-import 'package:stashly/features/locations/domain/entities/location_contents.dart';
-import 'package:stashly/features/locations/domain/entities/location_summary.dart';
-import 'package:stashly/features/locations/domain/repositories/location_repository.dart';
-import 'package:stashly/features/reminders/domain/entities/reminder.dart';
-import 'package:stashly/features/reminders/domain/repositories/reminder_repository.dart';
-import 'package:stashly/features/tags/domain/entities/tag.dart';
-import 'package:stashly/features/tags/domain/entities/tag_usage.dart';
-import 'package:stashly/features/tags/domain/repositories/tag_repository.dart';
+import 'package:stashly/core/errors/failures.dart';
+import 'package:stashly/features/items/data/models/item.dart';
+import 'package:stashly/features/items/data/repositories/item_repository.dart';
+import 'package:stashly/features/locations/data/models/location.dart';
+import 'package:stashly/features/locations/data/models/location_contents.dart';
+import 'package:stashly/features/locations/data/models/location_summary.dart';
+import 'package:stashly/features/locations/data/repositories/location_repository.dart';
+import 'package:stashly/features/reminders/data/models/reminder.dart';
+import 'package:stashly/features/reminders/data/repositories/reminder_repository.dart';
+import 'package:stashly/features/tags/data/models/tag.dart';
+import 'package:stashly/features/tags/data/models/tag_usage.dart';
+import 'package:stashly/features/tags/data/repositories/tag_repository.dart';
 
 const testFailure = DatabaseFailure('Boom.');
 

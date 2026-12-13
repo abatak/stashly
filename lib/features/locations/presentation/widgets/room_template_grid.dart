@@ -2,12 +2,12 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import '../../../../core/l10n/app_l10n.dart';
+import '../../../../core/extensions/app_l10n.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/dashed_outline.dart';
 import '../../../../core/widgets/icon_tile.dart';
-import '../room_templates.dart';
+import 'room_templates.dart';
 
 /// One-tap rooms in a grid (two columns on phones, one with very large
 /// text), then a dashed button for a place with any other name.

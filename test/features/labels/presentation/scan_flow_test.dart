@@ -3,8 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:stashly/app/router/app_routes.dart';
 import 'package:stashly/core/database/app_database.dart';
-import 'package:stashly/features/labels/domain/location_label_code.dart';
-import 'package:stashly/features/labels/presentation/pages/scan_page.dart';
+import 'package:stashly/features/labels/data/models/location_label_code.dart';
+import 'package:stashly/features/labels/presentation/screens/scan_screen.dart';
 import 'package:stashly/features/labels/presentation/scanner/code_scanner.dart';
 import 'package:stashly/features/labels/presentation/widgets/location_label_card.dart';
 import 'package:stashly/features/locations/data/datasources/location_local_data_source.dart';
@@ -35,7 +35,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     await tapAndSettle(tester, find.bySemanticsLabel('Scan label'));
-    expect(find.byType(ScanPage), findsOneWidget);
+    expect(find.byType(ScanScreen), findsOneWidget);
   }
 
   testWidgets('scanning a label opens its location; Back returns home', (
@@ -52,7 +52,7 @@ void main() {
     scanner.scan(LocationLabelCode.encode(shelf.id));
     await tester.pumpAndSettle();
 
-    expect(find.byType(ScanPage), findsNothing);
+    expect(find.byType(ScanScreen), findsNothing);
     expect(find.text('Shelf'), findsWidgets);
 
     await tapAndSettle(tester, find.byType(BackButton));
@@ -91,7 +91,7 @@ void main() {
     scanner.scan(LocationLabelCode.encode(box.id));
     await tester.pumpAndSettle();
     expect(find.text('This location no longer exists'), findsOneWidget);
-    expect(find.byType(ScanPage), findsOneWidget);
+    expect(find.byType(ScanScreen), findsOneWidget);
   });
 
   testWidgets('denied camera offers Settings', (tester) async {

@@ -4,20 +4,22 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 import 'package:stashly/core/database/app_database.dart';
-import 'package:stashly/core/error/failures.dart';
+import 'package:stashly/core/errors/failures.dart';
 import 'package:stashly/features/items/data/datasources/item_gallery_local_data_source.dart';
 import 'package:stashly/features/items/data/datasources/item_local_data_source.dart';
 import 'package:stashly/features/items/data/datasources/item_photo_local_data_source.dart';
 import 'package:stashly/features/items/data/repositories/item_photo_repository_impl.dart';
 import 'package:stashly/features/items/data/repositories/item_repository_impl.dart';
-import 'package:stashly/features/items/domain/entities/item.dart';
-import 'package:stashly/features/items/domain/services/photo_picker.dart';
+import 'package:stashly/features/items/data/models/item.dart';
+import 'package:stashly/features/items/data/datasources/photo_picker.dart';
 import 'package:stashly/features/items/presentation/providers/item_gallery_provider.dart';
 import 'package:stashly/features/locations/data/datasources/location_local_data_source.dart';
 import 'package:stashly/features/locations/data/repositories/location_repository_impl.dart';
 
 import '../../../helpers/fake_photos.dart';
 import '../../../helpers/test_database.dart';
+
+import 'package:stashly/core/utils/load_status.dart';
 
 class _SlowPicker implements PhotoPicker {
   final Completer<String?> result = Completer();
@@ -144,8 +146,8 @@ void main() {
 
     await gallery.load();
 
-    expect(gallery.status, ItemGalleryStatus.ready);
-    expect(gallery.photos.single.isMissing, isTrue);
+    expect(gallery.status, LoadStatus.ready);
+    expect(gallery.photos.single.file, isNull);
     expect(await gallery.remove(gallery.photos.single.photo.id), isNull);
   });
 

@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 
-import '../../../../core/error/failures.dart';
-import '../../domain/services/speech_service.dart';
+import '../../../../core/errors/failures.dart';
+import '../../data/datasources/speech_service.dart';
 
 enum VoiceInputStatus {
   idle,

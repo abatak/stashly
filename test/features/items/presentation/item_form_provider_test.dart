@@ -5,10 +5,12 @@ import 'package:stashly/features/items/data/repositories/item_repository_impl.da
 import 'package:stashly/features/items/presentation/providers/item_form_provider.dart';
 import 'package:stashly/features/locations/data/datasources/location_local_data_source.dart';
 import 'package:stashly/features/locations/data/repositories/location_repository_impl.dart';
-import 'package:stashly/features/locations/domain/entities/location.dart';
+import 'package:stashly/features/locations/data/models/location.dart';
 
 import '../../../helpers/failing_repositories.dart';
 import '../../../helpers/test_database.dart';
+
+import 'package:stashly/core/utils/load_status.dart';
 
 void main() {
   late AppDatabase appDatabase;
@@ -41,7 +43,7 @@ void main() {
 
       await provider.load();
 
-      expect(provider.status, ItemFormStatus.ready);
+      expect(provider.status, LoadStatus.ready);
       expect(provider.isEditing, isFalse);
       expect(provider.locationPath, [home, desk]);
     });
@@ -181,7 +183,7 @@ void main() {
 
       await provider.load();
 
-      expect(provider.status, ItemFormStatus.error);
+      expect(provider.status, LoadStatus.error);
       expect(provider.errorMessage, 'This item no longer exists.');
     });
   });
@@ -195,7 +197,7 @@ void main() {
 
     await provider.load();
 
-    expect(provider.status, ItemFormStatus.error);
+    expect(provider.status, LoadStatus.error);
     expect(provider.errorMessage, testFailure.message);
   });
 }

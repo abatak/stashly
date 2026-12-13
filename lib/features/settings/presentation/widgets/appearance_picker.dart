@@ -4,12 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../core/l10n/app_l10n.dart';
+import '../../../../core/extensions/app_l10n.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/theme_transition.dart';
 import '../../../../core/widgets/glass_card.dart';
-import '../../domain/theme_preference.dart';
+import '../../data/models/theme_preference.dart';
 import '../providers/theme_settings_provider.dart';
 
 /// System / Light / Dark as preview cards. Switching between a light and a

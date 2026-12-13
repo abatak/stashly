@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../domain/locale_preference.dart';
-import '../../domain/locale_settings_repository.dart';
+import '../../data/models/locale_preference.dart';
+import '../../data/repositories/locale_settings_repository.dart';
 
 /// Holds the saved language choice and maps it to a [Locale] override.
 class LocaleSettingsProvider extends ChangeNotifier {
