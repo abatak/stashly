@@ -3,13 +3,12 @@
 Status: **done** (December 2026). Kept as a record of what changed and as the checklist for future features.
 
 ## Phase 0: Safety net
-- Zip backup of `lib/`, `test/`, `integration_test/`, `tool/`, `pubspec.yaml` and `CLAUDE.md` before any move.
+- Zip backup of `lib/`, `test/`, `integration_test/`, `tool/` and `pubspec.yaml` before any move.
 
 ## Phase 1: Documentation
 - `docs/architecture.md`: overview, layers, data flow, dependency rules, structure and trade-offs.
 - `docs/architecture_rules.md`: strict rules (merged from the old `.cursor/rules`, without the domain layer).
 - This file.
-- `CLAUDE.md` points to the rules file instead of the deleted `.cursor/rules`.
 
 ## Phase 2: Remove the domain layer (depends on 0)
 | Was | Now |
@@ -46,7 +45,6 @@ Imports were rewritten by a script that resolved each import against the old loc
 - No presentation file imports `sqflite`, a `*_local_data_source.dart` or a `*_impl.dart`.
 - SQL only in local data sources and `core/database/`; `sqflite` imported only in `data/` and `core/`.
 - No Dart file in `lib/` over 500 lines.
-- `CLAUDE.md` rules resolve to an existing file.
 
 ## Adding a new feature (checklist)
 1. `lib/features/<name>/data/{models,datasources,repositories}` as needed; interface plus `_impl`.
